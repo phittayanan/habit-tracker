@@ -1,6 +1,6 @@
 <!-- Deliverable 2 PDF source (Issue #161). Parts A to E include the repository documents (see build.mjs). PENDING marks what still needs the students' input.
-Build: npm ci, npx playwright install chromium, npm run build. Output: dist/deliverable-2.pdf (not committed). build.mjs fills the page numbers.
-Student IDs are never written in these files: each student types their own ID into the built PDF before the LEB2 submission. The LEB2 Submit click is the students'. -->
+Build: npm ci, npx playwright install chromium, npm run build. Output: dist/D2_sec31_EN-010_P8.pdf (not committed). build.mjs fills the page numbers; trim.mjs shortens included files for the PDF only.
+Student IDs are never written in these files: for the submission build, set D2_IDENTITY to a JSON file outside the repository that maps each full name in the student table to that ID (a PDF built this way is never committed). The LEB2 Submit click is the students'. -->
 
 <h1 style="font-size:22pt;margin-bottom:4pt">CPE 334 Project Deliverable 2</h1>
 

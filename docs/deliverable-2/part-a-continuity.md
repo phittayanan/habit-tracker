@@ -110,7 +110,7 @@ The register covers deployment, user-test and maintenance findings from Lab 5 to
 | CR-16 | [Lab 5 Part 1](../labs/lab-05/evidence/part-1.md) and the PR #95 review: a login timeout at 375 px in the browser suite, once in each of two first CI runs | Browser tests (TC-07 area) | Accepted for PR #95; open an Issue if it appears again | **Open**, cause not known | None | Both passed on the next run of the same code; this does not show the cause is fixed. CR-24 later explained one TC-07 timeout; it is not shown that the same cause produced these |
 | CR-17 | Deliverable 1 Part F.6, limitation 1: TC-44/45 fails when the seed passwords are in `server/.env`, as the README says | AC-01.8 test | No decision recorded | **No fix found**; no Issue. Since `v1.0` the only change to `auth.test.js` adds TC-81 | None | Not run again in that setup for this register |
 | CR-18 | Deliverable 1 Part F.6, limitation 2: TC-47/48 failed in 3 of 10 executions on macOS | Browser test | No decision recorded | **Not investigated**; whether the CR-01 fix covers it is not known | None | No macOS re-test of this cause recorded |
-| CR-19 | Deliverable 1 Part F.6, limitation 4 (SRS A-11): a wrong entry cannot be corrected | FR-17; F-13 | Build in Sprint 2 | Resolved, released ([PR #184](https://github.com/phittayanan/habit-tracker/pull/184)) | `v2.0` | Production checks C-13 to C-18 on `v2.0` (edit, refused edits, delete) passed ([v2.0 record](v2.0-release.md)). Edit and delete across accounts were not tried there. Not run again on `v2.1` |
+| CR-19 | Deliverable 1 Part F.6, limitation 4 (SRS A-11): a wrong entry cannot be corrected | FR-17; F-13 | Build in Sprint 2 | Resolved, released ([PR #184](https://github.com/phittayanan/habit-tracker/pull/184)) | `v2.0` | Production checks C-13 to C-17 on `v2.0` (edit, refused edits, delete) passed ([v2.0 record](v2.0-release.md)). Edit and delete across accounts were not tried there. Not run again on `v2.1` |
 | CR-20 | Deliverable 1 Part F.6, limitation 5: template retire is not built | FR-08; F-05 | Build in Sprint 2 | Resolved, released ([PR #179](https://github.com/phittayanan/habit-tracker/pull/179)) | `v2.0` | Production checks D-01 to D-05 on `v2.0` passed ([v2.0 record](v2.0-release.md)). A new goal on a retired template was not tried through the API there. Not run again on `v2.1` |
 | CR-21 | Deliverable 1 Part F.6, limitation 6: repeated failed logins are not limited | F-01 | Not in Sprint 1 scope | Listed as a limitation; no later decision recorded | None | Not applicable |
 | CR-22 | Review of [PR #132](https://github.com/phittayanan/habit-tracker/pull/132): a NUL character in a name gets the length message | F-03, F-04 message | No change: the contract asks for no new message ([resolution](../labs/lab-06/resolution.md) section 5) | Accepted limitation | None | Not applicable |
@@ -143,15 +143,13 @@ The source is "Approved Changes" in [traceability.md](../traceability.md), plus 
 | B-16 | 2026-11-27 | ADR 0099: a goal's reminder is deleted with its goal. ADR 0100: the calendar step of TC-43 waits for #155 | A reminder has no meaning without its goal (0099); AC-17.1 stays whole and is checked against the real endpoint (0100) | phittayanan; projectnewy agreed in the [PR #183 review](https://github.com/phittayanan/habit-tracker/pull/183#pullrequestreview-6090978739) |
 | B-17 | 2026-11-27 | ADR 0102 to ADR 0105 (F-12, F-15): "+ New goal" above the calendar, the desktop panel stays with the List, "No entries" for an empty List day, a thick border on the chosen day | Examples: the calendar page had no "+ New goal" (0102); a dark fill would hide the day's colour (0105) | projectnewy; phittayanan agreed in the [PR #185 review](https://github.com/phittayanan/habit-tracker/pull/185#pullrequestreview-6091551110) |
 
-**Record gaps for [#161](https://github.com/phittayanan/habit-tracker/issues/161) (not changed here).** In `traceability.md`, the rows of B-10, B-14, B-15 and B-16 still show a pending agreement, although the reviews above record it. The SRS revision history still shows "pending" for #151, #150 and #157. The B-06, B-07 and B-08 changes have no row in "Approved Changes". [findings.md](../labs/lab-06/findings.md) still shows #127 as not yet triaged.
+**Record gaps, since fixed.** When this register was written, some approval entries in `traceability.md` and the SRS revision history still showed "pending" for changes the reviews above record, B-06 to B-08 had no row in "Approved Changes", and [findings.md](../labs/lab-06/findings.md) showed #127 as not yet triaged. [PR #202](https://github.com/phittayanan/habit-tracker/pull/202) (Issue #161), merged into `staging` on 2026-11-28, fixed these.
 
-[PR #202](https://github.com/phittayanan/habit-tracker/pull/202) (draft, #161) changes `traceability.md` and the SRS and is not merged; its changes are not covered here.
-
-## 5. Checks before #159 closes
+## 5. Checks made before #159 closed
 
 - `v2.0` and `v2.1` are tagged, `v2.1` is deployed, and #160 is closed.
 - Section 2 holds the results of the run on `v2.1`, with its limit.
 - CR-12, CR-19 and CR-20 follow what was released; CR-24 and CR-25 are added.
 - Section 4 was compared with `traceability.md` on `staging` `e087c29`.
 
-**For the D2 PDF ([#161](https://github.com/phittayanan/habit-tracker/issues/161)).** The PDF needs captioned screenshots of the run on `v2.1`. This document names them but does not embed them.
+**In the D2 PDF.** Captioned screenshots of the run on `v2.1` are in section A.1.

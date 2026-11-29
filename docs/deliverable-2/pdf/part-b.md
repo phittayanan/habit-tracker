@@ -48,10 +48,6 @@ Backend evidence of the access rules is in Part A.1 (Figures A-4, A-5), Part E.2
 
 The contracts as they are on `staging`, each with its FR, BR and NFR links, UI, API and data, validation, errors, permissions, AC, test specification and Definition of Done.
 
-### Sprint 2 overview
-
-<!-- include: docs/sprints/sprint-2/README.md -->
-
 The template kind (Count or Time, ADR 0064) is a revision of the Sprint 1 contracts F-03, F-04, F-07 and F-08 (Issue #151): AC-03.8, AC-03.9, AC-04.8, AC-07.12, AC-07.13, AC-08.20 and AC-08.21 are in those files in `docs/sprints/sprint-1/`, with revision rows.
 
 ### F-05 Template retire

@@ -13,7 +13,7 @@ Sprint 2 contract (Deliverable 2 Part B, [Issue #150](https://github.com/phittay
 | Depends on | F-08, F-09; F-11 (#155) for the controls in the day box |
 | Needed by | F-16 (streaks count entries after edits) |
 | Author / reviewer | projectnewy / phittayanan. Code owner: phittayanan (#154) |
-| Status | Draft for review |
+| Status | Agreed (PR #171); built in #154 (PR #184); accepted in `v2.0` |
 
 ## 2. Behaviour and workflow
 
@@ -135,6 +135,6 @@ TC-122 (F-12) runs once this feature is merged.
 
 | Date | Change | Approved by |
 |---|---|---|
-| 2026-11-27 | First draft (Issue #150) | pending (reviewer phittayanan) |
-| 2026-11-27 | [Review of 507ba1c](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6087598169) of PR #171: phittayanan agreed to the decisions and drafted points (section 12) | pending (reviewer phittayanan) |
-| 2026-11-27 | Issue #154: OP-13.4 and ADR 0101 (unsaved-edit question); the day box lists a card's entries as a list with Edit and Delete | phittayanan (ADR 0101); projectnewy pending (PR review) |
+| 2026-11-27 | First draft (Issue #150) | phittayanan approved PR #171 ([review of 32c04e0](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088317635)) |
+| 2026-11-27 | [Review of 507ba1c](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6087598169) of PR #171: phittayanan agreed to the decisions and drafted points (section 12) | phittayanan approved PR #171 ([review of 32c04e0](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088317635)) |
+| 2026-11-27 | Issue #154: OP-13.4 and ADR 0101 (unsaved-edit question); the day box lists a card's entries as a list with Edit and Delete | phittayanan (ADR 0101); projectnewy approved PR #184 ([review of 840ba16](https://github.com/phittayanan/habit-tracker/pull/184#pullrequestreview-6091416154)) |

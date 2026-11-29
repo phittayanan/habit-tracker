@@ -13,7 +13,7 @@ Sprint 2 contract (Deliverable 2 Part B, [Issue #150](https://github.com/phittay
 | Depends on | F-07, F-09 |
 | Needed by | F-12; F-16 |
 | Author / reviewer | projectnewy / phittayanan. Code owner: phittayanan (#153) |
-| Status | Draft for review |
+| Status | Agreed (PR #171); built in #153 (PR #176); accepted in `v2.0` |
 
 ## 2. Behaviour and workflow
 
@@ -145,8 +145,8 @@ TC-123 (F-12) runs once this feature is merged.
 
 | Date | Change | Approved by |
 |---|---|---|
-| 2026-11-27 | First draft (Issue #150) | pending (reviewer phittayanan) |
-| 2026-11-27 | [Review of 507ba1c](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6087598169) of PR #171: phittayanan agreed to the decisions and drafted points (section 12) | pending (reviewer phittayanan) |
-| 2026-11-27 | Issue #153: ADR 0092 (versions deleted with their goal) and ADR 0093 (`TIME` check after #168) | phittayanan; projectnewy reviews the #153 PR |
+| 2026-11-27 | First draft (Issue #150) | phittayanan approved PR #171 ([review of 32c04e0](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088317635)) |
+| 2026-11-27 | [Review of 507ba1c](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6087598169) of PR #171: phittayanan agreed to the decisions and drafted points (section 12) | phittayanan approved PR #171 ([review of 32c04e0](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088317635)) |
+| 2026-11-27 | Issue #153: ADR 0092 (versions deleted with their goal) and ADR 0093 (`TIME` check after #168) | phittayanan; projectnewy approved PR #176 ([review of 56e8ea5](https://github.com/phittayanan/habit-tracker/pull/176#pullrequestreview-6089444730)) |
 | 2026-11-27 | [Review of 136c4b3](https://github.com/phittayanan/habit-tracker/pull/176#pullrequestreview-6089019427) of PR #176: projectnewy agreed to ADR 0092, ADR 0093 (first numbered 0086 and 0087) and OP-14.5, and chose no range hint | phittayanan and projectnewy |
-| 2026-11-27 | Issue #153: TC-158 (TIME) row for the section 6 hint, added with the `TIME` part (ADR 0093) after the independent check | pending (reviewer projectnewy) |
+| 2026-11-27 | Issue #153: TC-158 (TIME) row for the section 6 hint, added with the `TIME` part (ADR 0093) after the independent check | projectnewy approved PR #176 ([review of 56e8ea5](https://github.com/phittayanan/habit-tracker/pull/176#pullrequestreview-6089444730)) |

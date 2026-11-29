@@ -13,7 +13,7 @@ Sprint 2 contract (Deliverable 2 Part B, [Issue #151](https://github.com/phittay
 | Depends on | F-11 (the screen, the month arrows and `GET /api/calendar`) |
 | Needed by | none |
 | Author / reviewer | phittayanan (contract) / projectnewy. Code owner: projectnewy (#156) |
-| Status | Draft for review |
+| Status | Agreed (PR #167); built in #156 (PR #185); accepted in `v2.0` |
 
 ## 2. Behaviour and workflow
 
@@ -88,7 +88,7 @@ Fixtures as F-11 section 10.
 
 | ID | Point | Status and answer |
 |---|---|---|
-| OP-15.1 | List shape | Decided by phittayanan (Q8): grouped by day (ADR 0071); agreement by projectnewy pending in review |
+| OP-15.1 | List shape | Decided by phittayanan (Q8): grouped by day (ADR 0071); projectnewy approved PR #167 ([review of 5cb03fd](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087285792)) |
 | OP-15.2 | One endpoint for calendar and List | Drafted by Claude Code, accepted as drafted by phittayanan (Q11): ADR 0072 |
 | OP-15.3 | The texts "No entries" and "No goals in this month.", and that a List day is not clickable | Drafted by Claude Code; accepted as drafted by phittayanan on 2026-11-27 (Q13) |
 
@@ -96,5 +96,5 @@ Fixtures as F-11 section 10.
 
 | Date | Change | Approved by |
 |---|---|---|
-| 2026-11-27 | First draft (Issue #151) | pending (reviewer projectnewy) |
+| 2026-11-27 | First draft (Issue #151) | projectnewy approved PR #167 ([review of 5cb03fd](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087285792)) |
 | 2026-11-27 | Issue #156: "+ New goal" on the calendar page (ADR 0102), the desktop panel stays with the List (ADR 0103), a day with no entry has no goal rows (ADR 0104); section 2 | projectnewy; phittayanan agreed in the [review of 8cf2ee2](https://github.com/phittayanan/habit-tracker/pull/185#pullrequestreview-6091551110) of PR #185 |
