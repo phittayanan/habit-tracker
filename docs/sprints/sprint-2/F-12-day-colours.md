@@ -13,7 +13,7 @@ Sprint 2 contract (Deliverable 2 Part B, [Issue #151](https://github.com/phittay
 | Depends on | F-11 (the calendar and `GET /api/calendar`); F-14 for the target that day (#153) |
 | Needed by | F-15 (the List shows the same sign) |
 | Author / reviewer | phittayanan (contract) / projectnewy. Code owner: projectnewy (#156) |
-| Status | Draft for review |
+| Status | Agreed (PR #167); built in #156 (PR #185); accepted in `v2.0` |
 
 ## 2. Behaviour and workflow
 
@@ -110,7 +110,7 @@ Fixtures as F-11 section 10 (goals W, count target 8; S, time target 420).
 
 | ID | Point | Status and answer |
 |---|---|---|
-| OP-12.1 | Edge cases and today's colour | Decided by phittayanan (Q7): ADR 0070; agreement by projectnewy pending in review |
+| OP-12.1 | Edge cases and today's colour | Decided by phittayanan (Q7): ADR 0070; projectnewy approved PR #167 ([review of 5cb03fd](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087285792)) |
 | OP-12.2 | An entry of 0 counts as recorded (so a day with only a 0 entry is red, not grey) | Drafted by Claude Code; accepted as drafted by phittayanan on 2026-11-27 (Q13) |
 | OP-12.3 | Exact colour shades and the today outline | The prototype's shades and outline (ADR 0063 keeps the current look). Drafted by Claude Code; accepted as drafted by phittayanan on 2026-11-27 (Q13) |
 
@@ -118,6 +118,6 @@ Fixtures as F-11 section 10 (goals W, count target 8; S, time target 420).
 
 | Date | Change | Approved by |
 |---|---|---|
-| 2026-11-27 | First draft (Issue #151) | pending (reviewer projectnewy) |
+| 2026-11-27 | First draft (Issue #151) | projectnewy approved PR #167 ([review of 5cb03fd](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087285792)) |
 | 2026-11-27 | Issue #156: the chosen day has a border (ADR 0105; section 6) | projectnewy; phittayanan agreed in the [review of 8cf2ee2](https://github.com/phittayanan/habit-tracker/pull/185#pullrequestreview-6091551110) of PR #185 |
 | 2026-11-28 | Review of PR #185: the chip uses the long words and a List heading the short words (section 6) | phittayanan asked for it in the [review of 8cf2ee2](https://github.com/phittayanan/habit-tracker/pull/185#pullrequestreview-6091551110) of PR #185 |

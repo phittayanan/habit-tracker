@@ -79,7 +79,7 @@ From `README.md` and `docs/labs/lab-05/deployment.md` section 7. Synthetic data 
 | Docker | from the repository root: `docker compose up --build -d` (database, migrate, server, client); `docker compose down` to stop |
 | Deployment | a push to `main` runs `.github/workflows/deploy.yml`: the full CI, an image build tagged with the commit, the migration job, the Cloud Run deploy and a smoke test (health, ready, build label). A rollback is a manual run with an earlier commit's image (Lab 5 deployment.md section 6) |
 
-**Known gap.** `README.md` still names the Lab 7 release as the latest; bringing it up to date is a plan row (E.5).
+**Known gap.** `README.md` still names the Lab 7 release as the latest; bringing it up to date is a row of the remaining-work table (C.3).
 
 ## E.4 Post-deployment checks {#e-4}
 
@@ -93,6 +93,6 @@ From `README.md` and `docs/labs/lab-05/deployment.md` section 7. Synthetic data 
 
 ## E.5 Readiness review and plan to 13 December {#e-5}
 
-The plan below was written on 2026-11-28 before PR #186 merged; its first row (Sprint 1 continuity and change register, #159) is now done: PR #186 is merged and #159 is closed.
+The readiness evidence, risks and decision below were written on 2026-11-28 before PR #186 merged. The dated plan, with status, owner and dependencies for each item, is the one table in C.3, page {{page:c-3}}.
 
 <!-- include: docs/deliverable-2/readiness-and-plan.md -->

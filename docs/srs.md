@@ -66,7 +66,7 @@ Sprint allocation (ADR 0020, ADR 0021): Sprint 1 (due 8 Nov 2026 in the handout;
 | BR-01 | An entry's date must be today or earlier, and inside its goal's start and end dates. Anything else is rejected. | ADR 0005 | 1 | Unit and API: future date, before start, after end, today, boundary days |
 | BR-02 | A day is a date in Asia/Bangkok, for every user. | ADR 0006 | 1 | Unit: entries either side of midnight Bangkok |
 | BR-03 | An entry's value must lie within its template's minimum and maximum (inclusive). A template's minimum must be below its maximum. | ADR 0007 | 1 | Unit and API: below, at, above each limit; min not below max |
-| BR-04 | A Participant may record several entries for one goal on one day. The sum of a goal's values on one day (the day total) is not above the template's `max_value` (equal is allowed); an entry that would take it above is rejected and stores nothing. Entries cannot be edited or deleted until FR-17 (Sprint 2), so a wrong entry cannot be fixed. Revised in Lab 7; before, a second entry for the same day was rejected. | ADR 0061 (replaces ADR 0008) | 1, revised in Lab 7 | Unit and API: below, at and above the day maximum; two requests at once |
+| BR-04 | A Participant may record several entries for one goal on one day. The sum of a goal's values on one day (the day total) is not above the template's `max_value` (equal is allowed); an entry that would take it above is rejected and stores nothing. Until FR-17 (Sprint 2, released in `v2.0`) entries could not be edited or deleted; BR-11 now allows both. Revised in Lab 7; before, a second entry for the same day was rejected. | ADR 0061 (replaces ADR 0008) | 1, revised in Lab 7 | Unit and API: below, at and above the day maximum; two requests at once |
 | BR-05 | A Participant has at most one active goal per template. | ADR 0010 | 1 | API: second active goal rejected |
 | BR-06 | A goal is Active until its end date passes, then Ended. The state is computed from dates. An entry to an ended goal is rejected by BR-01. | ADR 0012 | 1 | Unit: state on start, end, day after end |
 | BR-07 | Progress is days met: the count of days whose total (the sum of that day's entries) reached the daily target, out of the days so far. | ADR 0013, ADR 0061 | 1, revised in Lab 7 | Unit: counts for met, missed and empty days; days with several entries |
@@ -166,7 +166,7 @@ No ADR settles these. Each is left open and needs a decision before the requirem
 | A-8 | NFR numbers: the width and keyboard targets are proposed here, not agreed. | NFR-05, NFR-06 |
 | A-9 | Seeded account names and the way their passwords are shared privately (not in the repository). | FR-01 |
 | A-10 | Decided (ADR 0091): a short summary of the goal. The question was: what a goal's detail page shows besides the best streak (ADR 0042 names the page, not its content). | FR-20 |
-| A-11 | Sprint 1 limit: a wrong entry cannot be fixed until editing (FR-17) arrives in Sprint 2. Since ADR 0061 a later entry on the same day adds to the day total; it does not replace the wrong one. | BR-04, FR-11, FR-17 |
+| A-11 | Sprint 1 limit, closed in `v2.0`: a wrong entry could not be fixed until editing (FR-17) arrived in Sprint 2. Since ADR 0061 a later entry on the same day adds to the day total; it does not replace the wrong one. | BR-04, FR-11, FR-17 |
 
 ### 6.4 Questions for the TA (open)
 The team cannot settle these. They are open points in the handouts (`docs/design-questions.md`, "Ask the TA"). Record each reply here or in an ADR.
@@ -193,4 +193,4 @@ The team cannot settle these. They are open points in the handouts (`docs/design
 | 2026-11-27 | Issue #151, ADR 0063 to ADR 0072: template kind in FR-05; FR-15 phone box and kind inputs; FR-19 grouped by day; BR-15 edge cases; after the PR #167 review, FR-15 names the kept goals page (ADR 0073) | projectnewy, [review of 5cb03fd](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087285792) of PR #167 |
 | 2026-11-27 | Issue #150: FR-08 permanent retire; A-5 decided | phittayanan, [review of 32c04e0](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088317635) of PR #171 |
 | 2026-11-27 | Issue #157: A-10 decided | phittayanan, [review of 4010b68](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089586014) of PR #174 |
-| 2026-11-28 | Issue #161: status line at `v2.1`; Sprint 1 due date with its LEB2 source (1.2); ADR range (6.2). No requirement changed | pending (reviewer projectnewy) |
+| 2026-11-28 | Issue #161: status line at `v2.1`; Sprint 1 due date with its LEB2 source (1.2); ADR range (6.2). No requirement changed | projectnewy approved PR #202 ([review of 544723b](https://github.com/phittayanan/habit-tracker/pull/202#pullrequestreview-6098179475)) |

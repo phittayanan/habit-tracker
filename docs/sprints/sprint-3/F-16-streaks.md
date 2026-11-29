@@ -127,5 +127,5 @@ No new table, column or migration.
 
 | Date | Change | Approved by |
 |---|---|---|
-| 2026-11-27 | First draft (Issue #157) | pending (reviewer phittayanan) |
-| 2026-11-27 | [Review of 95c47f8](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089036219) of PR #174: phittayanan agreed to the decisions and drafted points | pending (reviewer phittayanan) |
+| 2026-11-27 | First draft (Issue #157) | phittayanan approved PR #174 ([review of 4010b68](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089586014)) |
+| 2026-11-27 | [Review of 95c47f8](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089036219) of PR #174: phittayanan agreed to the decisions and drafted points | phittayanan approved PR #174 ([review of 4010b68](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089586014)) |

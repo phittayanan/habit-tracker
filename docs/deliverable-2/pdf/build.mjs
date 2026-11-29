@@ -11,6 +11,8 @@ import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Marked } from 'marked';
 import { chromium } from 'playwright';
+import { existsSync } from 'node:fs';
+import { trim } from './trim.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 // A line `<!-- include: docs/path.md -->` (or `docs/path.md#Section title` for one level-2 section) is
@@ -23,7 +25,7 @@ const github = 'https://github.com/phittayanan/habit-tracker/blob/staging/';
 const posix = path => path.split(sep).join('/');
 function include(spec) {
   const [file, section] = spec.split('#');
-  let text = readFileSync(join(repo, file), 'utf8').replace(/\r\n/g, '\n');
+  let text = trim(file, readFileSync(join(repo, file), 'utf8').replace(/\r\n/g, '\n'), repo);
   if (section) {
     const lines = text.split('\n');
     const start = lines.findIndex(l => l.replace(/^##\s+/, '') === section && /^## /.test(l));
@@ -57,6 +59,33 @@ function assertPosix(text) {
 const source = ['front.md', 'part-a.md', 'part-b.md', 'part-c.md', 'part-d.md', 'part-e.md', 'appendix.md']
   .map(f => readFileSync(join(here, f), 'utf8')).join('\n\n').replace(/\r\n/g, '\n')
   .replace(/^<!-- include: (\S+?) -->$/gm, (_, spec) => assertPosix(include(spec.replace(/_/g, ' '))));
+let filled = source;
+const identity = process.env.D2_IDENTITY ? JSON.parse(readFileSync(process.env.D2_IDENTITY, 'utf8')) : null;
+if (identity) for (const [name, id] of Object.entries(identity)) {
+  const row = '| ' + name + ' | [student ID — fill privately] |';
+  if (!filled.includes(row)) throw new Error('No placeholder row for ' + name);
+  filled = filled.replace(row, '| ' + name + ' | ' + id + ' |');
+}
+filled = filled.replace('| Team (LEB2 group) |', '| Section and lab group | Section 31, group EN-010_P8 |\n| Team (LEB2 group) |');
+// The first row that ends in a GitHub name is the student table on the front page: link both names there.
+for (const user of ['phittayanan', 'projectnewy']) {
+  const cell = '| ' + user + ' |\n';
+  if (!filled.includes(cell)) throw new Error('No student row for ' + user);
+  filled = filled.replace(cell, '| [' + user + '](https://github.com/' + user + ') |\n');
+}
+// GitHub draws the two Mermaid blocks of the SDS; the PDF shows the same diagrams as SVG files.
+const drawings = [
+  ['flowchart LR', '![Figure D-1. SDS 2.1, components.](img/sds-components.svg)'],
+  ['erDiagram', '![Figure D-2. SDS 3.1, entities and relationships (1: one; 0..1: none or one; 0..&#42;: any number; 1..&#42;: one or more).](img/sds-entities.svg)'],
+];
+for (const [first, figure] of drawings) {
+  const block = new RegExp('```mermaid\\n' + first + '\\n[\\s\\S]*?\\n```');
+  if (!block.test(filled)) throw new Error('No Mermaid block starting ' + first);
+  filled = filled.replace(block, () => figure);
+}
+if (filled.includes('```mermaid')) throw new Error('A Mermaid block has no drawing');
+// A screenshot with a cropped copy in img/crop (blank space at the bottom removed) is printed from that copy.
+filled = filled.replace(/^(!\[[^\n]*\]\()([^)\n]*\/)?([^)\/\n]+\.png)\)$/gm, (line, head, dir, name) => existsSync(join(here, 'img', 'crop', name)) ? head + 'img/crop/' + name + ')' : line);
 const out = join(here, 'dist');
 const slug = t => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -66,7 +95,7 @@ const headings = [];
 const ids = new Set();
 let current = { id: 'front', lines: [] };
 let fence = false;
-for (const line of source.split('\n')) {
+for (const line of filled.split('\n')) {
   if (/^```/.test(line)) fence = !fence;
   const h = !fence && /^(#{1,6}) (.*?)(?: \{#([\w-]+)\})?$/.exec(line);
   if (!h || (h[1].length > 2 && !h[3])) { current.lines.push(line); continue; }
@@ -93,26 +122,26 @@ marked.use({
 });
 
 const css = `
-@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
-body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.35; color: #111; }
-h1 { font-size: 20pt; margin: 0 0 10pt; }
-h2 { font-size: 16pt; margin: 14pt 0 8pt; }
-h3 { font-size: 14pt; margin: 14pt 0 6pt; }
-h4, h5, h6 { font-size: 12pt; margin: 12pt 0 4pt; }
+@page { size: A4; margin: 15mm 13mm 17mm 13mm; }
+body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.28; color: #111; }
+h1 { font-size: 18pt; margin: 0 0 8pt; }
+h2 { font-size: 14pt; margin: 12pt 0 6pt; }
+h3 { font-size: 12.5pt; margin: 10pt 0 5pt; }
+h4, h5, h6 { font-size: 11.5pt; margin: 8pt 0 4pt; }
 h1, h2, h3, h4, h5, h6 { break-after: avoid; }
-table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 12pt; }
-th, td { border: 0.5pt solid #999; padding: 2.5pt 4pt; vertical-align: top; text-align: left; overflow-wrap: break-word; }
+table { border-collapse: collapse; width: 100%; margin: 5pt 0 8pt; font-size: 9.5pt; line-height: 1.2; }
+th, td { border: 0.5pt solid #999; padding: 1.5pt 3pt; vertical-align: top; text-align: left; overflow-wrap: break-word; }
 th { background: #eee; }
 tr { break-inside: avoid; }
-code { font-family: "Times New Roman", Times, serif; font-size: 12pt; }
+code { font-family: "Times New Roman", Times, serif; font-size: inherit; }
 td code, th code { overflow-wrap: normal; }
-pre { background: #f4f4f4; border: 0.5pt solid #ccc; padding: 5pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12pt; }
-pre code { font-family: "Courier New", Courier, monospace; font-size: 12pt; }
+pre { background: #f4f4f4; border: 0.5pt solid #ccc; padding: 5pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 9pt; line-height: 1.2; }
+pre code { font-family: "Courier New", Courier, monospace; font-size: 8.5pt; }
 td a, th a { overflow-wrap: anywhere; }
 a.page { color: inherit; text-decoration: none; }
 img { max-width: 100%; box-sizing: border-box; border: 1px solid #999; }
 figure { margin: 8pt auto 12pt; break-inside: avoid; text-align: left; }
-figure > img { display: block; width: 100%; }
+figure > img { display: block; width: auto; max-width: 100%; max-height: 104mm; margin: 0 auto; }
 figure .imgs { text-align: center; }
 p > img:only-child { display: block; margin: 0 auto; }
 .board { margin: 8pt 0 14pt; }
@@ -124,7 +153,7 @@ p > img:only-child { display: block; margin: 0 auto; }
 .board p.sub { margin: 0 0 2pt; font-style: italic; }
 .pair { display: flex; justify-content: center; align-items: flex-start; gap: 3%; break-inside: avoid; margin: 8pt 0 12pt; }
 .pair figure { width: 48%; margin: 0; }
-figcaption { font-size: 12pt; margin-top: 3pt; }
+figcaption { font-size: 10pt; margin-top: 3pt; }
 table.cap { width: auto; margin: 3pt 0 0; }
 table.cap th, table.cap td { border: none; background: none; padding: 1pt 8pt 1pt 0; font-weight: normal; }
 table.cap th { font-weight: bold; white-space: nowrap; }
@@ -209,11 +238,11 @@ async function render(pages, total, path) {
   await page.emulateMedia({ media: 'print' });
   const wide = await page.evaluate(() => [...document.querySelectorAll('table, pre, img')].filter(e => e.getBoundingClientRect().right > document.body.getBoundingClientRect().right + 1).map(e => e.textContent.slice(0, 60)));
   if (wide.length) throw new Error(`Wider than the page: ${wide.join(' | ')}`);
-  return page.pdf({ path, format: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: footer, margin: { top: '16mm', bottom: '18mm', left: '15mm', right: '15mm' } });
+  return page.pdf({ path, format: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: footer, margin: { top: '15mm', bottom: '17mm', left: '13mm', right: '13mm' } });
 }
 
 try {
-  const pdfPath = join(out, 'deliverable-2.pdf');
+  const pdfPath = join(out, 'D2_sec31_EN-010_P8.pdf');
   const referenced = new Set([...headings.map(h => h.id), ...[...source.matchAll(/\{\{pages?:([\w-]+)\}\}/g)].map(m => m[1])]);
   let pages = null;
   let total = 0;

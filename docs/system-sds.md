@@ -120,7 +120,7 @@ erDiagram
 | id | integer | primary key | |
 | participant_id | reference to User | not null | Ownership link. Set from the session, never from the request |
 | template_id | reference to Template | not null | |
-| daily_target | decimal | not null, greater than 0 and not above the template's `max_value` | Decided on PR #23 (answer to SRS A-4), so every target can be met. The "not above `max_value`" check is a service rule because it compares two tables. The SRS closes A-4 in a separate change |
+| daily_target | decimal | not null, above the template's `min_value` and not above its `max_value` | SRS A-4: not above the maximum (PR #23), so every target can be met; also above the minimum (ADR 0054), so a day can be missed. Both are service rules because they compare two tables |
 | start_date | date | not null | |
 | end_date | date | not null, `end_date >= start_date` | Database check |
 | created_at | timestamp | not null | |
@@ -354,7 +354,7 @@ Each row says where it comes from. ADRs 0030 to 0033 set the reference stack wit
 | Database | Cloud SQL for PostgreSQL 16, smallest tier `db-f1-micro`. Data lives here, so it survives a restart and a redeploy | ADR 0030; KIT; L5 R-04 |
 | Migrations | A separate job runs `prisma migrate deploy` before the service is updated; migrations are additive only | KIT; SG Ep. 0.4 |
 | Secrets | Secret Manager for `DATABASE_URL` and the seed passwords; GitHub signs in with Workload Identity Federation, not a key file | KIT; SG Ep. 0.4 |
-| CI | GitHub Actions, one job `test-and-docker`, the single required check. The kit runs it on PRs into `main` and SG Ep. 4.2 adds `staging`. Which branches the required check gates is open (T-5) | ADR 0033; KIT `ci-docker.yml`; SG Ep. 4.2 |
+| CI | GitHub Actions. Job `test-and-docker` is required on `main` and `staging`. Job `server-tests-windows` (#164) is required on `staging` only since 2026-11-28 (#194, PR #201); `staging` also requires `pr-issue-link`. The kit runs it on PRs into `main` and SG Ep. 4.2 adds `staging`. Which branches the required check gates is open (T-5) | ADR 0033; KIT `ci-docker.yml`; SG Ep. 4.2 |
 | Release | Only `main` deploys. The reviewed release PR is the gate; there is no extra approval step. A smoke test runs after each deploy (read-only, no admin account) | ADR 0032; KIT; SG Ep. 7 |
 | Rollback | Redeploy an earlier image SHA; the database is not rolled back | KIT; SG Ep. 8 |
 | Ownership | phittayanan creates and owns the GCP project and adds projectnewy as Editor. ADR 0031 says to use the other way round (projectnewy owns it) if phittayanan's Gmail has already used the Free Trial. Which GCP access method applies is open (T-10) | ADR 0031; L5 §4.4 |
@@ -415,7 +415,7 @@ On PR #23 phittayanan answered S-1 to S-14. The answers are recorded here as dec
 | S-17 | What the post-deploy smoke test checks for this app | Open (proposal): `/api/health`, `/api/ready`, `/`, and an optional login as a seeded Participant. Seeded account names are SRS A-9 | 7.4 |
 
 Also decided on PR #23 (not S-numbered):
-- **SRS A-4:** a goal's `daily_target` is above 0 and not above the template's maximum, so every target can be met (3.2).
+- **SRS A-4:** a goal's `daily_target` is above 0 and not above the template's maximum, so every target can be met (3.2). Revised by ADR 0054: it must also be above the template's minimum.
 - **Streak in the Sprint 2 side panel:** none. The streak comes in Sprint 3 with FR-20, BR-13 and ADR 0021 (4.1).
 
 The SRS and `docs/features.md` need a one-line change for each of these two; both are made in separate PRs. The other SRS open points (A-1 to A-11) and the TA questions (T-1 to T-10) still apply to the parts of this design they affect: A-1 to the progress calculation, A-9 to the seed, T-5 and T-10 to 7.4.
@@ -431,4 +431,4 @@ The SRS and `docs/features.md` need a one-line change for each of these two; bot
 | 2026-11-27 | Issue #153: versions deleted with their goal (3.5); decision list (8.1). ADR 0092, ADR 0093 | phittayanan; projectnewy agreed in the [review of 136c4b3](https://github.com/phittayanan/habit-tracker/pull/176#pullrequestreview-6089019427) of PR #176 |
 | 2026-11-27 | Issue #157: detail page and reminder screens (4.1), reminder removal (4.4), decision list (8.1). ADR 0086 to ADR 0091 | phittayanan, [review of 4010b68](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089586014) of PR #174 |
 | 2026-11-27 | Issue #158: `GoalReminder` table, deleted with its goal (3.5); decision list (8.1). ADR 0099 | projectnewy, [review of 3714141](https://github.com/phittayanan/habit-tracker/pull/183#pullrequestreview-6096383972) of PR #183 |
-| 2026-11-28 | Issue #161: status line at `v2.1`; GoalTarget and GoalReminder fields from the migrations and the entity diagram (3.1, 3.2); built marks (3.5, 4.1, 4.4). No design changed | pending (reviewer projectnewy) |
+| 2026-11-28 | Issue #161: status line at `v2.1`; GoalTarget and GoalReminder fields from the migrations and the entity diagram (3.1, 3.2); built marks (3.5, 4.1, 4.4). No design changed | projectnewy approved PR #202 ([review of 544723b](https://github.com/phittayanan/habit-tracker/pull/202#pullrequestreview-6098179475)) |

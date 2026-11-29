@@ -4,7 +4,7 @@
 
 Issue #161. One row per requirement: requirement → feature → sprint → AC (or NFR verification) → planned test → actual test file → result and version. Values read from the repository and GitHub on 2026-11-28.
 
-- **Version tested.** Tag `v2.1`, commit `9b09bfe` (release PR #198, merged by phittayanan after projectnewy's approval).
+- **Version tested.** Tag `v2.1`, commit `9b09bfe` (release PR #198, author projectnewy, approved and merged by phittayanan).
 - **"Pass (CI)".** Every planned test in the row passed in the release CI run [46124923270](https://github.com/phittayanan/habit-tracker/actions/runs/46124923270) on `9b09bfe` (job `test-and-docker`, Linux): server 161 tests, 161 passed, 0 failed, 0 skipped; browser 126 passed, 0 failed, 6 skipped. The 6 skipped are the phone-only or desktop-only cases in `client/test/calendar.spec.js` (5) and `client/test/day-colours.spec.js` (1), each skipped at the other width by `test.skip`; each runs and passes at its own width.
 - **"Not run".** No result is claimed; the reason is given.
 - **Accepted in.** The first tag on `main` whose release PR was approved by the other student. `v1.0` is the Sprint 1 release, `v1.5` the Lab 7 release (ADR 0061), `v2.0` the Sprint 2 release (PR #189), `v2.1` the Sprint 3 candidate (PR #198). No outside user test has run on `v2.0` or `v2.1` (last: Lab 6 on `v1.3` and `v1.4`).
