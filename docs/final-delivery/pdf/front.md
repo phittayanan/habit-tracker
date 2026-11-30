@@ -1,0 +1,61 @@
+<!-- Final Project Delivery PDF source (Issue #209: outline and placeholders only). The handout is `project_final_delivery_v1.pdf` (FD). Writing rules: ../style-guide.md.
+Each "To fill" line names the evidence, its source and when it can be filled: now / after F-16 / after the final release / after the video. `from v3.0` marks evidence that must come from the final release (FD §2); an older run may explain history but never replaces it.
+Build: npm ci, npx playwright install chromium, npm run build. Output: dist/FD_sec31_EN-010_P8.pdf (not committed). build.mjs fills the page numbers (the "page" and "pages" placeholders in double braces) and the contents.
+Student IDs are never written in these files: for the submission build, set FD_IDENTITY to a JSON file outside the repository that maps each full name in the student table to that ID (a PDF built this way is never committed). The LEB2 Submit click is the students'. -->
+
+<h1 style="font-size:22pt;margin-bottom:4pt">CPE 334 Final Project Delivery</h1>
+
+<p style="font-size:13pt;margin-top:0">Complete integrated and verified product release</p>
+
+| | |
+|---|---|
+| Team (LEB2 group) | Nine's AI |
+| Theme and context | Theme 8, Habit and Activity Tracking System (GWS §6.8). Context: a general habit programme with no named organisation (ADR 0003) |
+| Repository | https://github.com/phittayanan/habit-tracker |
+| Submission deadline | 13 Dec 2026 23:59 (FD §4; LEB2 per Issue #209; re-read on LEB2 before submitting) |
+| Submitted release | To fill: tag `v3.0` (annotated), its commit and the release PR from `staging` into `main`. Source: `git show v3.0`, the release PR. Fill: after the final release, `from v3.0`. The submitted tag is never moved; later commits do not replace it (FD §4.2) |
+| Deployed URL and version | To fill: https://habit-tracker-rfi4eg2u4q-as.a.run.app, the page's build label and the Cloud Run revision. Source: the `v3.0` deploy run and release record. Fill: after the final release, `from v3.0` |
+| Demonstration video | To fill: YouTube link (anyone with the link can view) and its title; details in Part E, page {{page:e-1}}. Source: YouTube. Fill: after the video, `from v3.0` |
+
+| Student | Student ID | GitHub |
+|---|---|---|
+| Phittayanan Tiencharoen | [student ID — fill privately] | phittayanan |
+| Phuttipong Phankitnirundorn | [student ID — fill privately] | projectnewy |
+
+## Navigation {#navigation}
+
+One row per rubric part (FD §1). Page numbers refer to this PDF. Each "IDs covered" cell is filled from the sources in the last column, `from v3.0`. Contribution table: page {{page:b-6}}. AI-use declaration: page {{page:b-7}}. Known limitations: page {{page:d-11}}.
+
+| Part | Points | Pages | IDs covered | Main sources |
+|---|---|---|---|---|
+| A. Final working product | 35 | {{pages:part-a}} | To fill: F-01 to F-17; journey and figure IDs; AC IDs shown. Fill: after the final release | `docs/features.md`; release record of `v3.0` |
+| B. Engineering process and team evidence | 15 | {{pages:part-b}} | To fill: tags `v1.0` to `v3.0`; the two chains (Issue → PR); TDD rows. Fill: after the final release | git tags and release PRs; `docs/ai-use.md` |
+| C. Final requirements and verification traceability | 20 | {{pages:part-c}} | To fill: BR-01 to BR-15, FR-01 to FR-23, NFR-01 to NFR-09; F-01 to F-17; TC IDs. Fill: after the final release | `docs/traceability.md`; Appendices A to E |
+| D. Final QA and Product Definition of Done | 20 | {{pages:part-d}} | To fill: final test and CI runs; UAT-01 to UAT-04 re-test; defect and debt IDs; DoD items. Fill: after the final release | CI runs on `v3.0`; `docs/labs/lab-06/`; deploy run |
+| E. Demonstration video | 10 | {{pages:part-e}} | To fill: video title, link, release, timestamps. Fill: after the video | YouTube |
+| Appendices | | {{pages:appendix}} | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADRs | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
+
+### Criteria and their sections {#criteria}
+
+A criterion may span several short sections (style guide rule 1); this table lists all of them.
+
+| Part | Criterion (FD) | Sections and pages |
+|---|---|---|
+| A | §3.1 Complete workflows and domain rules | A.1 (p. {{page:a-1}}), A.2 (p. {{page:a-2}}), A.4 (p. {{page:a-4}}) |
+| A | §3.1 Persistence, access and error handling | A.3 (p. {{page:a-3}}), A.5 (p. {{page:a-5}}), A.6 (p. {{page:a-6}}), D.8 (p. {{page:d-8}}) |
+| B | §3.2 Engineering chain, release history, TDD and two chains | B.1 (p. {{page:b-1}}), B.2 (p. {{page:b-2}}), B.3 (p. {{page:b-3}}), B.4 (p. {{page:b-4}}), B.5 (p. {{page:b-5}}) |
+| B | §4.1 Contributions and AI-use declaration | B.6 (p. {{page:b-6}}), B.7 (p. {{page:b-7}}) |
+| C | §3.3 Final SRS, features, SDS, contracts with AC and STS | C.4 (p. {{page:c-4}}), App. A (p. {{page:app-a}}), App. B (p. {{page:app-b}}), App. C (p. {{page:app-c}}), App. D (p. {{page:app-d}}), App. E (p. {{page:app-e}}) |
+| C | §3.3 Requirement-to-verification results and NFR targets | C.1 (p. {{page:c-1}}), C.2 (p. {{page:c-2}}), C.3 (p. {{page:c-3}}) |
+| D | §3.4 Final tests and independent acceptance | D.1 (p. {{page:d-1}}), D.2 (p. {{page:d-2}}), D.3 (p. {{page:d-3}}), D.4 (p. {{page:d-4}}), D.5 (p. {{page:d-5}}) |
+| D | §3.4 Defects, deployment and handoff | D.6 (p. {{page:d-6}}), D.7 (p. {{page:d-7}}), D.8 (p. {{page:d-8}}), D.9 (p. {{page:d-9}}) |
+| D | §3.4 Definition of Done and remaining debt | D.10 (p. {{page:d-10}}), D.11 (p. {{page:d-11}}) |
+| E | §3.5 and §4.1 Demonstration video | E.1 (p. {{page:e-1}}), E.2 (p. {{page:e-2}}) |
+
+### Sources
+
+Source tags as in Deliverables 1 and 2 (D1, D2, FD, GWS, L5, KIT, SG, LEB2, SRS, SDS, ADR, #n). FD is the handout `project_final_delivery_v1.pdf`.
+
+### Contents
+
+<!-- toc -->
