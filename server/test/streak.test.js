@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import request from 'supertest';
 import { PrismaClient } from '@prisma/client';
-import { createApp } from '../src/app.js';
+import { createApp, protectedRoutes } from '../src/app.js';
 import { listGoals } from '../src/services/goal.js';
 import { readCalendar } from '../src/services/calendar.js';
 
@@ -48,7 +48,7 @@ beforeEach(async () => {
 });
 after(async () => db.$disconnect());
 
-test('TC-162: editing an entry below target, back, and deleting it changes both streaks on the next read', async () => {
+test('TC-162: a new entry, an edit below target, an edit back and a delete change both streaks on the next read', async () => {
   const goal = await makeGoal({ start: day(-3), end: day(10) });
   const rows = [];
   for (const n of [-3, -2, -1]) rows.push(await enter(goal, day(n), 8));
@@ -61,6 +61,9 @@ test('TC-162: editing an entry below target, back, and deleting it changes both 
   assert.deepEqual(await streaks(goal.id), [3, 3]);
   await request(app).delete(`/api/goals/${goal.id}/entries/${middle.id}`).set('Cookie', cookies.a).expect(204);
   assert.deepEqual(await streaks(goal.id), [1, 1]);
+  // A new entry today that meets the target joins the run ending yesterday.
+  await request(app).post(`/api/goals/${goal.id}/entries`).set('Cookie', cookies.a).send({ entryDate: day(0), value: 8 }).expect(201);
+  assert.deepEqual(await streaks(goal.id), [2, 2]);
 });
 
 test('TC-163: list and detail fields; null for an ended goal; 401, 403 and 404 in contract order', async () => {
@@ -75,6 +78,10 @@ test('TC-163: list and detail fields; null for an ended goal; 401, 403 and 404 i
   assert.equal(runningItem.currentStreak, 2);
   assert.ok(Object.hasOwn(endedItem, 'currentStreak'));
   assert.equal(endedItem.currentStreak, null);
+  // The list as other callers: B sees only B's goals, the Manager 403, anonymous 401.
+  assert.deepEqual((await request(app).get('/api/goals').set('Cookie', cookies.b).expect(200)).body.goals, []);
+  assert.equal((await request(app).get('/api/goals').set('Cookie', cookies.manager)).status, 403);
+  assert.equal((await request(app).get('/api/goals')).status, 401);
 
   // Section 7: the detail is the list item plus bestStreak.
   assert.deepEqual((await detail(running.id).expect(200)).body, { goal: { ...runningItem, bestStreak: 2 } });
@@ -89,6 +96,9 @@ test('TC-163: list and detail fields; null for an ended goal; 401, 403 and 404 i
   for (const id of ['99999', 'abc', '01', '1.5', '+1', '0', '-1', '2147483648']) {
     assert.deepEqual((await detail(id).expect(404)).body, notFound, id);
   }
+  const route = protectedRoutes.find(entry => entry.method === 'get' && entry.path === '/api/goals/:id');
+  assert.ok(route, 'TC-08 lists get /api/goals/:id');
+  assert.deepEqual(route.roles, ['PARTICIPANT']);
 });
 
 test('TC-176: on the first day of a month the calendar shows the same current streak as the goals list, for today only', async () => {

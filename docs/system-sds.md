@@ -252,13 +252,13 @@ Accepted as a baseline on PR #23. Exact paths and shapes are set in the feature 
 | `POST /api/templates` | Create a template | 1 | FR-05 |
 | `PATCH /api/templates/:id` | Edit a template that no goal uses | 1 | FR-07 |
 | `POST /api/templates/:id/retire` | Retire a template | 2 | FR-08 |
-| `GET /api/goals` | The caller's own goals, each with progress | 1 | FR-10, FR-12 |
+| `GET /api/goals` | The caller's own goals, each with progress and, from #205, `currentStreak` (`null` when ended) | 1 | FR-10, FR-12, FR-20 |
 | `POST /api/goals` | Create a goal for the caller | 1 | FR-10 |
 | `POST /api/goals/:id/entries` | Record a value for a day | 1 | FR-11 |
 | `GET /api/goals/:id/entries` | List the entries of the caller's goal | 1 | FR-12, FR-13 |
 | `PATCH` and `DELETE /api/goals/:id/entries/:entryId` | Edit or delete an entry | 2 | FR-17 |
 | `PATCH /api/goals/:id` | Change the daily target from today on | 2 | FR-18 |
-| `GET /api/calendar?month=YYYY-MM` | The caller's month: per day the state (colour) and, per goal active that day, the target, total, met and entries. Serves the calendar, the day box and the List; `GET /api/entries?month` was dropped (ADR 0072). Built in Issue #155 with `state` `null` on every day; Issue #156 fills it (ADR 0097) | 2 | FR-15, FR-16, FR-19 |
+| `GET /api/calendar?month=YYYY-MM` | The caller's month: per day the state (colour) and, per goal active that day, the target, total, met and entries. Serves the calendar, the day box and the List; `GET /api/entries?month` was dropped (ADR 0072). Built in Issue #155 with `state` `null` on every day; Issue #156 fills it (ADR 0097). From #205 each goal in today's item also has `currentStreak` (F-16) | 2 | FR-15, FR-16, FR-19, FR-20 |
 | `GET /api/goals/:id` | One goal with its current and best streak (detail page). Built in #205, not released | 3 | FR-20 |
 | `PUT /api/goals/:id/reminder` | Store a reminder time and weekdays on a goal; `DELETE` on the same path removes it (ADR 0086) | 3 | FR-21 |
 

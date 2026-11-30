@@ -100,7 +100,7 @@ export function App({ extraPage }) {
   else if (path === '/goals') page = <GoalList navigate={navigate} onUnauthenticated={unauthenticated} />;
   else if (path === '/goals/new') page = <GoalForm navigate={navigate} onUnauthenticated={unauthenticated} />;
   // F-16: any other /goals/<x> is a detail address; the server answers "Goal not found." for a bad id (OP-16.4).
-  else if (/^\/goals\/[^/]+\/?$/.test(path)) page = <GoalDetail key={path} id={path.split('/')[2]} navigate={navigate} onUnauthenticated={unauthenticated} />;
+  else if (/^\/goals\/(?!new\/?$)[^/]+\/?$/.test(path)) page = <GoalDetail key={path} id={path.split('/')[2]} navigate={navigate} onUnauthenticated={unauthenticated} />;
   return <>
     <header className="topbar">
       <div className="identity">{user.displayName}</div>
