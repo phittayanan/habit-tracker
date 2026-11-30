@@ -1,6 +1,6 @@
 # 0107. Blocked-by kinds: (to start) and (to close)
 
-Status: agreed by phittayanan and projectnewy in Discord #talk on 2026-11-28 (proposal by phittayanan at 16:44 +07:00; projectnewy agreed at 18:13 +07:00 and added three points; phittayanan accepted all of them at 18:23 +07:00). Amends [ADR 0057](0057-work-until-blocked.md) rule 1 and [ADR 0094](0094-merge-and-worktree-rules.md) rules 3 and 5. Implementation owner phittayanan, reviewer and merger projectnewy (Issue #207).
+Status: agreed by phittayanan and projectnewy in Discord #talk on 2026-11-28 (proposal by phittayanan at 16:44 +07:00; projectnewy agreed at 18:13 +07:00 and added four points, three on the rule and one on timing; phittayanan accepted all of them at 18:23 +07:00). Amends [ADR 0057](0057-work-until-blocked.md) rules 1 and 2 and [ADR 0094](0094-merge-and-worktree-rules.md) rules 3 and 5. Implementation owner phittayanan, reviewer and merger projectnewy (Issue #207).
 
 ## Context
 
