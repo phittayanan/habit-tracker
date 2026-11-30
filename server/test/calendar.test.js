@@ -70,9 +70,9 @@ test('TC-120: the current month has the section 7 shape, one item per day, entri
     else assert.ok(['ALL_MET', 'SOME_MET', 'NONE_MET', 'NOTHING'].includes(item.state), item.date);
   }
   assert.deepEqual(dayOf(res.body, day(0)), { date: day(0), state: 'SOME_MET', goals: [
-    { goalId: w.id, name: 'Water', unit: 'glasses', kind: 'COUNT', target: 8, total: 5, met: false, minValue: 1, maxValue: 12,
+    { goalId: w.id, name: 'Water', unit: 'glasses', kind: 'COUNT', target: 8, total: 5, met: false, minValue: 1, maxValue: 12, currentStreak: 1, // F-16: D-1 met, today not yet
       entries: [{ id: res.body.days.find(i => i.date === day(0)).goals[0].entries[0].id, value: 2 }, { id: res.body.days.find(i => i.date === day(0)).goals[0].entries[1].id, value: 3 }] },
-    { goalId: s.id, name: 'Sleep', unit: 'minutes', kind: 'TIME', target: 420, total: 430, met: true, minValue: 0, maxValue: 720,
+    { goalId: s.id, name: 'Sleep', unit: 'minutes', kind: 'TIME', target: 420, total: 430, met: true, minValue: 0, maxValue: 720, currentStreak: 1, // F-16: today met
       entries: [{ id: res.body.days.find(i => i.date === day(0)).goals[1].entries[0].id, value: 430 }] },
   ] });
   const ids = dayOf(res.body, day(0)).goals[0].entries.map(e => e.id);

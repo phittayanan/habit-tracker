@@ -15,3 +15,5 @@ export function minutesHint(typed) {
 
 // An amount with its unit; a Time amount in hours and minutes.
 export const amountText = (value, template) => (template.kind === 'TIME' ? formatMinutes(value) : `${value} ${template.unit}`);
+// F-16 streak lengths: "1 day", otherwise "N days" (OP-16.4).
+export const daysText = count => `${count} ${count === 1 ? 'day' : 'days'}`;
