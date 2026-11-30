@@ -60,7 +60,7 @@ Boundaries: the first day of a goal; the last day, today; the day after the end 
 
 - Goals page: "Current streak: 3 days" ("1 day", "0 days") under "N of M days met". An ended goal has no such line.
 - Calendar: the same line on each goal card when the chosen day is today; no line for another day.
-- "Details" link on each goal, with an accessible name that includes the goal, for example "Details of Sleep". It opens `/goals/:id`. It sits right under the streak line (under "N of M days met" for an ended goal), before "Change target", so it is the goal's first Tab stop (OP-16.4).
+- "Details" link on each goal, with an accessible name that includes the goal, for example "Details of Sleep". It opens `/goals/:id`. It sits right under the streak line (under "N of M days met" for an ended goal), so on a running goal the Tab order is "Change target", "Details", then the reminder controls (OP-16.4).
 - Detail page: the template name as heading, the current daily target, start and end dates, state, "N of M days met", "Current streak" (only while the goal has not ended), "Best streak: 5 days", and a link back to "Goals". Time targets show hours and minutes (ADR 0065). The page is read-only: no "Change target" and no reminder controls (OP-16.4).
 - Both streak lines use "1 day" and "N days" (0 days, 2 days). A goal that has not started shows its state as on the goals page ("Active"), "0 of 0 days met", "Current streak: 0 days" and "Best streak: 0 days" (OP-16.4).
 - "Goals" is a plain link to `/goals`. Opening or reloading `/goals/:id` directly shows the page.
@@ -124,7 +124,7 @@ No new table, column or migration.
 |---|---|---|
 | OP-16.1 | Ended goals; where the current streak shows; detail page content (SRS A-10) | Decided by projectnewy (ADR 0089 to ADR 0091); phittayanan agreed in the review of 95c47f8 (PR #174) |
 | OP-16.2 | 0 for a goal not started; best streak counted up to today or the end date; a day total equal to the target counts | Drafted by Claude Code from BR-07 and BR-13; accepted by projectnewy on 2026-11-27; phittayanan agreed in the review of 95c47f8 (PR #174) |
-| OP-16.4 | Edge cases found before the first test (Issue #205, Definition of Ready): calendar streak across a month edge; today-only field; other months and List view; place of "Details" and Tab order; read-only detail page; not-started goal and plural; "Goals" link, loading, error and expired session; bad addresses and ids | Found by Claude Code subagents on 2026-11-30 and proposed by Claude Code; phittayanan answered yes to each, one at a time, in chat on 2026-11-30. projectnewy reviews in the Issue #205 PR |
+| OP-16.4 | Edge cases found before the first test (Issue #205, Definition of Ready): calendar streak across a month edge; today-only field; other months and List view; place of "Details" and Tab order (corrected the same day: "Change target" sits above the progress line); read-only detail page; not-started goal and plural; "Goals" link, loading, error and expired session; bad addresses and ids | Found by Claude Code subagents on 2026-11-30 and proposed by Claude Code; phittayanan answered yes to each, one at a time, in chat on 2026-11-30. projectnewy reviews in the Issue #205 PR |
 | OP-16.3 | API fields and shapes, the address `/goals/:id`, the "Details" link, screen texts | Drafted by Claude Code (the endpoint is in SDS 4.4); accepted by projectnewy on 2026-11-27; phittayanan agreed in the review of 95c47f8 (PR #174) |
 
 ## 13. Revision history
