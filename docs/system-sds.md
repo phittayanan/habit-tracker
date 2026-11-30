@@ -187,7 +187,7 @@ The last column is the state at `v2.1` (Issue #161).
 | 2 | Template retire (the `state` column is already there) | Rule: ADR 0017. Sprint: SRS FR-08 and features O-4 | built (#152, `v2.0`) |
 | 2 | Template kind, `COUNT` or `TIME` (an additive column; existing rows become `COUNT`) | ADR 0064, ADR 0065; Issue #151 | built (#168, `v2.0`) |
 | 3 | Reminder time and weekdays per goal (stored, nothing is sent), in a new table `GoalReminder` with one row per goal; the migration is additive, and the reminder is deleted with its goal (ADR 0099; F-17 section 8) | Rule: ADR 0016, BR-14, ADR 0086, ADR 0099. Sprint: ADR 0021 | built (#158, `v2.1`) |
-| 3 | Streaks: computed from entries and goal versions, never stored | Rule: ADR 0015. Sprint: ADR 0021 | **not built** (F-16) |
+| 3 | Streaks: computed from entries and goal versions, never stored | Rule: ADR 0015. Sprint: ADR 0021 | built (#205, not released) |
 
 Progress and streaks are computed from entries each time, so an edit needs no extra update step (ADR 0009). Calendar colours are computed the same way (BR-15).
 
@@ -214,7 +214,7 @@ One layout for everyone: a top bar with the user's name, the role's menu items a
 | Month calendar at `/calendar`, the Participant's first page (Monday first, month arrows) with the chosen day (today at start) in a side panel on desktop and a centre box on phone: every goal active that day with a Check in input by template kind (− / + or a 15-minute bar) and a typed row. The streak is not shown in Sprint 2; it comes in Sprint 3 with FR-20 (decided on PR #23). Contract: `docs/sprints/sprint-2/F-11-month-calendar.md` | Participant | 2 | FR-15, ADR 0037, ADR 0047, ADR 0021, ADR 0063 to ADR 0069 |
 | Calendar colours: green all met, yellow some met, red none met, grey nothing recorded, each with a sign; today live | Participant | 2 | FR-16, ADR 0040, ADR 0045, ADR 0046, ADR 0070 |
 | Calendar and List switch (list is grouped by day, newest first, for the same month) | Participant | 2 | FR-19, ADR 0041, ADR 0048, ADR 0071 |
-| Goal detail page at `/goals/:id`: a short summary with the best streak (ADR 0091; F-16). **Not built at `v2.1`** | Participant | 3 | FR-20, ADR 0042 |
+| Goal detail page at `/goals/:id`: a short read-only summary with the best streak (ADR 0091; F-16, OP-16.4). Built in #205, not released | Participant | 3 | FR-20, ADR 0042 |
 | Reminder on each goal of the goals page: show, set, change, remove (ADR 0086 to ADR 0088; F-17) | Participant | 3 | FR-21 |
 
 Sprint 1 does not build the calendar; the calendar becomes the Participant's first screen in Sprint 2 (SRS A-3), on its own page `/calendar`, and the goals page stays (ADR 0073). The look is plain, with colour only on the calendar (ADR 0044). Desktop is designed first, and the screens also work at 375 px wide (ADR 0038, NFR-05).
@@ -259,7 +259,7 @@ Accepted as a baseline on PR #23. Exact paths and shapes are set in the feature 
 | `PATCH` and `DELETE /api/goals/:id/entries/:entryId` | Edit or delete an entry | 2 | FR-17 |
 | `PATCH /api/goals/:id` | Change the daily target from today on | 2 | FR-18 |
 | `GET /api/calendar?month=YYYY-MM` | The caller's month: per day the state (colour) and, per goal active that day, the target, total, met and entries. Serves the calendar, the day box and the List; `GET /api/entries?month` was dropped (ADR 0072). Built in Issue #155 with `state` `null` on every day; Issue #156 fills it (ADR 0097) | 2 | FR-15, FR-16, FR-19 |
-| `GET /api/goals/:id` | One goal with its current and best streak (detail page). **Not built at `v2.1`** | 3 | FR-20 |
+| `GET /api/goals/:id` | One goal with its current and best streak (detail page). Built in #205, not released | 3 | FR-20 |
 | `PUT /api/goals/:id/reminder` | Store a reminder time and weekdays on a goal; `DELETE` on the same path removes it (ADR 0086) | 3 | FR-21 |
 
 ## 5. Roles and Permissions

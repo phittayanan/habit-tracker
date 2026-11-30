@@ -13,7 +13,7 @@ Sprint 3 contract (Deliverable 2 Part C, [Issue #157](https://github.com/phittay
 | Depends on | F-08, F-09, F-13; F-14 (target of a day); F-11 for the streak on the calendar |
 | Needed by | none |
 | Author / reviewer | projectnewy / phittayanan |
-| Status | In progress: Issue #205 (edge cases OP-16.4 settled 2026-11-30) |
+| Status | Built in Issue #205 (edge cases OP-16.4 settled 2026-11-30); tests seen failing at `6a0e889`, passing at `cf4b4e2` |
 
 ## 2. Behaviour and workflow
 
