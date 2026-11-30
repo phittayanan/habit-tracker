@@ -33,7 +33,7 @@ Issue #161. One row per requirement: requirement → feature → sprint → AC (
 | FR-17 | BR-11 | F-13 | 2 | AC-13.1 to AC-13.10 | TC-38, TC-144 to TC-151 | `entry-edit.test.js`, `entry-edit.spec.js` | Pass (CI) | `v2.0` |
 | FR-18 | BR-12 | F-14 | 2 | AC-14.1 to AC-14.9 | TC-39, TC-152 to TC-159 | `progress-rules.test.js`, `goal-change.test.js`, `goal-target-migration.test.js`, `goal-change.spec.js` | Pass (CI) | `v2.0` |
 | FR-19 | none | F-15 | 2 | AC-15.1 to AC-15.6 | TC-40, TC-121, TC-125, TC-126, TC-47, TC-48 | `day-colours.spec.js`, `calendar.test.js`, `time-format.test.js` | Pass (CI) | `v2.0` |
-| FR-20 | BR-13 | F-16 | 3 | AC-16.1 to AC-16.9 | TC-41, TC-42, TC-160 to TC-166 | none | **Not run:** F-16 is not built and none of its tests is written | not released |
+| FR-20 | BR-13 | F-16 | 3 | AC-16.1 to AC-16.9 | TC-41, TC-42, TC-160 to TC-166, TC-176 | none | **Not run:** F-16 is not built and none of its tests is written | not released |
 | FR-21 | BR-14 | F-17 | 3 | AC-17.1 to AC-17.9 | TC-43, TC-167 to TC-175 | `reminder.test.js`, `reminder-rules.test.js`, `reminder.spec.js` | Pass (CI); TC-167 (review) passed in projectnewy's [review of b35e654](https://github.com/phittayanan/habit-tracker/pull/183#pullrequestreview-6090978739) of PR #183 | `v2.1` |
 | FR-22 | none | F-02 | 1 | AC-02.1 to AC-02.5 | TC-07, TC-08, TC-66, TC-67 | `auth.spec.js`, `auth.test.js` (TC-08 also in every route test file) | Pass (CI) | `v1.0` |
 | FR-23 | BR-09 | F-06, F-04, F-05 | 1; retire 2 | AC-06.3, AC-04.7; the retire refusal in F-05 | TC-17, TC-18, TC-19 | `template.test.js`, `template-edit.test.js`, `template-retire.test.js` | Pass (CI) | `v1.0`; retire `v2.0` |
@@ -56,7 +56,7 @@ Issue #161. One row per requirement: requirement → feature → sprint → AC (
 
 | Gap | Affected IDs | State | Where it is planned |
 |---|---|---|---|
-| F-16 streaks not built; 9 planned tests not written | FR-20, BR-13, AC-16.1 to AC-16.9, TC-41, TC-42, TC-160 to TC-166 | Open | plan row "F-16 streaks", [readiness-and-plan.md](deliverable-2/readiness-and-plan.md) section 3 |
+| F-16 streaks not built; 10 planned tests not written | FR-20, BR-13, AC-16.1 to AC-16.9, TC-41, TC-42, TC-160 to TC-166, TC-176 | Open | plan row "F-16 streaks", [readiness-and-plan.md](deliverable-2/readiness-and-plan.md) section 3 |
 | NFR-08 asks for "a coverage report from CI"; CI produces none, so TC-51 is a local run | NFR-08, TC-51 | Open | plan row "Hardening" (#27), [readiness-and-plan.md](deliverable-2/readiness-and-plan.md) section 3 |
 | TC-50 (timed clean clone) not repeated since Lab 5 | NFR-07 | Open | with the final release: owner projectnewy, 11 Dec (team target, depends on the final release being ready; chosen by phittayanan, agreed by projectnewy in the [comment of 2026-11-28](https://github.com/phittayanan/habit-tracker/pull/202#issuecomment-7239366579) on PR #202); [status.md](deliverable-2/status.md) remaining work |
 | No outside user test on `v2.0` or `v2.1` | all Sprint 2 and Sprint 3 AC | Open | Lab 6 UAT cases re-run on the final release (FD §3.4): owner projectnewy, 11 Dec (team target, depends on the final release being ready and the partner team's availability; chosen by phittayanan, agreed by projectnewy in the [comment of 2026-11-28](https://github.com/phittayanan/habit-tracker/pull/202#issuecomment-7239366579) on PR #202); [status.md](deliverable-2/status.md) remaining work |
@@ -111,7 +111,7 @@ Test IDs (`TC-nn`) map to the list below. Auth tests exist under `server/test/` 
 | BR-11 | FR-17 | F-13 | AC-13.1 to AC-13.10 | TC-38, TC-144 to TC-151 | 2 | #150 ([contract](sprints/sprint-2/F-13-entry-edit-delete.md)), #154 |
 | BR-12 | FR-18 | F-14 | AC-14.1 to AC-14.9 | TC-39, TC-152 to TC-159 | 2 | #150 ([contract](sprints/sprint-2/F-14-goal-change.md)), #153 (ADR 0092, ADR 0093) |
 | none | FR-19 | F-15 | AC-15.1 to AC-15.6 | TC-40, TC-121, TC-125, TC-126, TC-47, TC-48 | 2 | #151 ([contract](sprints/sprint-2/F-15-calendar-list.md)), #156 ([evidence](colours-list-implementation-evidence.md)) |
-| BR-13 | FR-20 | F-16 | AC-16.1 to AC-16.9 | TC-41, TC-42, TC-160 to TC-166 | 3 | #157 ([contract](sprints/sprint-3/F-16-streaks.md)); no code Issue yet |
+| BR-13 | FR-20 | F-16 | AC-16.1 to AC-16.9 | TC-41, TC-42, TC-160 to TC-166, TC-176 | 3 | #157 ([contract](sprints/sprint-3/F-16-streaks.md)); code Issue #205 |
 | BR-14 | FR-21 | F-17 | AC-17.1 to AC-17.9 | TC-43, TC-167 to TC-175 | 3 | #157 ([contract](sprints/sprint-3/F-17-stored-reminder.md)), #158 (ADR 0099, ADR 0100) |
 | none | FR-22 | F-02 | AC-02.1 to AC-02.5 | TC-07, TC-08, TC-66, TC-67 | 1 | #30, #32, #9, [implementation](https://github.com/phittayanan/habit-tracker/pull/34) |
 | BR-09 | FR-23 | F-06, F-04 | AC-06.3, AC-04.7 | TC-17, TC-18 (create, edit); TC-19 (retire, Sprint 2) | 1 | #30, #36, #53, #9, [implementation](https://github.com/phittayanan/habit-tracker/pull/37), #152 (retire, [evidence](template-retire-implementation-evidence.md)) |
