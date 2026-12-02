@@ -1,4 +1,5 @@
 import { computeProgress } from './progress-rules.js';
+import { computeStreaks } from './streak-rules.js';
 import { parseReminder, toReminder } from './reminder-rules.js';
 import { bangkokToday, goalState, targetWithinMaximum, targetAboveMinimum, hasActiveGoal, parseTargetChange, effectiveFrom } from './goal-rules.js';
 const dateText = value => value.toISOString().slice(0, 10);
@@ -13,17 +14,31 @@ export function toGoal(row, today) {
     reminder: toReminder(row.reminder),
   };
 }
+// One goal with progress (F-09) and streaks (F-16), all from the same today so they cannot disagree across midnight.
+function withStats(row, entries, today) {
+  const goal = toGoal(row, today);
+  const own = entries.filter(entry => entry.goalId === row.id).map(entry => ({ entryDate: dateText(entry.entryDate), value: Number(entry.value) }));
+  // Each day is judged against its own target version (F-14, ADR 0075).
+  const targets = row.targets.map(version => ({ effectiveFrom: dateText(version.effectiveFrom), dailyTarget: Number(version.dailyTarget) }));
+  const streaks = computeStreaks({ ...goal, targets }, own, today);
+  return { item: { ...goal, progress: computeProgress({ ...goal, targets }, own, today), currentStreak: streaks.current }, bestStreak: streaks.best };
+}
+const goalInclude = { template: true, targets: true, reminder: true };
+const entryFields = { goalId: true, entryDate: true, value: true };
 export async function listGoals(db, user, now = new Date()) {
   const today = bangkokToday(now);
-  const rows = await db.goal.findMany({ where: { participantId: user.id }, include: { template: true, targets: true, reminder: true }, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }] });
-  const entries = rows.length ? await db.entry.findMany({ where: { goalId: { in: rows.map(row => row.id) } }, select: { goalId: true, entryDate: true, value: true } }) : [];
-  return rows.map(row => {
-    const goal = toGoal(row, today);
-    const own = entries.filter(entry => entry.goalId === row.id).map(entry => ({ entryDate: dateText(entry.entryDate), value: Number(entry.value) }));
-    // Each day is judged against its own target version (F-14, ADR 0075); the response keeps its shape.
-    const targets = row.targets.map(version => ({ effectiveFrom: dateText(version.effectiveFrom), dailyTarget: Number(version.dailyTarget) }));
-    return { ...goal, progress: computeProgress({ ...goal, targets }, own, today) };
-  });
+  const rows = await db.goal.findMany({ where: { participantId: user.id }, include: goalInclude, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }] });
+  const entries = rows.length ? await db.entry.findMany({ where: { goalId: { in: rows.map(row => row.id) } }, select: entryFields }) : [];
+  return rows.map(row => withStats(row, entries, today).item);
+}
+// F-16 GET /api/goals/:id: the list item plus bestStreak (contract section 7). The route has already checked the owner.
+export async function readGoal(db, user, goalId, now = new Date()) {
+  const today = bangkokToday(now);
+  const row = await db.goal.findFirst({ where: { id: goalId, participantId: user.id }, include: goalInclude });
+  if (!row) return null;
+  const entries = await db.entry.findMany({ where: { goalId }, select: entryFields });
+  const { item, bestStreak } = withStats(row, entries, today);
+  return { ...item, bestStreak };
 }
 export async function createGoal(db, user, data) {
   return db.$transaction(async tx => {

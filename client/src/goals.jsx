@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
-import { amountText, minutesHint } from './time-format.js';
+import { amountText, daysText, minutesHint } from './time-format.js';
 import { DeleteAsk, deleteEntry, editEntry } from './entry-edit.jsx';
 export function bangkokToday(instant = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(instant);
@@ -247,10 +247,37 @@ export function GoalList({ navigate, onUnauthenticated }) {
       <p>{goal.startDate} – {goal.endDate}</p>
       <p>{goal.state === 'ACTIVE' ? 'Active' : 'Ended'}</p>
       <p>{goal.progress.daysMet} of {goal.progress.daysSoFar} days met</p>
+      {goal.currentStreak !== null ? <p>Current streak: {daysText(goal.currentStreak)}</p> : null}
+      <p><a href={`/goals/${goal.id}`} aria-label={`Details of ${goal.template.name}`} onClick={event => follow(event, navigate, `/goals/${goal.id}`)}>Details</a></p>
       <Reminder goal={goal} onUnauthenticated={onUnauthenticated} onChange={reminder => setGoals(list => list.map(item => (item.id === goal.id ? { ...item, reminder } : item)))} />
       <EntryPanel goal={goal} onUnauthenticated={onUnauthenticated} onSaved={load} />
     </li>)}</ul> : null}
   </>;
+}
+// F-16 goal detail page (contract section 6, OP-16.4): read-only summary with the best streak.
+export function GoalDetail({ id, navigate, onUnauthenticated }) {
+  const [goal, setGoal] = useState(null);
+  const [message, setMessage] = useState('');
+  useEffect(() => {
+    let active = true;
+    api(`/api/goals/${encodeURIComponent(id)}`, {}, onUnauthenticated).then(body => { if (active) setGoal(body.goal); })
+      .catch(error => { if (active) setMessage(error.message); });
+    return () => { active = false; };
+  }, [id]);
+  return <div className="goal-detail">
+    <p><a href="/goals" onClick={event => follow(event, navigate, '/goals')}>Goals</a></p>
+    {message ? <p role="alert" className="error">{message}</p> : null}
+    {goal === null && !message ? <p role="status">Loading…</p> : null}
+    {goal ? <>
+      <h1>{goal.template.name}</h1>
+      <p>Daily target: {amountText(goal.dailyTarget, goal.template)}</p>
+      <p>{goal.startDate} – {goal.endDate}</p>
+      <p>{goal.state === 'ACTIVE' ? 'Active' : 'Ended'}</p>
+      <p>{goal.progress.daysMet} of {goal.progress.daysSoFar} days met</p>
+      {goal.currentStreak !== null ? <p>Current streak: {daysText(goal.currentStreak)}</p> : null}
+      <p>Best streak: {daysText(goal.bestStreak)}</p>
+    </> : null}
+  </div>;
 }
 export function GoalForm({ navigate, onUnauthenticated }) {
   const [templates, setTemplates] = useState(null);

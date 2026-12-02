@@ -47,7 +47,7 @@ Issue #161, read 2026-11-28. States: **planned** (contract only), **in progress*
 | F-13 Entry edit and delete | 2 | `sprints/sprint-2/F-13-entry-edit-delete.md` (#150) | #154, PR #184 | accepted | `v2.0` |
 | F-14 Goal change | 2 | `sprints/sprint-2/F-14-goal-change.md` (#150) | #153, PR #176 | accepted | `v2.0` |
 | F-15 Calendar and List history | 2 | `sprints/sprint-2/F-15-calendar-list.md` (#151) | #156, PR #185 | accepted | `v2.0` |
-| F-16 Streaks | 3 | `sprints/sprint-3/F-16-streaks.md` (#157) | no code Issue yet | **planned** | not released |
+| F-16 Streaks | 3 | `sprints/sprint-3/F-16-streaks.md` (#157, OP-16.4 in #205) | #205, PR pending | **built, in review** | not released |
 | F-17 Stored reminder | 3 | `sprints/sprint-3/F-17-stored-reminder.md` (#157) | #158, PR #183 | accepted | `v2.1` |
 
 "Accepted" here is the team's release acceptance. No outside user test has run on `v2.0` or `v2.1`.
