@@ -30,7 +30,7 @@ export function createApp({ db, registerTestRoutes, serveClient = true } = {}) {
   const clientDir = fileURLToPath(new URL('../../client/dist/', import.meta.url));
   if (serveClient && existsSync(clientDir)) {
     app.use(express.static(clientDir));
-    app.get(['/login', '/', '/templates', '/templates/new', '/templates/:id/edit', '/goals', '/goals/new', '/calendar'], (req, res) => {
+    app.get(['/login', '/', '/templates', '/templates/new', '/templates/:id/edit', '/goals', '/goals/new', '/goals/:id', '/calendar'], (req, res) => {
       res.set('Cache-Control', 'no-store').sendFile('index.html', { root: clientDir });
     });
   }

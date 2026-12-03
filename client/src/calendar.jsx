@@ -2,7 +2,7 @@
 // The day colour, sign and legend (F-12) and the Calendar / List switch (F-15) are from Issue #156.
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { api } from './api.js';
-import { formatMinutes } from './time-format.js';
+import { daysText, formatMinutes } from './time-format.js';
 import { DAY_STATES, LEGEND, chipText } from './day-states.js';
 import { DayList } from './calendar-list.jsx';
 import { DeleteAsk, deleteEntry, editEntry } from './entry-edit.jsx';
@@ -316,6 +316,7 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
     <h3>{goal.name}</h3>
     <p className="goal-total">{goal.kind === 'TIME' ? `${formatMinutes(total)} / ${formatMinutes(goal.target)}` : `${total} / ${goal.target} ${goal.unit}`}</p>
     {goal.met ? <p className="met">✓ met</p> : null}
+    {goal.currentStreak !== undefined ? <p>Current streak: {daysText(goal.currentStreak)}</p> : null}
     <div className="progress" role="progressbar" aria-label={`${goal.name} progress`} aria-valuemin={0} aria-valuemax={goal.target}
       aria-valuenow={Math.min(total, goal.target)} aria-valuetext={`${withUnit(total, goal)} of ${withUnit(goal.target, goal)}`}>
       <span style={{ width: `${pct}%` }} />
