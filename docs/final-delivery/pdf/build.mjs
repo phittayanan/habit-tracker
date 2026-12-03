@@ -1,4 +1,4 @@
-// Builds pdf/dist/FD_sec31_EN-010_P8.pdf from front.md, part-a.md to part-e.md and appendix.md (Issue #209; copied from the Deliverable 2 build, docs/deliverable-2/pdf/build.mjs).
+// Builds pdf/dist/FD_sec31_EN-010_P8.pdf from front.md (cover page first), part-a.md to part-e.md, references.md and appendix.md (Issue #209; copied from the Deliverable 2 build, docs/deliverable-2/pdf/build.mjs).
 // Each Part (level-1 heading) starts a new page; the font is Times New Roman, 12 pt or larger.
 // Page numbers: the contents lists every level-1 and level-2 heading as a link, and every
 // {{page:id}} / {{pages:id}} placeholder becomes a link to that heading. Chromium writes each
@@ -56,23 +56,18 @@ function assertPosix(text) {
   if (bad.length) throw new Error(`Backslash in a link or image path: ${bad.join(', ')}`);
   return text;
 }
-const source = ['front.md', 'part-a.md', 'part-b.md', 'part-c.md', 'part-d.md', 'part-e.md', 'appendix.md']
+const source = ['front.md', 'part-a.md', 'part-b.md', 'part-c.md', 'part-d.md', 'part-e.md', 'references.md', 'appendix.md']
   .map(f => readFileSync(join(here, f), 'utf8')).join('\n\n').replace(/\r\n/g, '\n')
   .replace(/^<!-- include: (\S+?) -->$/gm, (_, spec) => assertPosix(include(spec.replace(/_/g, ' '))));
 let filled = source;
 const identity = process.env.FD_IDENTITY ? JSON.parse(readFileSync(process.env.FD_IDENTITY, 'utf8')) : null;
 if (identity) for (const [name, id] of Object.entries(identity)) {
-  const row = '| ' + name + ' | [student ID — fill privately] |';
-  if (!filled.includes(row)) throw new Error('No placeholder row for ' + name);
-  filled = filled.replace(row, '| ' + name + ' | ' + id + ' |');
+  const line = name + '<br>[student ID — fill privately]';
+  if (!filled.includes(line)) throw new Error('No placeholder line for ' + name);
+  filled = filled.replace(line, name + '<br>' + id);
 }
-filled = filled.replace('| Team (LEB2 group) |', '| Section and lab group | Section 31, group EN-010_P8 |\n| Team (LEB2 group) |');
-// The first row that ends in a GitHub name is the student table on the front page: link both names there.
-for (const user of ['phittayanan', 'projectnewy']) {
-  const cell = '| ' + user + ' |\n';
-  if (!filled.includes(cell)) throw new Error('No student row for ' + user);
-  filled = filled.replace(cell, '| [' + user + '](https://github.com/' + user + ') |\n');
-}
+if (!filled.includes('**Team (LEB2 group):**')) throw new Error('No team line in the project summary');
+filled = filled.replace('**Team (LEB2 group):**', '**Section and lab group:** Section 31, group EN-010_P8\n\n**Team (LEB2 group):**');
 // GitHub draws the two Mermaid blocks of the SDS; the PDF shows the same diagrams as SVG files (the D2 drawings until the
 // final SDS needs new ones). A drawing is used only when the SDS is included; any other Mermaid block stops the build.
 const drawings = [
@@ -158,9 +153,29 @@ figcaption { font-size: 10pt; margin-top: 3pt; }
 table.cap { width: auto; margin: 3pt 0 0; }
 table.cap th, table.cap td { border: none; background: none; padding: 1pt 8pt 1pt 0; font-weight: normal; }
 table.cap th { font-weight: bold; white-space: nowrap; }
+.cover { text-align: center; padding-top: 18mm; break-after: page; }
+.cover img.logo { border: none; width: 34mm; margin: 0 auto 10mm; display: block; }
+.cover p { margin: 0 0 4pt; }
+.cover .uni { font-size: 18pt; font-weight: bold; }
+.cover .dept { font-size: 14pt; margin-bottom: 22mm; }
+.cover h1.title { font-size: 24pt; margin: 0 0 6pt; }
+.cover .subtitle { font-size: 15pt; }
+.cover .by { font-size: 14pt; margin: 22mm 0 6pt; }
+.cover table { width: auto; margin: 0 auto 22mm; font-size: 12pt; }
+.cover th, .cover td { padding: 3pt 8pt; }
+.cover .term { font-size: 14pt; }
+.cover .student { font-size: 13pt; margin: 0 0 8pt; }
+.cover .student + .term { margin-top: 18mm; }
+.facts p { margin: 0 0 5pt; }
+.refs ol { padding-left: 22pt; }
+.refs li { margin: 0 0 4pt; }
+.newpage { break-before: page; }
 .part + .part { break-before: page; }
 .toc a { color: inherit; text-decoration: none; }
-.toc td:last-child, .toc th:last-child { text-align: right; width: 4em; }
+.toc p { display: flex; align-items: baseline; margin: 0; font-size: 10.5pt; line-height: 1.32; }
+.toc p.l1 { font-weight: bold; margin-top: 4pt; }
+.toc p.l2 { padding-left: 14pt; }
+.toc .dots { flex: 1; border-bottom: 1pt dotted #777; margin: 0 4pt 3pt; }
 #navigation ~ table td:nth-child(2), #navigation ~ table th:nth-child(2) { white-space: nowrap; }
 .id { white-space: nowrap; }
 .keep { break-inside: avoid; }
@@ -178,12 +193,13 @@ function partRange(id, pages, total) {
 }
 
 function toc(pages) {
+  // A list with a dotted line to the page number (phittayanan's choice, 2026-12-03: no table here).
   const rows = headings.map(h => {
     const n = pages ? pages.get(h.id) : '000';
-    const label = h.level === 1 ? `**${h.title}**` : `&emsp;${h.title}`;
-    return `| [${label}](#${h.id}) | [${n}](#${h.id}) |`;
+    const title = marked.parseInline(h.title);
+    return `<p class="l${h.level}"><a href="#${h.id}">${title}</a><span class="dots"></span><a href="#${h.id}">${n}</a></p>`;
   });
-  return `<div class="toc">\n\n| Section | Page |\n|---|---|\n${rows.join('\n')}\n\n</div>`;
+  return `<div class="toc">\n${rows.join('\n')}\n</div>`;
 }
 
 function partHtml(part, pages, total) {

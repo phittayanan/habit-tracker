@@ -3,24 +3,53 @@ Each "To fill" line names the evidence, its source and when it can be filled: no
 Build: npm ci, npx playwright install chromium, npm run build. Output: dist/FD_sec31_EN-010_P8.pdf (not committed). build.mjs fills the page numbers (the "page" and "pages" placeholders in double braces) and the contents.
 Student IDs are never written in these files: for the submission build, set FD_IDENTITY to a JSON file outside the repository that maps each full name in the student table to that ID (a PDF built this way is never committed). The LEB2 Submit click is the students'. -->
 
-<h1 style="font-size:22pt;margin-bottom:4pt">CPE 334 Final Project Delivery</h1>
+<div class="cover">
 
-<p style="font-size:13pt;margin-top:0">Complete integrated and verified product release</p>
+<img class="logo" src="img/kmutt-logo.png" alt="KMUTT logo">
 
-| | |
-|---|---|
-| Team (LEB2 group) | Nine's AI |
-| Theme and context | Theme 8, Habit and Activity Tracking System (GWS §6.8). Context: a general habit programme with no named organisation (ADR 0003) |
-| Repository | https://github.com/phittayanan/habit-tracker |
-| Submission deadline | 13 Dec 2026 23:59 (FD §4; LEB2 per Issue #209; re-read on LEB2 before submitting) |
-| Submitted release | To fill: tag `v3.0` (annotated), its commit and the release PR from `staging` into `main`. Source: `git show v3.0`, the release PR. Fill: after the final release, `from v3.0`. The submitted tag is never moved; later commits do not replace it (FD §4.2) |
-| Deployed URL and version | To fill: https://habit-tracker-rfi4eg2u4q-as.a.run.app, the page's build label and the Cloud Run revision. Source: the `v3.0` deploy run and release record. Fill: after the final release, `from v3.0` |
-| Demonstration video | To fill: YouTube link (anyone with the link can view) and its title; details in Part E, page {{page:e-1}}. Source: YouTube. Fill: after the video, `from v3.0` |
+<p class="uni">King Mongkut's University of Technology Thonburi</p>
+<p class="dept">Faculty of Engineering<br>Department of Computer Engineering, International Program</p>
 
-| Student | Student ID | GitHub |
-|---|---|---|
-| Phittayanan Tiencharoen | [student ID — fill privately] | phittayanan |
-| Phuttipong Phankitnirundorn | [student ID — fill privately] | projectnewy |
+<h1 class="title">CPE 334 Final Project Delivery</h1>
+<p class="subtitle">Complete integrated and verified product release</p>
+<p class="subtitle">Habit and Activity Tracking System</p>
+
+<p class="by">Team Nine's AI, Section 31</p>
+
+<p class="student">Phittayanan Tiencharoen<br>[student ID — fill privately]</p>
+<p class="student">Phuttipong Phankitnirundorn<br>[student ID — fill privately]</p>
+
+<p class="term">Semester 1, Academic Year 2026</p>
+
+</div>
+
+<h2>Contents</h2>
+
+<!-- toc -->
+
+<div class="newpage"></div>
+
+## Project summary {#summary}
+
+<div class="facts">
+
+**Team (LEB2 group):** Nine's AI
+
+**Students and GitHub:** Phittayanan Tiencharoen ([phittayanan](https://github.com/phittayanan)), Phuttipong Phankitnirundorn ([projectnewy](https://github.com/projectnewy))
+
+**Theme and context:** Theme 8, Habit and Activity Tracking System (GWS §6.8). Context: a general habit programme with no named organisation (ADR 0003)
+
+**Repository:** https://github.com/phittayanan/habit-tracker
+
+**Submission deadline:** 13 Dec 2026 23:59 (FD §4; LEB2 per Issue #209; re-read on LEB2 before submitting)
+
+**Submitted release:** To fill: tag `v3.0` (annotated), its commit and the release PR from `staging` into `main`. Source: `git show v3.0`, the release PR. Fill: after the final release, `from v3.0`. The submitted tag is never moved; later commits do not replace it (FD §4.2)
+
+**Deployed URL and version:** To fill: https://habit-tracker-rfi4eg2u4q-as.a.run.app, the page's build label and the Cloud Run revision. Source: the `v3.0` deploy run and release record. Fill: after the final release, `from v3.0`
+
+**Demonstration video:** To fill: YouTube link (anyone with the link can view) and its title; details in Part E, page {{page:e-1}}. Source: YouTube. Fill: after the video, `from v3.0`
+
+</div>
 
 ## Navigation {#navigation}
 
@@ -54,8 +83,4 @@ A criterion may span several short sections (style guide rule 1); this table lis
 
 ### Sources
 
-Source tags as in Deliverables 1 and 2 (D1, D2, FD, GWS, L5, KIT, SG, LEB2, SRS, SDS, ADR, #n). FD is the handout `project_final_delivery_v1.pdf`.
-
-### Contents
-
-<!-- toc -->
+Source tags as in Deliverables 1 and 2 (D1, D2, FD, GWS, L5, KIT, SG, LEB2, SRS, SDS, ADR, #n). FD is the handout `project_final_delivery_v1.pdf`. The full list is in References, page {{page:references}}.

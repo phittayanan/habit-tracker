@@ -11,3 +11,5 @@ Writing rules for the Final Project Delivery (FD) PDF built from `docs/final-del
 7. **Page links inside, web links only for repo, app and video** (FD §4). Evidence is referred to by PDF page; the only external links are the repository, the deployed app and the YouTube video.
 
 phittayanan's choices, 2026-11-30 (Issue #209): the full documents go in the appendix; the three single-home items go in B.6, B.7 and D.11; a big criterion may span several short sections (rule 1); rules 6 and 7 are added from the handout, beyond the five rules in the Issue.
+
+phittayanan's choices, 2026-12-03 (Issue #209): the PDF opens in a university report format around Parts A to E: a KMUTT cover page (logo, university, faculty, department, course, team, section, students, semester), the contents on page 2, and a numbered References list after Part E. The cover, project summary, contents and references are written as lines and lists, not tables; rule 3 is unchanged.
