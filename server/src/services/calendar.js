@@ -3,6 +3,7 @@
 import { bangkokToday } from './goal-rules.js';
 import { targetOn } from './progress-rules.js';
 import { dayState } from './day-state-rules.js';
+import { computeStreaks } from './streak-rules.js';
 
 const dateText = value => value.toISOString().slice(0, 10);
 const dateValue = text => new Date(`${text}T00:00:00Z`);
@@ -73,7 +74,20 @@ export async function readCalendar(db, user, requested, now = new Date()) {
     template: { name: row.template.name, unit: row.template.unit, kind: row.template.kind,
       minValue: Number(row.template.minValue), maxValue: Number(row.template.maxValue) },
   }));
-  return buildCalendar(month, today, goals, entries.map(row => ({
+  const calendar = buildCalendar(month, today, goals, entries.map(row => ({
     id: row.id, goalId: row.goalId, entryDate: dateText(row.entryDate), value: Number(row.value), createdAt: row.createdAt.getTime(),
   })));
+  // F-16 (OP-16.4): only the item of today gets currentStreak, the same number as GET /api/goals,
+  // so it is counted from all of the goal's entries, also those before this month. Other items leave the field out.
+  const todayItem = calendar.days.find(item => item.date === today);
+  if (todayItem?.goals.length) {
+    const ids = todayItem.goals.map(card => card.goalId);
+    const history = await db.entry.findMany({ where: { goalId: { in: ids }, entryDate: { lte: dateValue(today) } }, select: { goalId: true, entryDate: true, value: true } });
+    for (const card of todayItem.goals) {
+      const goal = goals.find(item => item.id === card.goalId);
+      const own = history.filter(row => row.goalId === card.goalId).map(row => ({ entryDate: dateText(row.entryDate), value: Number(row.value) }));
+      card.currentStreak = computeStreaks(goal, own, today).current;
+    }
+  }
+  return calendar;
 }
