@@ -8,7 +8,7 @@ To fill: one summary line: the video shows the deployed `v3.0` with both student
 
 > To fill: video title, YouTube link with viewing allowed for anyone with the link, length, recording date, and the assessed release (tag, commit and build label shown on screen). Source: YouTube; the `v3.0` release record. Fill: after the video, `from v3.0`.
 
-Open point for the students: the handout gives two lengths, "at most 10 minutes" (FD §2) and "Maximum 4 minutes" (FD §3.5). Ask the instructor before recording.
+Open point for the students: the handout gives two lengths, "at most 10 minutes" (FD §2) and "Maximum 4 minutes" (FD §3.5). GWS §9 also says 10 minutes; `docs/assignment.md` tracks this as O-3. Ask the instructor before recording.
 
 ## E.2 Timestamp index {#e-2}
 

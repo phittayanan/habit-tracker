@@ -19,4 +19,4 @@ Course handouts are CPE 334 materials for Semester 1, Academic Year 2026, Depart
 
 </div>
 
-The team's own documents (cited as [SRS], [SDS], [ADR]) and GitHub Issues and PRs (cited as [#n]) are in Appendices A to F, page {{page:appendix}}.
+The team's own documents (cited as [SRS], [SDS], [ADR]) are in Appendices A to F, page {{page:appendix}}. GitHub Issues and PRs (cited as [#n]) are in the repository [9] and are listed in Part B, page {{page:part-b}}.

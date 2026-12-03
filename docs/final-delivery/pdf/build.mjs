@@ -1,5 +1,5 @@
 // Builds pdf/dist/FD_sec31_EN-010_P8.pdf from front.md (cover page first), part-a.md to part-e.md, references.md and appendix.md (Issue #209; copied from the Deliverable 2 build, docs/deliverable-2/pdf/build.mjs).
-// Each Part (level-1 heading) starts a new page; the font is Times New Roman, 12 pt or larger.
+// Each Part (level-1 heading) starts a new page; the font is Times New Roman (body 11.5 pt, tables 9.5 pt, code 8.5 to 9 pt, as in D2).
 // Page numbers: the contents lists every level-1 and level-2 heading as a link, and every
 // {{page:id}} / {{pages:id}} placeholder becomes a link to that heading. Chromium writes each
 // link target into the PDF as a named destination with its page, so the build renders the PDF,

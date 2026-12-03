@@ -62,7 +62,7 @@ One row per rubric part (FD §1). Page numbers refer to this PDF. Each "IDs cove
 | C. Final requirements and verification traceability | 20 | {{pages:part-c}} | To fill: BR-01 to BR-15, FR-01 to FR-23, NFR-01 to NFR-09; F-01 to F-17; TC IDs. Fill: after the final release | `docs/traceability.md`; Appendices A to E |
 | D. Final QA and Product Definition of Done | 20 | {{pages:part-d}} | To fill: final test and CI runs; UAT-01 to UAT-04 re-test; defect and debt IDs; DoD items. Fill: after the final release | CI runs on `v3.0`; `docs/labs/lab-06/`; deploy run |
 | E. Demonstration video | 10 | {{pages:part-e}} | To fill: video title, link, release, timestamps. Fill: after the video | YouTube |
-| Appendices | | {{pages:appendix}} | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADRs | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
+| Appendices | | {{pages:appendix}} | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADRs, long logs (App. A to G) | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
 
 ### Criteria and their sections {#criteria}
 
@@ -74,7 +74,7 @@ A criterion may span several short sections (style guide rule 1); this table lis
 | A | §3.1 Persistence, access and error handling | A.3 (p. {{page:a-3}}), A.5 (p. {{page:a-5}}), A.6 (p. {{page:a-6}}), D.8 (p. {{page:d-8}}) |
 | B | §3.2 Engineering chain, release history, TDD and two chains | B.1 (p. {{page:b-1}}), B.2 (p. {{page:b-2}}), B.3 (p. {{page:b-3}}), B.4 (p. {{page:b-4}}), B.5 (p. {{page:b-5}}) |
 | B | §4.1 Contributions and AI-use declaration | B.6 (p. {{page:b-6}}), B.7 (p. {{page:b-7}}) |
-| C | §3.3 Final SRS, features, SDS, contracts with AC and STS | C.4 (p. {{page:c-4}}), App. A (p. {{page:app-a}}), App. B (p. {{page:app-b}}), App. C (p. {{page:app-c}}), App. D (p. {{page:app-d}}), App. E (p. {{page:app-e}}) |
+| C | §3.3 Final SRS, features, SDS, contracts with AC and STS | C.4 (p. {{page:c-4}}), App. A (p. {{page:app-a}}), App. B (p. {{page:app-b}}), App. C (p. {{page:app-c}}), App. D (p. {{page:app-d}}), App. E (p. {{page:app-e}}); decisions and long logs in App. F (p. {{page:app-f}}) and App. G (p. {{page:app-g}}) |
 | C | §3.3 Requirement-to-verification results and NFR targets | C.1 (p. {{page:c-1}}), C.2 (p. {{page:c-2}}), C.3 (p. {{page:c-3}}) |
 | D | §3.4 Final tests and independent acceptance | D.1 (p. {{page:d-1}}), D.2 (p. {{page:d-2}}), D.3 (p. {{page:d-3}}), D.4 (p. {{page:d-4}}), D.5 (p. {{page:d-5}}) |
 | D | §3.4 Defects, deployment and handoff | D.6 (p. {{page:d-6}}), D.7 (p. {{page:d-7}}), D.8 (p. {{page:d-8}}), D.9 (p. {{page:d-9}}) |

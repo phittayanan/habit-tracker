@@ -4,6 +4,8 @@
 
 To fill: one or two summary lines: how many features are complete on `v3.0`, and which major journeys the figures show. Source: A.1 and A.2. Fill: after the final release, `from v3.0`.
 
+To fill: one line on how the product meets the stakeholder brief (FD §3.1), with a link to the stakeholder and problem decision (ADR 0003). Source: `docs/adr/0003-general-programme.md`, GWS §6.8. Fill: now.
+
 Every figure caption gives: feature and AC IDs, role, starting conditions, brief steps, expected result, actual result and tested version (FD §4.2). A UI screenshot alone does not prove persistence or backend protection, so A.3 and A.6 also show the API request and response.
 
 ## A.1 Product completion table {#a-1}
