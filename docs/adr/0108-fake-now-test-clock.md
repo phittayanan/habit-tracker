@@ -14,7 +14,7 @@ Two browser tests failed only on some days of the month: TC-36 on days 1 to 5 (#
 
 ## Limit
 
-- The browser keeps the real clock. Tests that read the date in the browser, for example TC-27, which sets the browser clock itself, or the date box default, may differ from the server under `FAKE_NOW`. A result under `FAKE_NOW` counts only for the tests it was run for, and the PR names them.
+- The browser keeps the real clock. Tests that read the date in the browser, for example TC-27, which sets the browser clock itself, or the date box default, may differ from the server under `FAKE_NOW`. A result under `FAKE_NOW` counts only for the tests it was run for, and the PR names them. Measured on 2026-12-09 with `FAKE_NOW=2027-01-02T03:00:00Z`: the full browser suite gave 113 passed, 21 failed, 6 skipped. The failures are tests where the browser picks today's date (entry and goal date boxes, the count control's save: TC-23, TC-47/48, TC-59, TC-60, TC-86, TC-88, TC-113, TC-131, TC-158 and the goal-screen Bangkok default) plus TC-36, the #211 bug, not yet on `staging`. Moving the browser clock too (Playwright `page.clock`) is not part of this decision.
 - Data written by the test server (for example `createdAt`) carries the moved time; the test database is reset between cases.
 
 ## Source
