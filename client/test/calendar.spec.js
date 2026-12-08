@@ -90,6 +90,10 @@ test('TC-36: calendar first after login, Monday first, panel for today; a day li
   const five = await openDay(page, day(-5));
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(goalNames(five).filter({ hasText: /./ })).toHaveText(['Water', 'Sleep', 'Reading']);
+  // Issue #211: one month back first, so opening D-1 always moves forward a month, on any day the suite runs.
+  const shown = await title(page).textContent();
+  await page.getByRole('button', { name: 'Previous month', exact: true }).click();
+  await expect(title(page)).not.toHaveText(shown);
   const one = await openDay(page, day(-1));
   await expect(goalNames(one)).toHaveText(['Water', 'Sleep']);
   expect(await fits(page)).toBe(true);
