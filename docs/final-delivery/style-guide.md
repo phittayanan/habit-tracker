@@ -13,3 +13,5 @@ Writing rules for the Final Project Delivery (FD) PDF built from `docs/final-del
 phittayanan's choices, 2026-11-30 (Issue #209): the full documents go in the appendix; the three single-home items go in B.6, B.7 and D.11; a big criterion may span several short sections (rule 1); rules 6 and 7 are added from the handout, beyond the five rules in the Issue.
 
 phittayanan's choices, 2026-12-03 (Issue #209): the PDF opens in a university report format around Parts A to E: a KMUTT cover page (logo, university, faculty, department, course, team, section, students, semester), the contents on page 2, and a numbered References list after Part E. The cover, project summary, contents and references are written as lines and lists, not tables; rule 3 is unchanged.
+
+phittayanan's choices, 2026-12-10 (Issue #215): table cells get 3 pt by 4 pt padding (was 1.5 pt by 3 pt) in the whole PDF; a wide evidence table may set its column widths with a `<div class="...">` wrapper and a CSS rule in `build.mjs` (first used for B.4, class `tdd`); a table with one item per row is preferred to a cell that lists many items (first used for B.2).
