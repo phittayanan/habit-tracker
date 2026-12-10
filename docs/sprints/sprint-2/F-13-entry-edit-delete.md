@@ -69,6 +69,7 @@ Boundaries: saving the same value is accepted; a day total equal to `max_value` 
 - "Delete" asks `Delete 3 glasses on 2026-11-27?` with "Cancel" and "Delete" (ADR 0082), as a dialog; focus moves into it, Escape cancels, and focus returns.
 - In the day box, closing with an edited value not yet saved asks as ADR 0067 does.
 - While a request runs its button is disabled. A rejected request shows the API `message` by the entry and keeps the typed value. On success the list, day total, progress, sign and calendar colour update without a reload.
+- The message of a refused add or edit goes away when a field of that form changes, or its draft is closed or discarded, on both screens ([ADR 0110](../../adr/0110-clear-rejection-message-on-change.md)).
 - 375 px and 1280 px with no horizontal scroll; keyboard only.
 
 ## 7. API
@@ -112,6 +113,7 @@ No new table, column or migration. Edit updates `Entry.value`; delete removes th
 | TC-149 | AC-13.8 | Browser | A on the goals page | Edit 5 to 20 (rejected), then to 4; press Delete on 3, Cancel; Delete again, confirm; reload | Message shown and 20 kept; then total 7; after Cancel nothing changes; then "Day total: 4 glasses" and days met updated |
 | TC-150 | AC-13.9 | Browser (cross-feature) | F-11 merged; `D-1` met | Open `D-1`; edit and delete as TC-149; close once with an unsaved edit (at 1280 px by choosing another day: `D-2`, or today when `D-2` is in an earlier month than `D-1`, so the day is on the shown month on any run date, Issue #213) | Card, sign and colour update without a reload; the ADR 0067 question appears |
 | TC-151 | AC-13.10 | Browser | Both screens, 375 px and 1280 px | Edit and delete by keyboard only | No horizontal scroll; focus moves into the dialog and back |
+| TC-177 | AC-13.8, AC-13.9 | Browser | A with the fixtures | On the goals page add 20, change the value; edit to 20, change it. In the day box edit to 20, change it; edit to 20 again, then discard | Each time the range message shows after Save and is gone after the change or the discard |
 
 TC-122 (F-12) runs once this feature is merged.
 
@@ -139,3 +141,4 @@ TC-122 (F-12) runs once this feature is merged.
 | 2026-11-27 | [Review of 507ba1c](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6087598169) of PR #171: phittayanan agreed to the decisions and drafted points (section 12) | phittayanan approved PR #171 ([review of 32c04e0](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088317635)) |
 | 2026-11-27 | Issue #154: OP-13.4 and ADR 0101 (unsaved-edit question); the day box lists a card's entries as a list with Edit and Delete | phittayanan (ADR 0101); projectnewy approved PR #184 ([review of 840ba16](https://github.com/phittayanan/habit-tracker/pull/184#pullrequestreview-6091416154)) |
 | 2026-12-09 | Issue #213: TC-150 chooses `D-2`, or today when `D-2` is in an earlier month than `D-1`, as the other day, so it does not depend on the day of the month (section 10, TC-150 row; the expected results are unchanged) | phittayanan; projectnewy in the #213 PR review |
+| 2026-12-11 | Issue #225: ADR 0110, the refusal message goes away on a change or discard (section 6, TC-177) | phittayanan agreed in #talk on 2026-12-11; reviews the PR |
