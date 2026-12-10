@@ -6,7 +6,7 @@ Status: proposed by phittayanan in Issue #220; agreed by projectnewy in #talk on
 
 Every PR appended rows to `docs/ai-use.md`, so each merge into `staging` left the other open PRs conflicting or behind ([ADR 0057](0057-work-until-blocked.md) made the file a busy file). On 2026-12-10 four PRs merged one after another (#212, #216, #214, #218), and #214 had to be updated from `staging` twice.
 
-ADR 0098 change 3 (`merge=union`) did not remove the conflicts. Its "Limit" said GitHub's own merge may not apply the merge driver; this is now seen: on 2026-12-10 GitHub reported PR #214 (head `b9548ce`) as CONFLICTING, while the local merge of `origin/staging` (`4fd46b1`) finished with no conflict. So a PR still showed a conflict, still needed a local update and a new CI run. Union also kept a row twice on two merges (#209, #214), found and removed by hand.
+ADR 0098 change 3 (`merge=union`) did not remove the conflicts. Its "Limit" said GitHub's own merge may not apply the merge driver; this is now seen: on 2026-12-10 GitHub reported PR #214 (head `b9548ce`) as CONFLICTING, while the local merge of `origin/staging` (`4fd46b1`) finished with no conflict. So a PR still showed a conflict, still needed a local update and a new CI run. Union also kept rows twice on three merges (#209, #214 and #218; on #218 commit `fc715fb` removed the #207 and #203 rows), each found and removed by hand.
 
 ## Decision
 
