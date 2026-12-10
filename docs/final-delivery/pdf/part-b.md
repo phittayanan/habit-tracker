@@ -25,11 +25,23 @@ Eight releases reached `main` before the final release, each through a release P
 
 In every sprint the contract PR was merged before its build's first test (the one exception is the F-04 update `14475ba`, which is inside build PR #54), each build ran on its own `feat/` or `fix/` branch from `staging`, the failing tests were committed before the code (B.4, with the exceptions named there), and the other student reviewed and approved the PR before it merged into `staging`. Every build except F-16 has reached `main` through a release PR (B.1); F-16 waits for the final release. Source: `docs/sprints/`, GitHub Issues and PRs, PR commit lists.
 
-| Sprint | Contracts (Issue, PR) | Builds (Issue → branch → PR, author / reviewer) | Integration and release |
-|---|---|---|---|
-| 1 | F-01 to F-04, F-06 by phittayanan (Issue #30, PR #31, merged 7 Nov 05:04); F-07 to F-10 by projectnewy (Issue #28, PR #29, merged 7 Nov 04:17), F-07 and F-08 revised before building (Issue #38, PR #39, merged 8 Nov 23:02) | #32 → `feat/32-habit-auth-build` → PR #34 (phittayanan / projectnewy); #36 → PR #37 (phittayanan / projectnewy); #40 → PR #41 (phittayanan / projectnewy); #42 → PR #43 (projectnewy / phittayanan); #44 → PR #51 (projectnewy / phittayanan); #53 → PR #54 (phittayanan / projectnewy) | `staging`, then release PR #61, `v1.0` |
-| 2 | F-05, F-13, F-14 (PR #171, author projectnewy); F-11, F-12, F-15 and template kind (PR #167, author phittayanan); Lab 7 change (Issue #139, PR #143, author projectnewy) | #152 → PR #179 (projectnewy / phittayanan); #168 → PR #173 (projectnewy / phittayanan); #153 → PR #176 (phittayanan / projectnewy); #155 → PR #180 (phittayanan / projectnewy); #154 → PR #184 (phittayanan / projectnewy); #156 → PR #185 (projectnewy / phittayanan); #140 → PR #146 (phittayanan / projectnewy) | Lab 7 release PR #147, `v1.5`; Sprint 2 release PR #189, `v2.0` |
-| 3 | F-16 and F-17 (Issue #157, PR #174, merged 27 Nov 21:25); F-16 edge cases settled by phittayanan before the first test (OP-16.4, `2ebfbf1`) | #158 → `feat/158-stored-reminder` → PR #183 (phittayanan / projectnewy); #205 → `feat/205-streaks` → PR #206 (phittayanan / projectnewy) | F-17: release PR #198, `v2.1`; F-16 merged into `staging` 2 Dec |
+| Sprint | Contract (Issue, PR) | Build: Issue → branch → PR | Author / reviewer | Release |
+|---|---|---|---|---|
+| 1 | F-01, F-02 (Issue #30, PR #31) | #32 → `feat/32-habit-auth-build` → PR #34 | phittayanan / projectnewy | PR #61, `v1.0` |
+| 1 | F-03, F-06 (Issue #30, PR #31) | #36 → `feat/36-habit-template-build` → PR #37 | phittayanan / projectnewy | PR #61, `v1.0` |
+| 1 | F-07 (Issue #28, PR #29; revised Issue #38, PR #39) | #40 → `feat/40-habit-goal-build` → PR #41 | phittayanan / projectnewy | PR #61, `v1.0` |
+| 1 | F-08 (Issue #28, PR #29; revised Issue #38, PR #39) | #42 → `feat/42-daily-entry` → PR #43 | projectnewy / phittayanan | PR #61, `v1.0` |
+| 1 | F-09, F-10 (Issue #28, PR #29) | #44 → `feat/44-progress-privacy` → PR #51 | projectnewy / phittayanan | PR #61, `v1.0` |
+| 1 | F-04 (Issue #30, PR #31; updated `14475ba` in PR #54) | #53 → `feat/53-habit-template-edit` → PR #54 | phittayanan / projectnewy | PR #61, `v1.0` |
+| 2 | Lab 7 change (Issue #139, PR #143, projectnewy) | #140 → `feat/140-multiple-entries-per-day` → PR #146 | phittayanan / projectnewy | PR #147, `v1.5` |
+| 2 | Template kind (PR #167, phittayanan) | #168 → `feat/168-template-kind` → PR #173 | projectnewy / phittayanan | PR #189, `v2.0` |
+| 2 | F-14 (PR #171, projectnewy) | #153 → `feat/153-goal-change` → PR #176 | phittayanan / projectnewy | PR #189, `v2.0` |
+| 2 | F-05 (PR #171) | #152 → `feat/152-template-retire` → PR #179 | projectnewy / phittayanan | PR #189, `v2.0` |
+| 2 | F-11 (PR #167) | #155 → `feat/155-month-calendar` → PR #180 | phittayanan / projectnewy | PR #189, `v2.0` |
+| 2 | F-13 (PR #171) | #154 → `feat/154-entry-edit-delete` → PR #184 | phittayanan / projectnewy | PR #189, `v2.0` |
+| 2 | F-12, F-15 (PR #167) | #156 → `feat/156-calendar-colours-list` → PR #185 | projectnewy / phittayanan | PR #189, `v2.0` |
+| 3 | F-17 (Issue #157, PR #174) | #158 → `feat/158-stored-reminder` → PR #183 | phittayanan / projectnewy | PR #198, `v2.1` |
+| 3 | F-16 (Issue #157, PR #174; edge cases OP-16.4, `2ebfbf1`) | #205 → `feat/205-streaks` → PR #206 | phittayanan / projectnewy | merged into `staging` 2 Dec; final release |
 
 > To fill: the Sprint 3 hardening Issues from #27 and the final release, after the final release.
 
@@ -40,6 +52,8 @@ In every sprint the contract PR was merged before its build's first test (the on
 ## B.4 TDD red and green evidence {#b-4}
 
 For every feature and the Lab 7 change below, the new failing tests were committed and run before the code commit, and passed once the code was in. Each row gives the commits and their times (Asia/Bangkok), the red run, and the green run with the commit it ran on where the record names one; some green runs are on a later commit of the same PR, after review fixes. Exceptions: the F-08 browser tests have no red commit, and three F-16 exact-shape test edits are in the code commit. Source: PR commit lists, the implementation evidence files in `docs/`, `docs/labs/lab-07/implementation.md` and the PR descriptions named in the row.
+
+<div class="tdd">
 
 | Feature (Issue, PR) | Contract | Failing tests | Code | Red run before the code | Green run |
 |---|---|---|---|---|---|
@@ -58,6 +72,8 @@ For every feature and the Lab 7 change below, the new failing tests were committ
 | Lab 7: several entries per day, day-total maximum (#140, PR #146) | PR #143 (Issue #139), merged 27 Nov 12:38; `2c78509`, 12:51 | `761d87e`, 27 Nov 12:54 | `bbf12a2`, 12:59 | server 99 tests, 84 passed, 15 failed; browser 6 failed, 44 passed | first on `bbf12a2`, kept output on `f8736c9`: server 99 of 99; browser 50 passed (`docs/labs/lab-07/implementation.md`); re-run on Windows by projectnewy in the PR #146 review |
 | F-17 stored reminder (#158, PR #183) | PR #174 (Issue #157), merged 27 Nov 21:25; `91dc6da`, 21:46 | `e4a43e6`, 27 Nov 21:49 | `58b496e`, 21:52 | the reminder and goal server tests: 23, 10 failed; browser 6 failed (no reminder controls) | on `b35e654`: server 138 of 138 (PR #183 description) |
 | F-16 streaks (#205, PR #206) | PR #174; edge cases `2ebfbf1`, 30 Nov 16:21 | `6a0e889`, 30 Nov 16:42 | `cf4b4e2`, 16:46 | server: rule module missing, `GET /api/goals/:id` 404, `currentStreak` undefined; browser 8 failed | on `cf4b4e2`: server 168 of 168; browser 134 passed, 6 skipped (PR #206 description). Three exact-shape test edits are in the code commit, so they have no red run |
+
+</div>
 
 Sprint 2 rows are the same evidence as D2 B.2; all those tests pass again in the CI runs of release PRs #189 (head `175bbbc`) and #198 (head `d5f968b`), whose trees are the same as `v2.0` (`f510619`) and `v2.1` (`9b09bfe`).
 

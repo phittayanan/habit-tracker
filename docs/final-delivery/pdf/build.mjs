@@ -126,7 +126,7 @@ h3 { font-size: 12.5pt; margin: 10pt 0 5pt; }
 h4, h5, h6 { font-size: 11.5pt; margin: 8pt 0 4pt; }
 h1, h2, h3, h4, h5, h6 { break-after: avoid; }
 table { border-collapse: collapse; width: 100%; margin: 5pt 0 8pt; font-size: 9.5pt; line-height: 1.2; }
-th, td { border: 0.5pt solid #999; padding: 1.5pt 3pt; vertical-align: top; text-align: left; overflow-wrap: break-word; }
+th, td { border: 0.5pt solid #999; padding: 3pt 4pt; vertical-align: top; text-align: left; overflow-wrap: break-word; }
 th { background: #eee; }
 tr { break-inside: avoid; }
 code { font-family: "Times New Roman", Times, serif; font-size: inherit; }
@@ -150,6 +150,9 @@ p > img:only-child { display: block; margin: 0 auto; }
 .pair { display: flex; justify-content: center; align-items: flex-start; gap: 3%; break-inside: avoid; margin: 8pt 0 12pt; }
 .pair figure { width: 48%; margin: 0; }
 figcaption { font-size: 10pt; margin-top: 3pt; }
+.tdd table { table-layout: fixed; }
+.tdd th:nth-child(1) { width: 15%; } .tdd th:nth-child(2) { width: 14%; } .tdd th:nth-child(3) { width: 15%; }
+.tdd th:nth-child(4) { width: 12%; } .tdd th:nth-child(5) { width: 21%; } .tdd th:nth-child(6) { width: 23%; }
 table.cap { width: auto; margin: 3pt 0 0; }
 table.cap th, table.cap td { border: none; background: none; padding: 1pt 8pt 1pt 0; font-weight: normal; }
 table.cap th { font-weight: bold; white-space: nowrap; }
