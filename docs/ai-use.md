@@ -1,6 +1,6 @@
 # AI Use Declaration
 
-Rows from Issue #220 on are in one file per Issue in [`ai-use/`](ai-use/) ([ADR 0109](adr/0109-ai-use-file-per-issue.md)). This file keeps every earlier row and section as they were and is not edited.
+Rows written after [ADR 0109](adr/0109-ai-use-file-per-issue.md) (merged on 2026-12-10), for any Issue, older open Issues included, are in one file per Issue in [`ai-use/`](ai-use/). This file keeps every earlier row and section as they were and is not edited.
 
 ## Tools Used
 - Claude Code (Claude Sonnet 5.5), run as a worker agent for the team.
