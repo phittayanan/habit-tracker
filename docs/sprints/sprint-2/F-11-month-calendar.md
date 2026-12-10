@@ -150,7 +150,7 @@ Saving uses `POST /api/goals/:id/entries` unchanged (F-08 section 7).
 
 | Test | AC | Level | Precondition / input | Action | Expected result |
 |---|---|---|---|---|---|
-| TC-36 | AC-11.1, AC-11.4 | Browser | A; entries 3 and 2 on W for `D`; one goal X of A ending `D-3` | Log in at 1280 px; read the address, the calendar and the panel; open `D-5` and `D-1` | The address is `/calendar`; current month title, Monday first column; panel shows today with W "5 / 8 glasses" and entries "2 · 3" and S "0 min / 7 h"; `D-5` lists X, W and S; `D-1` lists W and S only |
+| TC-36 | AC-11.1, AC-11.4 | Browser | A; entries 3 and 2 on W for `D`; one goal X of A ending `D-3` | Log in at 1280 px; read the address, the calendar and the panel; open `D-5`; press ‹ once, then open `D-1` (so the test also moves forward a month on any day it runs, Issue #211) | The address is `/calendar`; current month title, Monday first column; panel shows today with W "5 / 8 glasses" and entries "2 · 3" and S "0 min / 7 h"; `D-5` lists X, W and S; `D-1` lists W and S only |
 | TC-110 | AC-11.2 | Browser | A logged in | Press ‹ twice, then › twice; switch to List after the first ‹ (this step runs in #156, ADR 0097) | Titles show the two earlier months, then the current one; › is not available on the current month; the List shows the previous month |
 | TC-111 | AC-11.3 | Browser | A logged in, phone width | Try to open `D+1` (if in this month) by pointer and keyboard; open `D` and `D-1` | `D+1` is a disabled button named "… future" and nothing opens; `D` and `D-1` open the box |
 | TC-112 | AC-11.4 | Browser | A whose only goal starts `D-2` | Go to the previous month; open its first day | "No goals on this day." |
@@ -201,3 +201,4 @@ Saving uses `POST /api/goals/:id/entries` unchanged (F-08 section 7).
 | 2026-11-27 | Issue #150: F-13 controls in the card (OP-11.10) and the F-13 and F-14 controls on the goals page (section 3; ADR 0081, ADR 0084) | phittayanan approved PR #171 ([review of 32c04e0](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088317635)) |
 | 2026-11-27 | Issue #155, independent check: the Minutes box takes 0 to 59, with the message "Minutes must be 0 to 59." (section 4) | phittayanan; projectnewy in the #155 PR review |
 | 2026-11-27 | Issue #155: the day state, colour, sign and chip are built in #156; `state` is `null` until then; TC-117 and TC-110's List step wait for #156 (ADR 0097; sections 1, 7, 10, 12) | phittayanan; projectnewy in the #155 PR review |
+| 2026-12-09 | Issue #211: TC-36 presses ‹ once before opening `D-1`, so it moves forward a month on every run and does not depend on the day of the month (section 10, TC-36 row; the expected results are unchanged) | phittayanan; projectnewy in the #211 PR review |

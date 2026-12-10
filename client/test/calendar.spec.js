@@ -46,11 +46,13 @@ async function login(page, username = 'participant1') {
   await expect(page.getByRole('heading', { name: monthTitle(today()), exact: true })).toBeVisible();
 }
 const title = page => page.locator('.month-title');
+// Goes back or forward to the month of `date` (same as day-colours.spec.js; Issue #211).
 async function goToMonth(page, date) {
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 24; i++) {
     const shown = await title(page).textContent();
     if (shown === monthTitle(date)) break;
-    await page.getByRole('button', { name: 'Previous month', exact: true }).click();
+    const back = Date.parse(`1 ${shown}`) > Date.parse(`1 ${monthTitle(date)}`);
+    await page.getByRole('button', { name: back ? 'Previous month' : 'Next month', exact: true }).click();
     await expect(title(page)).not.toHaveText(shown);
   }
   await expect(title(page)).toHaveText(monthTitle(date));
@@ -90,6 +92,10 @@ test('TC-36: calendar first after login, Monday first, panel for today; a day li
   const five = await openDay(page, day(-5));
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(goalNames(five).filter({ hasText: /./ })).toHaveText(['Water', 'Sleep', 'Reading']);
+  // Issue #211: one month back first, so opening D-1 always moves forward a month, on any day the suite runs.
+  const shown = await title(page).textContent();
+  await page.getByRole('button', { name: 'Previous month', exact: true }).click();
+  await expect(title(page)).not.toHaveText(shown);
   const one = await openDay(page, day(-1));
   await expect(goalNames(one)).toHaveText(['Water', 'Sleep']);
   expect(await fits(page)).toBe(true);
