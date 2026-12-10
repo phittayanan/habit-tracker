@@ -140,10 +140,13 @@ export function CalendarPage({ navigate, onUnauthenticated }) {
   while (cells.length % 7) cells.push(null);
   const weeks = [];
   for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
-  const showBox = chosen && (desktop || boxOpen);
+  // ADR 0111: the desktop panel does not keep a day of a month that is not shown.
+  const inShown = chosen && chosen.date.startsWith(shown.month);
+  const showBox = chosen && (desktop ? inShown : boxOpen);
 
   const box = showBox ? <DayBox item={chosen} today={shown.today} desktop={desktop} draft={draft} setDraft={setDraft}
-    whenSaved={whenSaved} onClose={closeBox} onSaved={reloadChosen} onUnauthenticated={onUnauthenticated} saving={saving} setSaving={setSaving} /> : null;
+    whenSaved={whenSaved} onClose={closeBox} onSaved={reloadChosen} onUnauthenticated={onUnauthenticated} saving={saving} setSaving={setSaving} />
+    : desktop && chosen ? <p className="choose-day">Choose a day.</p> : null;
   function newGoal(event) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
