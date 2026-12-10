@@ -4,7 +4,7 @@ Status: chosen by phittayanan in Issue #213 on 2026-12-09 (option A of three). p
 
 ## Context
 
-Two browser tests failed only on some days of the month: TC-36 on days 1 to 5 (#211) and TC-150 on the 2nd (#213). Both failed because the test assumed a day was on the month the calendar showed. A run on the real date cannot show such a failure on other days, so a reviewer could not repeat the "fails before the fix" run for #213.
+Two browser tests failed only on some days of the month: TC-36 on days 2 to 5 (#211) and TC-150 on the 2nd (#213). Both failed because the test assumed a day was on the month the calendar showed. A run on the real date cannot show such a failure on other days, so a reviewer could not repeat the "fails before the fix" run for #213.
 
 ## Decision
 
