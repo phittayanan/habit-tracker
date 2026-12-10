@@ -1,6 +1,6 @@
 # 0098. ADR numbers on pushed branches, a per-worktree browser test port, and union merge for the AI use log
 
-Status: proposed by phittayanan in Issue #181; agreed by projectnewy, with one addition to change 1 and one to change 3, on 2026-11-27. Extends rule 2 of [ADR 0094](0094-merge-and-worktree-rules.md) and settles, for `docs/ai-use.md` only, what ADR 0094 left out. Implementation owner projectnewy, reviewer and merger phittayanan.
+Status: proposed by phittayanan in Issue #181; agreed by projectnewy, with one addition to change 1 and one to change 3, on 2026-11-27. Extends rule 2 of [ADR 0094](0094-merge-and-worktree-rules.md) and settles, for `docs/ai-use.md` only, what ADR 0094 left out. Implementation owner projectnewy, reviewer and merger phittayanan. Change 3 is replaced by [ADR 0109](0109-ai-use-file-per-issue.md) (Issue #220).
 
 ## Context
 
@@ -28,7 +28,7 @@ The rest of ADR 0094. `docs/traceability.md` is written and merged as before: it
 
 ## Limit
 
-GitHub's own merge may not apply `.gitattributes` merge drivers, so a PR page may still report a conflict on `docs/ai-use.md`. This has not been verified. The expected gain is local: `git merge staging` on a branch keeps both rows by itself.
+GitHub's own merge may not apply `.gitattributes` merge drivers, so a PR page may still report a conflict on `docs/ai-use.md`. This has not been verified. (Seen on 2026-12-10: GitHub reported PR #214 as CONFLICTING while the local merge had no conflict; see ADR 0109.) The expected gain is local: `git merge staging` on a branch keeps both rows by itself.
 
 Checked with local throwaway branches on Windows on 2026-11-27: a branch whose own files do not have the `.gitattributes` line yet still conflicts on `docs/ai-use.md`, also when the branch it merges brings the line. So a branch made before this change can conflict once more, on the update that brings the line in.
 
