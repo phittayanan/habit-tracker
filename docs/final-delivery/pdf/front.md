@@ -35,7 +35,7 @@ Student IDs are never written in these files: for the submission build, set FD_I
 
 **Team (LEB2 group):** Nine's AI
 
-**Students and GitHub:** Phittayanan Tiencharoen ([phittayanan](https://github.com/phittayanan)), Phuttipong Phankitnirundorn ([projectnewy](https://github.com/projectnewy))
+**Students and GitHub:** Phittayanan Tiencharoen (phittayanan), Phuttipong Phankitnirundorn (projectnewy)
 
 **Theme and context:** Theme 8, Habit and Activity Tracking System (GWS §6.8). Context: a general habit programme with no named organisation (ADR 0003)
 
