@@ -101,4 +101,4 @@ One chain from Sprint 1 and one from Sprint 2, with the authors swapped, so each
 
 ## B.7 AI-use declaration {#b-7}
 
-> To fill: the one brief AI-use declaration of this PDF: tools and models, what the AI did, what the students checked or changed. Other parts refer here. Source: `docs/ai-use.md`. Fill: after the final release (covers all work up to the submission).
+> To fill: the one brief AI-use declaration of this PDF: tools and models, what the AI did, what the students checked or changed. Other parts refer here. Source: `docs/ai-use.md` (rows before ADR 0109) and every file in `docs/ai-use/` (ADR 0109); the tools and models come from the rows of both, not only from the old "Tools Used" list. Fill: after the final release (covers all work up to the submission).

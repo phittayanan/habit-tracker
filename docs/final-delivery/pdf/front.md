@@ -58,7 +58,7 @@ One row per rubric part (FD §1). Page numbers refer to this PDF. Each "IDs cove
 | Part | Points | Pages | IDs covered | Main sources |
 |---|---|---|---|---|
 | A. Final working product | 35 | {{pages:part-a}} | To fill: F-01 to F-17; journey and figure IDs; AC IDs shown. Fill: after the final release | `docs/features.md`; release record of `v3.0` |
-| B. Engineering process and team evidence | 15 | {{pages:part-b}} | To fill: tags `v1.0` to `v3.0`; the two chains (Issue → PR); TDD rows. Fill: after the final release | git tags and release PRs; `docs/ai-use.md` |
+| B. Engineering process and team evidence | 15 | {{pages:part-b}} | To fill: tags `v1.0` to `v3.0`; the two chains (Issue → PR); TDD rows. Fill: after the final release | git tags and release PRs; `docs/ai-use.md` and `docs/ai-use/` |
 | C. Final requirements and verification traceability | 20 | {{pages:part-c}} | To fill: BR-01 to BR-15, FR-01 to FR-23, NFR-01 to NFR-09; F-01 to F-17; TC IDs. Fill: after the final release | `docs/traceability.md`; Appendices A to E |
 | D. Final QA and Product Definition of Done | 20 | {{pages:part-d}} | To fill: final test and CI runs; UAT-01 to UAT-04 re-test; defect and debt IDs; DoD items. Fill: after the final release | CI runs on `v3.0`; `docs/labs/lab-06/`; deploy run |
 | E. Demonstration video | 10 | {{pages:part-e}} | To fill: video title, link, release, timestamps. Fill: after the video | YouTube |

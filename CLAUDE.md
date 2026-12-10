@@ -6,9 +6,8 @@ Two students build this CPE 334 group project with Claude Code. The product live
 - One Issue -> one branch -> one PR. Branch from `staging` and name it `feat/|fix/|docs/|chore/<issue-number>-<slug>`.
 - Open the PR into `staging`. Only the release PR goes from `staging` into `main`, with a tag.
 - Commit titles use Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `chore:`, `refactor:`. GitHub's merge-commit titles are exempt.
-- Busy files (ADR 0094): database schema, `package.json`, route index, `docs/ai-use.md`, plus every file an open PR also changes (shared docs such as `docs/traceability.md`, `docs/system-sds.md`, `docs/srs.md` included). When starting an Issue, name each overlap with its PR number, and check again before asking for review. When an open PR on the same files is approved or will merge first, wait for it to merge, then update your branch from `staging` once; the PR that merges second fixes the conflicts, including renumbering a clashing ADR. If that PR is still not merged and your work waits on it, the two students may agree a new order in the thread.
+- Busy files (ADR 0094): database schema, `package.json`, route index, plus every file an open PR also changes (shared docs such as `docs/traceability.md`, `docs/system-sds.md`, `docs/srs.md` included). When starting an Issue, name each overlap with its PR number, and check again before asking for review. When an open PR on the same files is approved or will merge first, wait for it to merge, then update your branch from `staging` once; the PR that merges second fixes the conflicts, including renumbering a clashing ADR. If that PR is still not merged and your work waits on it, the two students may agree a new order in the thread.
 - One worktree per Issue (ADR 0094, ADR 0107), for parallel work with no open `(to start)` blocker: each Issue gets its own git worktree folder and Claude session; never switch branches in a folder that holds another Issue's work. Its branch follows the name rule above (rename an auto-made `claude/...` branch before the first push). After the PR merges, remove the worktree and its local branch. Worktrees that run tests at the same time use separate test databases; worktrees that run browser tests at the same time also set their own `TEST_SERVER_PORT` (not the same and not 8 apart; default 33132) and `PLAYWRIGHT_OUTPUT_DIR` (ADR 0098).
-- `docs/ai-use.md` is merged with `merge=union` (ADR 0098), meant for newly appended rows: check the diff of that file after every merge, because a row edited on both sides can be kept twice without a warning.
 - Never push to `main` or `staging`. Never force push. Push only your own branch.
 - Never merge or approve your own PR. The teammate reviews it, and the review must state a specific check, question, finding or reason ("LGTM" does not count).
 - Before asking the teammate for a review, read their status: `gh variable get TEAM_STATUS_<LOGIN>` (ADR 0062). If it is AFK, sleep or out, or missing, tell the author the status and how old it is; the author decides whether to send the request now or wait. Warn when a status is over 12 hours old.
@@ -31,14 +30,14 @@ Two students build this CPE 334 group project with Claude Code. The product live
 - Never move the submitted tag.
 
 ## AI use
-- Record AI use in `docs/ai-use.md`: what the AI did, what the human checked or changed.
+- Record AI use in the Issue's own file `docs/ai-use/<issue-number>.md` (ADR 0109): what the AI did, what the human checked or changed. `docs/ai-use.md` keeps the rows from before ADR 0109 and is not edited.
 
 ## Safety
 - The repo is public. Never commit secrets, real passwords, tokens, `.env` files or student IDs. Use `.env.example` with fake values.
 - `.claude/settings.local.json` is personal and stays out of git.
 
 ## Where things are
-- Product and design: `docs/` (`srs.md`, `features.md`, `traceability.md`, `system-sds.md`, `adr/`, `ai-use.md`, `report.md`, `sprints/`).
+- Product and design: `docs/` (`srs.md`, `features.md`, `traceability.md`, `system-sds.md`, `adr/`, `ai-use.md` and `ai-use/`, `report.md`, `sprints/`).
 - Issue and PR forms: `.github/`.
 
 ## Agent skills
