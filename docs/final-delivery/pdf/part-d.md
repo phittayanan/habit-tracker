@@ -40,7 +40,7 @@ test('TC-41: current and best streak with today not met, below target and met; a
 ✔ TC-41: current and best streak with today not met, below target and met; a miss yesterday (1.146073ms)
 ```
 
-**Access restriction: goals and entries belong to Participants (F-10, BR-10).** Source: `server/test/privacy.test.js` lines 53 to 65, TC-34. The setup (`beforeEach`) creates two Participants and one Manager, a goal for each Participant, and one entry of Participant A. The test calls 4 of the 9 routes of the goal and entry endpoints; TC-08 checks the other routes for the same 401 and 403 answers.
+**Access restriction: goals and entries belong to Participants (F-10, BR-10).** Source: `server/test/privacy.test.js` lines 53 to 65, TC-34. The setup (`beforeEach`) creates two Participants and one Manager, a goal for each Participant, and one entry of Participant A. The test calls 4 of the 10 routes of the goal and entry endpoints (6 in `goals.js`, 4 in `entries.js`); TC-08 checks the other 6 for the same 401 and 403 answers.
 
 ```js
 test('TC-34: Manager 403 and anonymous 401 on every goal and entry endpoint, nothing stored', async () => {
@@ -87,9 +87,9 @@ Twelve defects found in the product or its tests are fixed and released; no defe
 | [#225](https://github.com/phittayanan/habit-tracker/issues/225) (OBS-1, UX-04) | not recorded | A refused-entry message stayed after the value was fixed (F-11, F-13) | Fixed | [PR #227](https://github.com/phittayanan/habit-tracker/pull/227) | `v3.0` | TC-177 in the `v3.1` browser run, passed; deployed check J-4 on `v3.0` passed |
 | [#226](https://github.com/phittayanan/habit-tracker/issues/226) (UX-09) | not recorded | The side panel kept a day of another month (F-11) | Fixed | [PR #228](https://github.com/phittayanan/habit-tracker/pull/228) | `v3.0` | TC-178 in the `v3.1` browser run, passed; deployed check UX-09 on `v3.0` passed |
 | [#242](https://github.com/phittayanan/habit-tracker/issues/242) (test) | not recorded | TC-158 and TC-159 (goal change) failed when a run crossed 00:00 Asia/Bangkok, because the fixture dates were set before midnight | Fixed | [PR #243](https://github.com/phittayanan/habit-tracker/pull/243) | `v3.1` | seen once in [run 48830645866](https://github.com/phittayanan/habit-tracker/actions/runs/48830645866) (the second attempt passed); after the fix both tests pass with the clock set to 16:59:58Z and 16:59:45Z ([PR #243](https://github.com/phittayanan/habit-tracker/pull/243)) |
-| [#247](https://github.com/phittayanan/habit-tracker/issues/247) | not recorded | Template table broke words on a phone, "Retire" wrapped on a desktop, and Cancel looked like the main button (F-03, F-04, UI) | Fixed | [PR #248](https://github.com/phittayanan/habit-tracker/pull/248) | `v3.1` | TC-182 to TC-184 passed in CI on the fix (run 48859067610) |
+| [#247](https://github.com/phittayanan/habit-tracker/issues/247) | not recorded | Template table broke words on a phone, "Retire" wrapped on a desktop, and Cancel looked like the main button (F-03, F-04, UI) | Fixed | [PR #248](https://github.com/phittayanan/habit-tracker/pull/248) | `v3.1` | TC-182 to TC-184 passed in the `v3.1` run 48866541635 |
 
-**Items without an Issue (Deliverable 2 register, `docs/deliverable-2/part-a-continuity.md`):** CR-16, a login timeout at 375 px seen once in each of two early CI runs: open, cause not known, both runs passed on the next try. CR-17, TC-44 and TC-45 fail when the seed passwords are in `server/.env`: no fix; the README says to remove them before the server tests; not run again in that setup. CR-18, TC-47 and TC-48 failed in 3 of 10 runs on macOS: not investigated; whether the fix of #62 covers it is not known. The `v3.1` CI run passed every server and browser test, but CI does not set up the three conditions, so it does not close them.
+**Items without an Issue (Deliverable 2 register, `docs/deliverable-2/part-a-continuity.md`):** CR-16, a login timeout at 375 px seen once in each of two early CI runs: open, cause not known, both runs passed on the next try. CR-17, TC-44 and TC-45 fail when the seed passwords are in `server/.env`, which is where the README tells you to put them (with the passwords in the shell instead, the suite passed in Deliverable 1, and CI does it that way): no fix; not run again in that setup. CR-18, TC-47 and TC-48 failed in 3 of 10 runs on macOS: not investigated; whether the fix of #62 covers it is not known. The `v3.1` CI run passed every server and browser test, but CI does not set up the three conditions, so it does not close them.
 
 No blocker is open. Usability points that are not requirement failures are listed with the known limitations in D.11. Findings that this team reported about the partner's product are not defects of this product and are not listed. The deployed script check for OBS-1 stopped on a wrong expectation of the script; its captures show the message gone ([v3.0 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.0-release.md), section 4).
 
@@ -103,7 +103,7 @@ No blocker is open. Usability points that are not requirement failures are liste
 
 ## D.9 Reproducible setup summary {#d-9}
 
-A fresh clone of `v3.0` ran with Docker Compose and accepted a sign-in after 48 seconds on Windows 11 with Docker 29.8.1, with generated seed passwords (TC-50, 2026-12-11; script-run, base images possibly already present). All data is synthetic, and no real password or secret is in this PDF or in Git.
+A fresh clone of `v3.1` ran with Docker Compose and accepted a sign-in after 40 seconds on Windows 11 with Docker 29.8.1, with generated seed passwords (TC-50, 2026-12-12; script-run, base images possibly already present; the same run on `v3.0` took 48 seconds). All data is synthetic, and no real password or secret is in this PDF or in Git.
 
 | Item | Value |
 |---|---|
@@ -134,7 +134,7 @@ curl --fail http://localhost:3000/api/ready
 
 Open `http://localhost:5173` (nginx) or `http://localhost:3000`. `docker compose down` stops the stack and keeps the data.
 
-The `v3.1` release (tag on `1a49afc`) changed no setup file since `v3.0`: nothing in `server/prisma`, `deploy/`, the workflows, the Dockerfiles, `docker-compose.yml`, `.env.example` or a `package.json` differs, and the README differs in one line (the release number). The TC-50 run above on `v3.0` therefore also describes `v3.1`; it was not repeated on `v3.1`.
+The `v3.1` release (tag on `1a49afc`) changed no setup file since `v3.0`: nothing in `server/prisma`, `deploy/`, the workflows, the Dockerfiles, `docker-compose.yml`, `.env.example` or a `package.json` differs, and the README differs in one line (the release number). TC-50 was run on `v3.1` itself (40 s) and, before, on `v3.0` (48 s); the `v3.1` run is in the [v3.1 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.1-release.md), section 6.
 
 **Native build, run and test**:
 
@@ -147,6 +147,8 @@ The `v3.1` release (tag on `1a49afc`) changed no setup file since `v3.0`: nothin
 | Migrate the test database | `DATABASE_URL=<URL of the test database> npm run prisma:migrate` | `server/` |
 | Server tests | `npm test` (needs `TEST_DATABASE_URL`, a migrated test database and the built client) | `server/` |
 | Browser tests | `npx playwright install chromium`, then `TEST_DATABASE_URL=<URL of the test database> npm test` (the client does not read `.env`) | `client/`, after the server tests |
+
+**One known trap (CR-17, D.6).** The README puts the seed passwords in `server/.env`. With them there, TC-44 and TC-45 of the server suite failed in Deliverable 1 and the setup was not run again since; CI passes because it exports the passwords in the shell for the seed step and has no `.env` file. If those two tests fail on your machine, this is the likely cause.
 
 **Deployment**: a release PR from `staging` into `main`, approved by the other student, starts `.github/workflows/deploy.yml` when it is merged: it runs the CI job again, builds and pushes the image, runs the migration job, updates the Cloud Run service and runs a smoke test. The commit is tagged only after the run and the running revision are checked. Rollback is the same workflow run by hand with an earlier image tag; it does not undo a migration. Source: `README.md`, `server/.env.example`, `docker-compose.yml`, `docs/labs/lab-05/deployment.md` sections 3, 6 and 7, [v3.0 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.0-release.md) section 5.
 
