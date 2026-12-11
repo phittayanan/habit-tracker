@@ -98,14 +98,17 @@ test('TC-179 (phone): the Participant menu is at the bottom; the day box is a bo
   expect(Math.abs(shape.y + shape.height - height)).toBeLessThanOrEqual(1);
   expect(shape.height).toBeLessThanOrEqual(height * 0.85 + 1);
   await expect(close).toBeInViewport();
-  // W's entry row: one line inside the box, its Edit and Delete inside the box's width.
+  // W's entry row is one line: the value, Edit and Delete share one vertical centre (within 4 px),
+  // the buttons sit to the right of the value, and both stay inside the box's width.
   const row = sheet.locator('li.entry-row').first();
   await expect(row.getByRole('button', { name: /^Edit / })).toBeVisible();
-  const rowBox = await row.boundingBox(); const edges = await sheet.boundingBox();
+  const value = await row.locator('.entry-value').boundingBox(); const edges = await sheet.boundingBox();
+  const middle = r => r.y + r.height / 2;
   for (const name of [/^Edit /, /^Delete /]) {
     const b = await row.getByRole('button', { name }).boundingBox();
     expect(b.x + b.width).toBeLessThanOrEqual(edges.x + edges.width);
-    expect(Math.abs(b.y - rowBox.y)).toBeLessThan(rowBox.height);
+    expect(b.x).toBeGreaterThan(value.x + value.width);
+    expect(Math.abs(middle(b) - middle(value))).toBeLessThanOrEqual(4);
   }
   // The sheet covers the menu: the point in the middle of the menu belongs to the sheet's layer, not the menu.
   const covered = await page.evaluate(({ x, y }) => !document.querySelector('nav[aria-label="Role menu"]').contains(document.elementFromPoint(x, y)), { x: bar.x + bar.width / 2, y: bar.y + bar.height / 2 });
