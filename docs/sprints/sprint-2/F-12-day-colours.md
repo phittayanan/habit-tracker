@@ -60,7 +60,7 @@ As F-11 section 5: a Participant's states come only from their own goals and ent
 
 ## 6. UI behaviour
 
-- Colours: green, yellow, red and grey in the shades of the calm style ([ADR 0112](../../adr/0112-calm-visual-style.md), replacing the F-11 prototype shades of ADR 0063); the four stay distinct and keep their meaning; a `null` day has no fill.
+- Colours: green, yellow, red and grey in the shades of the F-11 prototype (ADR 0063 keeps the current look); a `null` day has no fill.
 - Signs inside the day cell: ✓ (all met), ½ (some), ✗ (none met), – (nothing recorded). A legend under the calendar repeats them in words: "✓ all met, ½ some, ✗ none, – nothing".
 - Each day button's accessible name has the state in words: "all goals met", "some goals met", "no goal met", "nothing recorded"; a `null` past day has only the date; a future day "… future" (F-11).
 - Today has an outline as well as its colour.
@@ -121,4 +121,3 @@ Fixtures as F-11 section 10 (goals W, count target 8; S, time target 420).
 | 2026-11-27 | First draft (Issue #151) | projectnewy approved PR #167 ([review of 5cb03fd](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087285792)) |
 | 2026-11-27 | Issue #156: the chosen day has a border (ADR 0105; section 6) | projectnewy; phittayanan agreed in the [review of 8cf2ee2](https://github.com/phittayanan/habit-tracker/pull/185#pullrequestreview-6091551110) of PR #185 |
 | 2026-11-28 | Review of PR #185: the chip uses the long words and a List heading the short words (section 6) | phittayanan asked for it in the [review of 8cf2ee2](https://github.com/phittayanan/habit-tracker/pull/185#pullrequestreview-6091551110) of PR #185 |
-| 2026-12-11 | Issue #233: day shades of the calm style, ADR 0112 (section 6); meaning and signs unchanged | phittayanan; projectnewy reviews the PR |
