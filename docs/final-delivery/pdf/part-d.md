@@ -61,7 +61,7 @@ assert.equal(await snapshot(), before);              // nothing stored or change
 
 ## D.6 Defect register {#d-6}
 
-Nine defects found in the product or its tests are fixed and released; one test defect is open. No open product defect is recorded. Read on 2026-12-12 from GitHub Issues and the Lab 6 records. Severity is shown only where it was recorded at triage.
+Ten defects found in the product or its tests are fixed; nine were released in `v3.0` or earlier and the last one (#242, a test) is fixed after `v3.0`. No open defect is recorded. Read on 2026-12-12 from GitHub Issues and the Lab 6 records. Severity is shown only where it was recorded at triage.
 
 | ID | Severity | Affected behaviour | Status | Fix version | Re-test (version, result) |
 |---|---|---|---|---|---|
@@ -74,7 +74,7 @@ Nine defects found in the product or its tests are fixed and released; one test 
 | [#213](https://github.com/phittayanan/habit-tracker/issues/213) | test defect | TC-150 failed on the 2nd of a month | Fixed | `v3.0` | TC-150 in the `v3.0` browser run, passed |
 | [#225](https://github.com/phittayanan/habit-tracker/issues/225) (OBS-1, UX-04) | not recorded | A refused-entry message stayed after the value was fixed (F-11, F-13) | Fixed | `v3.0` | TC-177 passed; deployed check J-4 passed |
 | [#226](https://github.com/phittayanan/habit-tracker/issues/226) (UX-09) | not recorded | The side panel kept a day of another month (F-11) | Fixed | `v3.0` | TC-178 passed; deployed check UX-09 passed |
-| TC-159 at midnight (no Issue yet) | test defect | TC-159 (goal change) can fail when the run crosses 00:00 Asia/Bangkok, because its fixture dates are set before midnight | Open | none | seen once on 2026-12-12 in [run 48830645866](https://github.com/phittayanan/habit-tracker/actions/runs/48830645866); the second attempt passed |
+| [#242](https://github.com/phittayanan/habit-tracker/issues/242) | test defect | TC-158 and TC-159 (goal change) failed when a run crossed 00:00 Asia/Bangkok, because the fixture dates were set before midnight | Fixed in [#243](https://github.com/phittayanan/habit-tracker/pull/243), merged into `staging` on 2026-12-12; not in `v3.0` | after `v3.0` | seen once in [run 48830645866](https://github.com/phittayanan/habit-tracker/actions/runs/48830645866) (the second attempt passed); after the fix both tests pass with the clock set to 16:59:58Z and 16:59:45Z (PR #243) |
 
 No blocker is open. Usability points that are not requirement failures are listed with the known limitations in D.11. Findings that this team reported about the partner's product are not defects of this product and are not listed. The deployed script check for OBS-1 stopped on a wrong expectation of the script; its captures show the message gone ([v3.0 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.0-release.md), section 4).
 
