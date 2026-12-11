@@ -92,6 +92,7 @@ test('TC-179 (phone): the Participant menu is at the bottom; the day box is a bo
 
   const sheet = await openToday(page);
   const close = sheet.getByRole('button', { name: 'Close', exact: true });
+  await sheet.evaluate(el => Promise.all(el.getAnimations().map(run => run.finished))); // measure after the slide-up
   const shape = await sheet.boundingBox();
   expect(Math.abs(shape.y + shape.height - height)).toBeLessThanOrEqual(1);
   expect(shape.height).toBeLessThanOrEqual(height * 0.85 + 1);
