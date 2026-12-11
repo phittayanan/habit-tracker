@@ -28,7 +28,7 @@ The course or the repo already fixes these.
 | One shared `staging` branch for all sprints (ADR 0001). A TA confirmation is still open (see T-1) | ADR 0001; O-2 |
 | Branch names follow `CLAUDE.md` (`feat/|fix/|docs/|chore/<issue>-<slug>`). SG examples use other prefixes but allow the team's own style | CLAUDE.md; SG Ep. 2.1; O-13 |
 | Spec first, then a failing test, then code, committed in that order | CLAUDE.md; GWS §8.2 |
-| AI use is recorded in `docs/ai-use.md` | CLAUDE.md; GWS §8.4 |
+| AI use is recorded in `docs/ai-use/<issue-number>.md` (rows before ADR 0109 in `docs/ai-use.md`) | CLAUDE.md; GWS §8.4 |
 | GitHub Issues and a project board are required. Triage labels are in `docs/agents/triage-labels.md`. Lab 5 Issues and PRs carry a `lab5` label | GWS §5.3; L5 R-10 |
 | Health and readiness endpoints (`/api/health`, `/api/ready`) are what the kit's smoke test calls. Paths follow the stack choice (D-22) | KIT; SG Ep. 2.2 |
 | Business rules are enforced on the backend. The frontend may repeat them for faster feedback | GWS §5.2; D1 §3.3 |
@@ -372,7 +372,7 @@ These section 10 items are document work. They follow from the answers above and
 | Q41 | Release procedure, running-commit identification, bad-release handling | `docs/labs/lab-05/deployment.md` |
 | Q44 | AC to test ID to actual test, and failing-first evidence | `docs/traceability.md`, `docs/sprints/` |
 | Q46 | Issues, board, labels, links from Issues to features and contracts | Fixed by GWS §5.3, L5 R-10 and `docs/agents/`. The board is set up in a chore Issue |
-| Q48 | AI-use declaration | `docs/ai-use.md` (format fixed by `CLAUDE.md`) |
+| Q48 | AI-use declaration | `docs/ai-use.md`, then `docs/ai-use/` from ADR 0109 (format fixed by `CLAUDE.md`) |
 | Q49 | Evidence per PDF part and where it is kept | `docs/report.md`, `docs/sprints/` |
 
 Section 10 questions answered by a D- question: Q1 D-01; Q2 D-02; Q3 D-03; Q5 D-19; Q6 D-04, D-05; Q7 D-06; Q8 D-07, D-08; Q9 D-09, D-10; Q10 D-12; Q11 D-13, D-14; Q12 D-15; Q13 D-16, D-17; Q14 D-18; Q16 D-10, D-11; Q18 D-21; Q20 D-20; Q21 D-19; Q23, Q24 D-22; Q25 D-23; Q28 D-25; Q29 D-24; Q31 D-26, D-27, D-28; Q32 D-26; Q36 D-29; Q37 D-30; Q42 D-31; Q43 D-34; Q47 D-35. Q45 is fixed (ADR 0001) with T-1 open. Open point O-1 is D-01, O-13 is fixed, O-14 is D-32 and O-16 is D-33.

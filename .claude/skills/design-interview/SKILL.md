@@ -83,13 +83,13 @@ Do not commit, stage or push this file. It stays in the person's working copy.
 
 ## Step 5. Record the AI use
 
-Add one row to the table in `docs/ai-use.md` for this person, and one short line under "What the AI Did" if it is not there yet:
+Add one row for this person to the table in `docs/ai-use/3.md` (ADR 0109; create the file with the same heading and columns as the other files in `docs/ai-use/` if it does not exist):
 
 ```
 | <YYYY-MM-DD> | #3 | Interviewed <login> with docs/design-questions.md and wrote their answers file | <login> chose every answer, wrote their own reasons and confirmed the post; the agent made no recommendation |
 ```
 
-Edit the "Human check" text to match what actually happened (for example, if the person skipped questions or changed answers). Leave the edit uncommitted. Do not open a PR for the answers file. Tell the person: the answers file and the `docs/ai-use.md` row stay in their working copy, and the team settles differences on the call.
+Edit the "Human check" text to match what actually happened (for example, if the person skipped questions or changed answers). Leave the edit uncommitted. Do not open a PR for the answers file. Tell the person: the answers file and the `docs/ai-use/3.md` row stay in their working copy, and the team settles differences on the call.
 
 ## What this skill does not do
 

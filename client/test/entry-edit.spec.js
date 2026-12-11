@@ -54,10 +54,12 @@ async function goalsPage(page) {
   await expect(page).toHaveURL(/\/goals$/);
   return page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Water', exact: true }) });
 }
+// Goes back or forward to the month of `date` (same as day-colours.spec.js; Issue #213).
 async function openDay(page, date) {
-  for (let i = 0; i < 3 && await page.locator('.month-title').textContent() !== monthTitle(date); i++) {
+  for (let i = 0; i < 24 && await page.locator('.month-title').textContent() !== monthTitle(date); i++) {
     const shown = await page.locator('.month-title').textContent();
-    await page.getByRole('button', { name: 'Previous month', exact: true }).click();
+    const back = Date.parse(`1 ${shown}`) > Date.parse(`1 ${monthTitle(date)}`);
+    await page.getByRole('button', { name: back ? 'Previous month' : 'Next month', exact: true }).click();
     await expect(page.locator('.month-title')).not.toHaveText(shown);
   }
   await dayButton(page, date).click();
@@ -130,6 +132,49 @@ test('TC-149: the goals page edits in place, keeps a rejected value, and asks be
   expect(await fits(page)).toBe(true);
 });
 
+test('TC-177: a rejection message goes away when the value changes or the draft closes', async ({ page }) => {
+  const water = await goalsPage(page);
+  const alert = water.getByRole('alert');
+  const add = water.getByLabel('Value (glasses)', { exact: true });
+  await add.fill('20');
+  await water.getByRole('button', { name: 'Save entry', exact: true }).click();
+  await expect(alert).toHaveText('The value must be between 1 and 12.');
+  await add.fill('2');
+  await expect(alert).toHaveCount(0);
+  await water.getByRole('button', { name: `Edit 5 glasses on ${day(-1)}`, exact: true }).click();
+  const box = water.getByLabel('New value (glasses)', { exact: true });
+  await box.fill('20');
+  await water.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(alert).toHaveText('The value must be between 1 and 12.');
+  await box.fill('4');
+  await expect(alert).toHaveCount(0);
+
+  await page.getByRole('link', { name: 'Calendar', exact: true }).click();
+  const day1 = await openDay(page, day(-1));
+  const waterCard = card(day1, 'Water');
+  await waterCard.getByRole('button', { name: `Edit 5 glasses on ${day(-1)}`, exact: true }).click();
+  const edit = waterCard.getByLabel('New value (glasses)', { exact: true });
+  await edit.fill('20');
+  await waterCard.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(waterCard.getByRole('alert')).toHaveText('The value must be between 1 and 12.');
+  await edit.fill('4');
+  await expect(waterCard.getByRole('alert')).toHaveCount(0);
+  // OBS-1: discarding the draft through the ADR 0067 question leaves no message on the card.
+  await edit.fill('20');
+  await waterCard.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(waterCard.getByRole('alert')).toHaveCount(1);
+  if (phone()) await day1.getByRole('button', { name: 'Close', exact: true }).click();
+  else await dayButton(page, otherDay()).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Discard', exact: true }).click();
+  const again = phone() ? await openDay(page, day(-1)) : day1;
+  if (!phone()) await dayButton(page, day(-1)).click();
+  await expect(card(again, 'Water')).toBeVisible();
+  await expect(again.getByRole('alert')).toHaveCount(0);
+});
+
+// The other day TC-150 chooses at 1280 px while D-1 is open: D-2, or today when D-2 is in an earlier month,
+// so its button is on the shown month on any run date (Issue #213).
+const otherDay = () => (day(-2).slice(0, 7) === day(-1).slice(0, 7) ? day(-2) : day(0));
 test('TC-150: the day box edits and deletes; the card and sign update; an unsaved edit asks before closing', async ({ page }) => {
   await login(page);
   let opened = await openDay(page, day(-1));
@@ -163,7 +208,7 @@ test('TC-150: the day box edits and deletes; the card and sign update; an unsave
   if (phone()) {
     await expect(page.getByRole('button', { name: 'Close', exact: true })).toBeDisabled();
     await page.keyboard.press('Escape');
-  } else await dayButton(page, day(-2)).click();
+  } else await dayButton(page, otherDay()).click();
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
   await expect(opened).toBeVisible();
   release();
@@ -203,13 +248,13 @@ test('TC-150: the day box edits and deletes; the card and sign update; an unsave
   await water.getByRole('button', { name: `Edit 4 glasses on ${day(-1)}`, exact: true }).click();
   await water.getByLabel('New value (glasses)', { exact: true }).fill('6');
   if (phone()) await page.keyboard.press('Escape');
-  else await dayButton(page, day(-2)).click();
+  else await dayButton(page, otherDay()).click();
   const discard = ask(page, 'Discard the edit to 6 glasses?');
   await expect(discard).toBeVisible();
   await discard.getByRole('button', { name: 'Keep editing', exact: true }).click();
   await expect(water.getByLabel('New value (glasses)', { exact: true })).toHaveValue('6');
   if (phone()) await page.keyboard.press('Escape');
-  else await dayButton(page, day(-2)).click();
+  else await dayButton(page, otherDay()).click();
   await discard.getByRole('button', { name: 'Discard', exact: true }).click();
   expect(await values(w, day(-1))).toEqual([4]);
   // The same value typed again is nothing unsaved: it closes at once.
@@ -220,8 +265,8 @@ test('TC-150: the day box edits and deletes; the card and sign update; an unsave
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
   } else {
-    await dayButton(page, day(-2)).click();
-    await expect(page.getByRole('region', { name: heading(day(-2)), exact: true })).toBeVisible();
+    await dayButton(page, otherDay()).click();
+    await expect(page.getByRole('region', { name: heading(otherDay()), exact: true })).toBeVisible();
   }
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
   // A cleared edit box is nothing unsaved either: it closes at once (ADR 0101).
@@ -233,8 +278,8 @@ test('TC-150: the day box edits and deletes; the card and sign update; an unsave
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
   } else {
-    await dayButton(page, day(-2)).click();
-    await expect(page.getByRole('region', { name: heading(day(-2)), exact: true })).toBeVisible();
+    await dayButton(page, otherDay()).click();
+    await expect(page.getByRole('region', { name: heading(otherDay()), exact: true })).toBeVisible();
   }
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
   expect(await values(w, day(-1))).toEqual([4]);

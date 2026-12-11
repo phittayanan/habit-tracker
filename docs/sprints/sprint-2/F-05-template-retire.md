@@ -13,7 +13,7 @@ Sprint 2 contract (Deliverable 2 Part B, [Issue #150](https://github.com/phittay
 | Depends on | F-03, F-07 |
 | Needed by | none |
 | Author / reviewer | projectnewy / phittayanan. Code owner: projectnewy (#152) |
-| Status | Draft for review |
+| Status | Agreed (PR #171); built in #152 (PR #179); accepted in `v2.0` |
 
 ## 2. Behaviour and workflow
 
@@ -123,7 +123,7 @@ Fixtures: one Manager and Participant A (test-only passwords); templates "Sleep"
 
 | Date | Change | Approved by |
 |---|---|---|
-| 2026-11-27 | First draft (Issue #150) | pending (reviewer phittayanan) |
-| 2026-11-27 | [Review of 507ba1c](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6087598169) of PR #171: two retires at once added to AC-05.8 and TC-142; AC-05.8 reworded. phittayanan agreed to ADR 0078, ADR 0079 and the drafted points | pending (reviewer phittayanan) |
-| 2026-11-27 | [Review of 3048963](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088156899) of PR #171: TC-142 names its own unused templates and gives the status of step (a); review links corrected | pending (reviewer phittayanan) |
-| 2026-11-27 | Issue #152, review of PR #179: focus after a successful retire (section 6, TC-143; ADR 0095) | chosen by projectnewy; pending (reviewer phittayanan) |
+| 2026-11-27 | First draft (Issue #150) | phittayanan approved PR #171 ([review of 32c04e0](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088317635)) |
+| 2026-11-27 | [Review of 507ba1c](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6087598169) of PR #171: two retires at once added to AC-05.8 and TC-142; AC-05.8 reworded. phittayanan agreed to ADR 0078, ADR 0079 and the drafted points | phittayanan approved PR #171 ([review of 32c04e0](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088317635)) |
+| 2026-11-27 | [Review of 3048963](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088156899) of PR #171: TC-142 names its own unused templates and gives the status of step (a); review links corrected | phittayanan approved PR #171 ([review of 32c04e0](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088317635)) |
+| 2026-11-27 | Issue #152, review of PR #179: focus after a successful retire (section 6, TC-143; ADR 0095) | chosen by projectnewy; phittayanan approved PR #179 ([review of ed72f25](https://github.com/phittayanan/habit-tracker/pull/179#pullrequestreview-6090311224)) |

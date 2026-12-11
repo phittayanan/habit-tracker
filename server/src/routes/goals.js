@@ -1,10 +1,10 @@
 import express from 'express';
 import { requireRole, requireSession, sendError } from '../middleware/auth.js';
 import { parseGoalCreate, parseGoalId } from '../services/goal-rules.js';
-import { changeTarget, createGoal, listGoals, removeReminder, setReminder } from '../services/goal.js';
+import { changeTarget, createGoal, listGoals, readGoal, removeReminder, setReminder } from '../services/goal.js';
 export const goalRoutes = [
   ...['get', 'post'].map(method => ({ method, path: '/api/goals', roles: ['PARTICIPANT'] })),
-  { method: 'patch', path: '/api/goals/:id', requestPath: '/api/goals/1', roles: ['PARTICIPANT'] },
+  ...['get', 'patch'].map(method => ({ method, path: '/api/goals/:id', requestPath: '/api/goals/1', roles: ['PARTICIPANT'] })),
   // F-17 stored reminder (Issue #158).
   ...['put', 'delete'].map(method => ({ method, path: '/api/goals/:id/reminder', requestPath: '/api/goals/1/reminder', roles: ['PARTICIPANT'] })),
 ];
@@ -32,6 +32,14 @@ export function registerGoals(app, db) {
       req.goalId = id; next();
     } catch (error) { next(error); }
   };
+  // F-16 goal detail (Issue #205). Any id that is not a plain positive whole number is 404, as PATCH (OP-16.4).
+  app.get('/api/goals/:id', requireSession(db), requireRole('PARTICIPANT'), ownGoal, async (req, res, next) => {
+    try {
+      const goal = await readGoal(db, req.user, req.goalId);
+      if (!goal) return sendError(res, 404, 'GOAL_NOT_FOUND', 'Goal not found.');
+      res.json({ goal });
+    } catch (error) { next(error); }
+  });
   app.patch('/api/goals/:id', requireSession(db), requireRole('PARTICIPANT'), ownGoal, express.json(), async (req, res, next) => {
     try {
       const result = await changeTarget(db, req.user, req.goalId, req.body);

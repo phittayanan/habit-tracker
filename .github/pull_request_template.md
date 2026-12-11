@@ -14,7 +14,7 @@ Closes #
 ```
 
 ## AI use
-- [ ] `docs/ai-use.md` updated (or no AI was used)
+- [ ] `docs/ai-use/<issue-number>.md` added or updated (or no AI was used)
 
 ## Reviewer
 <!-- Reviewer fills this in: the specific check you made, question, finding or reason for approving. "LGTM" is not enough. -->

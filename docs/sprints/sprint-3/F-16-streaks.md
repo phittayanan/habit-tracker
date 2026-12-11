@@ -13,12 +13,12 @@ Sprint 3 contract (Deliverable 2 Part C, [Issue #157](https://github.com/phittay
 | Depends on | F-08, F-09, F-13; F-14 (target of a day); F-11 for the streak on the calendar |
 | Needed by | none |
 | Author / reviewer | projectnewy / phittayanan |
-| Status | Planned: no code Issue yet, no test written |
+| Status | Built in Issue #205 (edge cases OP-16.4 settled 2026-11-30); tests seen failing at `6a0e889`, passing at `cf4b4e2` |
 
 ## 2. Behaviour and workflow
 
 1. The goals page shows each goal's current streak while the goal has not ended (ADR 0089, ADR 0090).
-2. The calendar's day box or panel shows the current streak on each goal card only when the chosen day is today (ADR 0090).
+2. The calendar's day box or panel shows the current streak on each goal card only when the chosen day is today (ADR 0090). It is the same number as on the goals page, so it counts entries from before the shown month (OP-16.4). Past days, other months and the List view (F-15) show no streak.
 3. Each goal on the goals page has a "Details" link to its detail page, which shows a short summary with the best streak (ADR 0042, ADR 0091).
 4. Streaks are computed from the entries and targets on every read, so a new, edited or deleted entry and a target change show on the next read (BR-11).
 
@@ -44,7 +44,7 @@ The rule is one pure function: input the goal's dates, the target of each day, t
 |---|---|---|---|
 | 1 | No valid session | 401 | `UNAUTHENTICATED` |
 | 2 | Caller is a Manager | 403 | `FORBIDDEN` |
-| 3 | Goal does not exist, the id is not a whole number, or it is another Participant's | 404 | `GOAL_NOT_FOUND` (the same answer) |
+| 3 | Goal does not exist, the id is not a plain positive whole number (for example `abc`, `0`, `-1`, `01`, `+1`, `1.5`, or above 2147483647; the same rule as `PATCH /api/goals/:id`), or it is another Participant's | 404 | `GOAL_NOT_FOUND` (the same answer) |
 
 Boundaries: the first day of a goal; the last day, today; the day after the end date (the goal has ended); a one-day goal. Entries outside the goal's period cannot exist (BR-01).
 
@@ -60,10 +60,12 @@ Boundaries: the first day of a goal; the last day, today; the day after the end 
 
 - Goals page: "Current streak: 3 days" ("1 day", "0 days") under "N of M days met". An ended goal has no such line.
 - Calendar: the same line on each goal card when the chosen day is today; no line for another day.
-- "Details" link on each goal, with an accessible name that includes the goal, for example "Details of Sleep". It opens `/goals/:id`.
-- Detail page: the template name as heading, the current daily target, start and end dates, state, "N of M days met", "Current streak" (only while the goal has not ended), "Best streak: 5 days", and a link back to "Goals". Time targets show hours and minutes (ADR 0065).
-- An unknown or other user's goal shows "Goal not found." A Manager sees "This page is not available for your role."
-- Loading and error states as SDS 4.2; 375 px and 1280 px with no horizontal scroll; keyboard only.
+- "Details" link on each goal, with an accessible name that includes the goal, for example "Details of Sleep". It opens `/goals/:id`. It sits right under the streak line (under "N of M days met" for an ended goal), so on a running goal the Tab order is "Change target", "Details", then the reminder controls (OP-16.4).
+- Detail page: the template name as heading, the current daily target, start and end dates, state, "N of M days met", "Current streak" (only while the goal has not ended), "Best streak: 5 days", and a link back to "Goals". Time targets show hours and minutes (ADR 0065). The page is read-only: no "Change target" and no reminder controls (OP-16.4).
+- Both streak lines use "1 day" and "N days" (0 days, 2 days). A goal that has not started shows its state as on the goals page ("Active"), "0 of 0 days met", "Current streak: 0 days" and "Best streak: 0 days" (OP-16.4).
+- "Goals" is a plain link to `/goals`. Opening or reloading `/goals/:id` directly shows the page.
+- An unknown or other user's goal, or any `/goals/<x>` (other than `/goals/new`) whose `x` is not a plain positive whole number, shows "Goal not found." A Manager sees "This page is not available for your role."
+- Loading and error states as SDS 4.2 and as the other pages: "Loading…", the usual error message, and an expired session goes to Login and then the Calendar; 375 px and 1280 px with no horizontal scroll; keyboard only.
 - Sprint 1 goals-page tests: what they check stays the same. Only the Tab steps that pass the new link may change.
 
 ## 7. API
@@ -72,7 +74,7 @@ Errors use the ADR 0025 body.
 
 - **`GET /api/goals`** (F-07, F-09): each goal also has `"currentStreak": 3`, or `null` for an ended goal.
 - **`GET /api/goals/:id`** (Participant): 200 `{ "goal": { ...the GET /api/goals item, "bestStreak": 5 } }`.
-- **`GET /api/calendar`** (F-11): in the item of today only, each goal also has `currentStreak`.
+- **`GET /api/calendar`** (F-11): in the item of today only, each goal also has `currentStreak`, counted from all of the goal's entries, also those before the requested month. Items of other days leave the field out (no `null`: `null` means an ended goal). A month without today has no `currentStreak` anywhere.
 
 ## 8. Data
 
@@ -88,8 +90,8 @@ No new table, column or migration.
 | AC-16.4 | A new, edited or deleted entry changes both streaks on the next read |
 | AC-16.5 | A goal not yet started has 0 and 0; an ended goal has no current streak and keeps its best streak |
 | AC-16.6 | `GET /api/goals` and `GET /api/goals/:id` return the fields of section 7; anonymous 401, Manager 403, another Participant or a bad id 404 |
-| AC-16.7 | The goals page and the detail page show section 6 |
-| AC-16.8 | The calendar shows the current streak for today only |
+| AC-16.7 | The goals page and the detail page show section 6, including a direct visit or reload of `/goals/:id` |
+| AC-16.8 | The calendar shows the current streak for today only, with the same number as the goals page also when the run starts in an earlier month; other days, months and the List view show none |
 | AC-16.9 | The new screen parts fit 375 px and 1280 px and work by keyboard only |
 
 ## 10. Test specification
@@ -100,12 +102,13 @@ No new table, column or migration.
 |---|---|---|---|---|---|
 | TC-41 | AC-16.1, AC-16.2 | Unit | `today` 2026-11-10; goal 2026-11-01 to 2026-11-30, target 30. Met on 11-01 to 11-03, 11-05, 11-06, 11-08, 11-09; 11-04 has 29.99; 11-07 has nothing | Compute (a) with nothing today; (b) with 29 today; (c) with 30 today; (d) as (a) with 11-09 removed | (a) current 2, best 3. (b) current 2, best 3. (c) current 3, best 3. (d) current 0, best 3 |
 | TC-160 | AC-16.5 | Unit | `today` 2026-11-10 | A goal starting 11-11; a goal 11-01 to 11-05 met 11-04 and 11-05; a one-day goal today, met and not met | 0 and 0; no current streak, best 2; 1 and 1, then 0 and 0 |
-| TC-161 | AC-16.3 | Unit | Goal from 11-01; target 30 from 11-01 and 20 from 11-09; 25 on 11-08, 11-09 and 11-10; `today` 11-10 | Compute | current 2, best 2 |
-| TC-162 | AC-16.4 | API (cross-feature) | A's goal with met days `D-3` to `D-1`; F-13 merged | Read; edit the `D-2` entry below target; read; edit it back; delete it; read | (current and best) 3 and 3; after the first edit 1 and 1; after editing it back 3 and 3; after the delete 1 and 1 |
-| TC-163 | AC-16.6 | API | A with a running and an ended goal; B; a Manager | Read the list and the detail as A, B, the Manager and anonymous; read ids 99999 and `abc` | Section 7 fields, `null` for the ended goal; 404, 403, 401; 404, 404. TC-08 lists the new route |
+| TC-161 | AC-16.3 | Unit | Goal from 11-01; target 30 from 11-01 and 20 from 11-09; 25 on 11-08, 11-09 and 11-10; `today` 11-10. Also a Time goal, target 480 minutes: 480 on 11-09, 479 on 11-10 | Compute | current 2, best 2. Time goal: current 1, best 1 (minutes compared as numbers, no unit change) |
+| TC-162 | AC-16.4 | API (cross-feature) | A's goal with met days `D-3` to `D-1`; F-13 merged | Read; edit the `D-2` entry below target; read; edit it back; delete it; read; add a met entry on `D`; read | (current and best) 3 and 3; after the first edit 1 and 1; after editing it back 3 and 3; after the delete 1 and 1; after the new entry 2 and 2 |
+| TC-163 | AC-16.6 | API | A with a running and an ended goal; B; a Manager | Read the list and the detail as A, B, the Manager and anonymous; read ids 99999, `abc`, `01` and `1.5` | Section 7 fields, `null` for the ended goal; 404, 403, 401; 404 for each id. TC-08 lists the new route |
 | TC-42 | AC-16.7 | Browser | A with a running goal (best 3, current 1) and an ended goal | Read the goals page; open each "Details" | The running goal shows "Current streak: 1 day", the ended one none; details show the section 6 summary and "Best streak: 3 days" |
-| TC-164 | AC-16.7 | Browser | B's goal id; a Manager | A opens B's detail address; the Manager opens `/goals/1` | "Goal not found."; "This page is not available for your role." |
+| TC-164 | AC-16.7 | Browser | B's goal id; a Manager | A opens B's detail address, then `/goals/abc`; A reloads her own detail page; the Manager opens `/goals/1` | "Goal not found." twice; her detail page shows again after the reload; "This page is not available for your role." |
 | TC-165 | AC-16.8 | Browser | F-11 merged; A with a running goal | Choose today, then yesterday | The card shows the current streak for today and no streak line for yesterday |
+| TC-176 | AC-16.8 | API | A with a goal met every day from `D-6`; `D` is the first day of a month (the test passes `now`) | Read the calendar for `D`'s month, then for the month before, through the service behind `GET /api/calendar` with `now` set to `D` (an HTTP call cannot choose today) | Today's item has `currentStreak` 7 (same as `GET /api/goals`); other items have no `currentStreak` key; the month before has none |
 | TC-166 | AC-16.9 | Browser | Both widths | Open "Details" and return by keyboard only | No horizontal scroll; every control reachable |
 
 ## 11. Definition of done
@@ -121,11 +124,13 @@ No new table, column or migration.
 |---|---|---|
 | OP-16.1 | Ended goals; where the current streak shows; detail page content (SRS A-10) | Decided by projectnewy (ADR 0089 to ADR 0091); phittayanan agreed in the review of 95c47f8 (PR #174) |
 | OP-16.2 | 0 for a goal not started; best streak counted up to today or the end date; a day total equal to the target counts | Drafted by Claude Code from BR-07 and BR-13; accepted by projectnewy on 2026-11-27; phittayanan agreed in the review of 95c47f8 (PR #174) |
+| OP-16.4 | Edge cases found before the first test (Issue #205, Definition of Ready): calendar streak across a month edge; today-only field; other months and List view; place of "Details" and Tab order (corrected the same day: "Change target" sits above the progress line); read-only detail page; not-started goal and plural; "Goals" link, loading, error and expired session; bad addresses and ids | Found by Claude Code subagents on 2026-11-30 and proposed by Claude Code; phittayanan answered yes to each, one at a time, in chat on 2026-11-30. projectnewy reviews in the Issue #205 PR |
 | OP-16.3 | API fields and shapes, the address `/goals/:id`, the "Details" link, screen texts | Drafted by Claude Code (the endpoint is in SDS 4.4); accepted by projectnewy on 2026-11-27; phittayanan agreed in the review of 95c47f8 (PR #174) |
 
 ## 13. Revision history
 
 | Date | Change | Approved by |
 |---|---|---|
-| 2026-11-27 | First draft (Issue #157) | pending (reviewer phittayanan) |
-| 2026-11-27 | [Review of 95c47f8](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089036219) of PR #174: phittayanan agreed to the decisions and drafted points | pending (reviewer phittayanan) |
+| 2026-11-27 | First draft (Issue #157) | phittayanan approved PR #174 ([review of 4010b68](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089586014)) |
+| 2026-11-27 | [Review of 95c47f8](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089036219) of PR #174: phittayanan agreed to the decisions and drafted points | phittayanan approved PR #174 ([review of 4010b68](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089586014)) |
+| 2026-11-30 | OP-16.4 edge cases (Issue #205): sections 2, 4, 6, 7, 9 (AC-16.7, AC-16.8), 10 (TC-161, TC-163, TC-164, new TC-176), 12 | phittayanan (chat, 2026-11-30); projectnewy reviews in the PR |

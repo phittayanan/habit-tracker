@@ -20,7 +20,7 @@ Sprint 2 contract (Deliverable 2 Part B, [Issue #151](https://github.com/phittay
 1. After login a Participant's first screen is the calendar of the current month in Asia/Bangkok, on the page `/calendar` (ADR 0037, ADR 0073, BR-02). The week starts on Monday (ADR 0068). The Participant's menu is "Calendar", "Goals", "Templates"; "Goals" opens the Sprint 1 goals page at `/goals`, which stays unchanged except the display and input of Time values (ADR 0065): days-met progress (F-09), the entry list with day totals and the record form with a date box (F-08) (ADR 0073).
 2. Arrows ‹ and › beside the month title move to earlier months and forward up to the current month, not past it (ADR 0068).
 3. A future day is shown but cannot be opened. Today and past days open (ADR 0069).
-4. **Desktop** (600 px wide and more, the current stylesheet breakpoint): the calendar is on the left and the panel on the right shows the chosen day, today at start. Choosing another day changes the panel; there is no pop-up (ADR 0047, ADR 0063).
+4. **Desktop** (600 px wide and more, the current stylesheet breakpoint): the calendar is on the left and the panel on the right shows the chosen day, today at start. Choosing another day changes the panel; there is no pop-up (ADR 0047, ADR 0063). When the shown month does not contain the chosen day, the panel shows "Choose a day." instead; going back to that month shows the day again ([ADR 0111](../../adr/0111-panel-follows-shown-month.md)).
 5. **Phone** (below 600 px): tapping a day opens a box in the centre of the screen. The close button (✕), a tap outside the box or Escape closes it (ADR 0063).
 6. The panel or box shows the date ("Fri 27 November", and "Today" under it for today), the day's sign from F-12 ("½ Some goals met"), and one card per goal active that day, that is, whose start and end dates include the day (ADR 0069). With no such goal it says "No goals on this day."
 7. Each goal card shows the goal's name, the day total against the target valid that day ("5 / 8 glasses", "6 h 30 min / 7 h"), "✓ met" when met, a progress bar, the day's entries (newest saved first), and one "+ Check in {name}" button (ADR 0063).
@@ -134,7 +134,7 @@ Saving uses `POST /api/goals/:id/entries` unchanged (F-08 section 7).
 | AC-11.2 | ‹ shows the previous month and can be pressed again; › is not available on the current month; the List follows the shown month |
 | AC-11.3 | A future day cannot be opened; today and a past day open the box (phone) or the panel (desktop) |
 | AC-11.4 | The box or panel lists exactly the goals active that day, each with total / target, "✓ met" when met, and entries newest first; a day with no active goal says "No goals on this day." |
-| AC-11.5 | Phone: the box closes with ✕, a tap outside and Escape, and focus returns to the day. Desktop: choosing a day changes the panel without a pop-up |
+| AC-11.5 | Phone: the box closes with ✕, a tap outside and Escape, and focus returns to the day. Desktop: choosing a day changes the panel without a pop-up; when the shown month does not contain the chosen day it shows "Choose a day." ([ADR 0111](../../adr/0111-panel-follows-shown-month.md)) |
 | AC-11.6 | Count: + and − change the amount by 1, never below +0 or past what still fits; Done is disabled at +0 and saves one entry with that amount |
 | AC-11.7 | Time: the bar moves in 15-minute steps by pointer and arrow keys, from 0 to the template maximum, never past what still fits; Check in is disabled at +0 and saves one entry in whole minutes |
 | AC-11.8 | The typed row saves an exact amount (Count: up to 2 decimals; Time: hours and minutes as whole minutes); a rejected save shows the API message and keeps the amount |
@@ -150,8 +150,9 @@ Saving uses `POST /api/goals/:id/entries` unchanged (F-08 section 7).
 
 | Test | AC | Level | Precondition / input | Action | Expected result |
 |---|---|---|---|---|---|
-| TC-36 | AC-11.1, AC-11.4 | Browser | A; entries 3 and 2 on W for `D`; one goal X of A ending `D-3` | Log in at 1280 px; read the address, the calendar and the panel; open `D-5` and `D-1` | The address is `/calendar`; current month title, Monday first column; panel shows today with W "5 / 8 glasses" and entries "2 · 3" and S "0 min / 7 h"; `D-5` lists X, W and S; `D-1` lists W and S only |
+| TC-36 | AC-11.1, AC-11.4 | Browser | A; entries 3 and 2 on W for `D`; one goal X of A ending `D-3` | Log in at 1280 px; read the address, the calendar and the panel; open `D-5`; press ‹ once, then open `D-1` (so the test also moves forward a month on any day it runs, Issue #211) | The address is `/calendar`; current month title, Monday first column; panel shows today with W "5 / 8 glasses" and entries "2 · 3" and S "0 min / 7 h"; `D-5` lists X, W and S; `D-1` lists W and S only |
 | TC-110 | AC-11.2 | Browser | A logged in | Press ‹ twice, then › twice; switch to List after the first ‹ (this step runs in #156, ADR 0097) | Titles show the two earlier months, then the current one; › is not available on the current month; the List shows the previous month |
+| TC-178 | AC-11.5 | Browser (desktop) | A logged in | Type an amount on today's card; press ‹; switch to List and back; choose a day, keep editing; press › | After ‹ the panel for today is gone, "Choose a day." shows (also beside the List), and no Edit or Delete is offered; choosing a day asks first; after › the panel for today is back with the amount |
 | TC-111 | AC-11.3 | Browser | A logged in, phone width | Try to open `D+1` (if in this month) by pointer and keyboard; open `D` and `D-1` | `D+1` is a disabled button named "… future" and nothing opens; `D` and `D-1` open the box |
 | TC-112 | AC-11.4 | Browser | A whose only goal starts `D-2` | Go to the previous month; open its first day | "No goals on this day." |
 | TC-113 | AC-11.6 | Browser | A; W has 10 on `D` (2 still fit) | Open `D`, "+ Check in water"; try Done and − at +0; press + three times, Done | At +0 Done and − are disabled; + stops at +2 ("total 12 / 8"); Done stores one entry of 2; the card shows 12 / 8 ✓ met |
@@ -176,7 +177,7 @@ Saving uses `POST /api/goals/:id/entries` unchanged (F-08 section 7).
 
 | ID | Point | Status and answer |
 |---|---|---|
-| OP-11.1 | Phone and desktop design | Decided by phittayanan, 2026-11-27 (ADR 0063); agreement by projectnewy pending in review |
+| OP-11.1 | Phone and desktop design | Decided by phittayanan, 2026-11-27 (ADR 0063); projectnewy approved PR #167 ([review of 5cb03fd](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087285792)) |
 | OP-11.2 | How a goal is count or time | Decided by phittayanan (Q1): a template kind (ADR 0064); agreed by projectnewy in the [review of d4c72cb](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087108343) |
 | OP-11.3 | Exact value against BR-03's 2 decimals | Decided by phittayanan (Q2): Time stores whole minutes, so every exact time fits (ADR 0065) |
 | OP-11.4 | Unsaved amount when the box closes | Decided by phittayanan (Q4): ask first (ADR 0067) |
@@ -195,9 +196,11 @@ Saving uses `POST /api/goals/:id/entries` unchanged (F-08 section 7).
 
 | Date | Change | Approved by |
 |---|---|---|
-| 2026-11-27 | First draft (Issue #151) | pending (reviewer projectnewy) |
-| 2026-11-27 | Review of PR #167 ([review of d4c72cb](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087108343)): first page `/calendar` and the Sprint 1 goals page kept (ADR 0073; sections 2, 3, 5, 9, 10, 12; AC-11.13, TC-130); Done and Check in disabled at +0 (ADR 0074; AC-11.6, AC-11.7, TC-113); projectnewy's agreement to ADR 0064 | pending (reviewer projectnewy) |
-| 2026-11-27 | Re-check of PR #167 ([review of 2a4b0e5](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087213487)): the Sprint 1 test steps that change for `/calendar` (ADR 0073 point 4; section 2, section 3, AC-11.13, TC-130, OP-11.13) | pending (reviewer projectnewy) |
-| 2026-11-27 | Issue #150: F-13 controls in the card (OP-11.10) and the F-13 and F-14 controls on the goals page (section 3; ADR 0081, ADR 0084) | pending (reviewer phittayanan) |
+| 2026-11-27 | First draft (Issue #151) | projectnewy approved PR #167 ([review of 5cb03fd](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087285792)) |
+| 2026-11-27 | Review of PR #167 ([review of d4c72cb](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087108343)): first page `/calendar` and the Sprint 1 goals page kept (ADR 0073; sections 2, 3, 5, 9, 10, 12; AC-11.13, TC-130); Done and Check in disabled at +0 (ADR 0074; AC-11.6, AC-11.7, TC-113); projectnewy's agreement to ADR 0064 | projectnewy approved PR #167 ([review of 5cb03fd](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087285792)) |
+| 2026-11-27 | Re-check of PR #167 ([review of 2a4b0e5](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087213487)): the Sprint 1 test steps that change for `/calendar` (ADR 0073 point 4; section 2, section 3, AC-11.13, TC-130, OP-11.13) | projectnewy approved PR #167 ([review of 5cb03fd](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087285792)) |
+| 2026-11-27 | Issue #150: F-13 controls in the card (OP-11.10) and the F-13 and F-14 controls on the goals page (section 3; ADR 0081, ADR 0084) | phittayanan approved PR #171 ([review of 32c04e0](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088317635)) |
 | 2026-11-27 | Issue #155, independent check: the Minutes box takes 0 to 59, with the message "Minutes must be 0 to 59." (section 4) | phittayanan; projectnewy in the #155 PR review |
 | 2026-11-27 | Issue #155: the day state, colour, sign and chip are built in #156; `state` is `null` until then; TC-117 and TC-110's List step wait for #156 (ADR 0097; sections 1, 7, 10, 12) | phittayanan; projectnewy in the #155 PR review |
+| 2026-12-09 | Issue #211: TC-36 presses ‹ once before opening `D-1`, so it moves forward a month on every run and does not depend on the day of the month (section 10, TC-36 row; the expected results are unchanged) | phittayanan; projectnewy in the #211 PR review |
+| 2026-12-11 | Issue #226: ADR 0111, the desktop panel does not show a day outside the shown month (section 2, TC-178) | phittayanan agreed in #talk on 2026-12-11; reviews the PR |

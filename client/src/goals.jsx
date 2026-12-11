@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
-import { amountText, minutesHint } from './time-format.js';
+import { amountText, daysText, minutesHint } from './time-format.js';
 import { DeleteAsk, deleteEntry, editEntry } from './entry-edit.jsx';
 export function bangkokToday(instant = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(instant);
@@ -46,13 +46,15 @@ function EntryPanel({ goal, onUnauthenticated, onSaved }) {
     } catch (error) { setMessage(error.message); }
     finally { setBusy(false); }
   }
+  // ADR 0110: a rejection message goes when the person changes a field; a load error (no entries yet) stays.
+  const change = set => event => { set(event.target.value); if (entries !== null) setMessage(''); };
   // F-13: the edited entry keeps its place (OP-13.2); a deleted one leaves the list.
   const replace = entry => setEntries(list => list.map(item => (item.id === entry.id ? entry : item)));
   const drop = id => setEntries(list => list.filter(item => item.id !== id));
   return <div className="entry-panel">
     <form className="entry-form" onSubmit={save} noValidate aria-label={`Entries for ${goal.template.name}`}>
-      <label>Date<input name="entryDate" type="date" value={entryDate} onChange={event => setEntryDate(event.target.value)} /></label>
-      <label>Value ({goal.template.unit})<input ref={valueRef} name="value" type="number" step="any" inputMode="decimal" value={value} onChange={event => setValue(event.target.value)} /></label>
+      <label>Date<input name="entryDate" type="date" value={entryDate} onChange={change(setEntryDate)} /></label>
+      <label>Value ({goal.template.unit})<input ref={valueRef} name="value" type="number" step="any" inputMode="decimal" value={value} onChange={change(setValue)} /></label>
       {goal.template.kind === 'TIME' ? <p className="time-hint">{minutesHint(value)}</p> : null}
       <button type="submit" disabled={busy}>Save entry</button>
       {message && <p role="alert" className="error">{message}</p>}
@@ -105,7 +107,7 @@ function EntryRow({ goal, entry, onUnauthenticated, onEdited, onDeleted }) {
     <span className="entry-text">{entry.entryDate}: {amountText(entry.value, goal.template)}</span>
     {editing ? <form className="entry-edit" onSubmit={save} noValidate>
       <label htmlFor={inputId}>New value ({goal.template.unit})</label>
-      <input id={inputId} ref={inputRef} type="number" step="any" inputMode="decimal" value={value} onChange={event => setValue(event.target.value)}
+      <input id={inputId} ref={inputRef} type="number" step="any" inputMode="decimal" value={value} onChange={event => { setValue(event.target.value); setMessage(''); }}
         aria-invalid={message ? true : undefined} aria-describedby={message ? `${inputId}-error` : undefined} />
       {goal.template.kind === 'TIME' ? <p className="time-hint">{minutesHint(value)}</p> : null}
       <div className="entry-actions">
@@ -247,10 +249,37 @@ export function GoalList({ navigate, onUnauthenticated }) {
       <p>{goal.startDate} – {goal.endDate}</p>
       <p>{goal.state === 'ACTIVE' ? 'Active' : 'Ended'}</p>
       <p>{goal.progress.daysMet} of {goal.progress.daysSoFar} days met</p>
+      {goal.currentStreak !== null ? <p>Current streak: {daysText(goal.currentStreak)}</p> : null}
+      <p><a href={`/goals/${goal.id}`} aria-label={`Details of ${goal.template.name}`} onClick={event => follow(event, navigate, `/goals/${goal.id}`)}>Details</a></p>
       <Reminder goal={goal} onUnauthenticated={onUnauthenticated} onChange={reminder => setGoals(list => list.map(item => (item.id === goal.id ? { ...item, reminder } : item)))} />
       <EntryPanel goal={goal} onUnauthenticated={onUnauthenticated} onSaved={load} />
     </li>)}</ul> : null}
   </>;
+}
+// F-16 goal detail page (contract section 6, OP-16.4): read-only summary with the best streak.
+export function GoalDetail({ id, navigate, onUnauthenticated }) {
+  const [goal, setGoal] = useState(null);
+  const [message, setMessage] = useState('');
+  useEffect(() => {
+    let active = true;
+    api(`/api/goals/${encodeURIComponent(id)}`, {}, onUnauthenticated).then(body => { if (active) setGoal(body.goal); })
+      .catch(error => { if (active) setMessage(error.message); });
+    return () => { active = false; };
+  }, [id]);
+  return <div className="goal-detail">
+    <p><a href="/goals" onClick={event => follow(event, navigate, '/goals')}>Goals</a></p>
+    {message ? <p role="alert" className="error">{message}</p> : null}
+    {goal === null && !message ? <p role="status">Loading…</p> : null}
+    {goal ? <>
+      <h1>{goal.template.name}</h1>
+      <p>Daily target: {amountText(goal.dailyTarget, goal.template)}</p>
+      <p>{goal.startDate} – {goal.endDate}</p>
+      <p>{goal.state === 'ACTIVE' ? 'Active' : 'Ended'}</p>
+      <p>{goal.progress.daysMet} of {goal.progress.daysSoFar} days met</p>
+      {goal.currentStreak !== null ? <p>Current streak: {daysText(goal.currentStreak)}</p> : null}
+      <p>Best streak: {daysText(goal.bestStreak)}</p>
+    </> : null}
+  </div>;
 }
 export function GoalForm({ navigate, onUnauthenticated }) {
   const [templates, setTemplates] = useState(null);

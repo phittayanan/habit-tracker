@@ -2,7 +2,7 @@
 // The day colour, sign and legend (F-12) and the Calendar / List switch (F-15) are from Issue #156.
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { api } from './api.js';
-import { formatMinutes } from './time-format.js';
+import { daysText, formatMinutes } from './time-format.js';
 import { DAY_STATES, LEGEND, chipText } from './day-states.js';
 import { DayList } from './calendar-list.jsx';
 import { DeleteAsk, deleteEntry, editEntry } from './entry-edit.jsx';
@@ -140,10 +140,13 @@ export function CalendarPage({ navigate, onUnauthenticated }) {
   while (cells.length % 7) cells.push(null);
   const weeks = [];
   for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
-  const showBox = chosen && (desktop || boxOpen);
+  // ADR 0111: the desktop panel does not keep a day of a month that is not shown.
+  const inShown = chosen && chosen.date.startsWith(shown.month);
+  const showBox = chosen && (desktop ? inShown : boxOpen);
 
   const box = showBox ? <DayBox item={chosen} today={shown.today} desktop={desktop} draft={draft} setDraft={setDraft}
-    whenSaved={whenSaved} onClose={closeBox} onSaved={reloadChosen} onUnauthenticated={onUnauthenticated} saving={saving} setSaving={setSaving} /> : null;
+    whenSaved={whenSaved} onClose={closeBox} onSaved={reloadChosen} onUnauthenticated={onUnauthenticated} saving={saving} setSaving={setSaving} />
+    : desktop && chosen ? <p className="choose-day">Choose a day.</p> : null;
   function newGoal(event) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -250,6 +253,8 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
   const focusInput = useRef(false);
   const editing = draft?.entryId ? draft : null;
   const checking = draft && !draft.entryId ? draft : null;
+  // ADR 0110: a rejection message goes when the draft changes or is discarded (OBS-1).
+  useEffect(() => { say(''); }, [checking, editing]);
   // Focus moves to the input once when it opens, and back to "+ Check in" after a save or Cancel.
   useEffect(() => { if (draft && focusInput.current && firstControl.current) { focusInput.current = false; firstControl.current.focus(); } });
   const fullText = useRef(null);
@@ -316,6 +321,7 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
     <h3>{goal.name}</h3>
     <p className="goal-total">{goal.kind === 'TIME' ? `${formatMinutes(total)} / ${formatMinutes(goal.target)}` : `${total} / ${goal.target} ${goal.unit}`}</p>
     {goal.met ? <p className="met">✓ met</p> : null}
+    {goal.currentStreak !== undefined ? <p>Current streak: {daysText(goal.currentStreak)}</p> : null}
     <div className="progress" role="progressbar" aria-label={`${goal.name} progress`} aria-valuemin={0} aria-valuemax={goal.target}
       aria-valuenow={Math.min(total, goal.target)} aria-valuetext={`${withUnit(total, goal)} of ${withUnit(goal.target, goal)}`}>
       <span style={{ width: `${pct}%` }} />
