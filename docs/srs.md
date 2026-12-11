@@ -77,7 +77,7 @@ Sprint allocation (ADR 0020, ADR 0021): Sprint 1 (due 8 Nov 2026 in the handout;
 | BR-12 | A goal change applies from today on. Earlier days keep the old target, so each goal version is stored. | ADR 0011 | 2 | Unit: past days judged against the old target |
 | BR-13 | A streak is consecutive days met. One missed day resets it to zero. Today does not break the streak until the day is over. | ADR 0015 | 3 | Unit: runs, a miss, today without an entry |
 | BR-14 | A reminder (time and weekdays, per goal) is stored and shown. Nothing is sent. | ADR 0016 | 3 | API: store and read; no outbound call |
-| BR-15 | A day on the calendar is green when every goal active that day was met, yellow when some were met, red when none were met, grey when nothing was recorded. A day with no active goal, or after today, has no colour. | ADR 0045, ADR 0046, ADR 0040, ADR 0070 | 2 (see A-3) | Unit: colour per combination |
+| BR-15 | A day on the calendar is green when every goal active that day was met, yellow when some were met, red when none were met, grey when nothing was recorded. A day with no active goal, or after today, has no colour. v3.2: today has no colour until the day is over (AC-12.6). | ADR 0045, ADR 0046, ADR 0040, ADR 0070, ADR 0114 | 2 (see A-3) | Unit: colour per combination |
 
 ## 4. Functional Requirements (FR)
 
@@ -85,7 +85,7 @@ Observable behaviour. "Sprint 1" items are the handout's example.
 
 | ID | Requirement | Source | Sprint |
 |---|---|---|---|
-| FR-01 | A user logs in with a seeded account's credentials. A valid login creates a database session and sets an HTTP-only cookie holding the session ID. An invalid login is refused with no session. | ADR 0027, ADR 0004 | 1 |
+| FR-01 | A user logs in with a seeded account's credentials. A valid login creates a database session and sets an HTTP-only cookie holding the session ID. An invalid login is refused with no session. v3.2: the password box has a Show / Hide button (AC-01.11). | ADR 0027, ADR 0004, ADR 0114 | 1 |
 | FR-02 | A logged-in user logs out. The session row is deleted and the cookie no longer gives access. | ADR 0027 | 1 |
 | FR-03 | A logged-in user can retrieve who they are (name and role). A request with no valid session to a protected path is refused with 401. | ADR 0027; GWS §5.2 | 1 |
 | FR-04 | A session ends 8 hours after login. After that, protected requests are refused with 401. | ADR 0028 | 1 |
@@ -95,17 +95,17 @@ Observable behaviour. "Sprint 1" items are the handout's example.
 | FR-08 | A Manager retires a template. It no longer appears for new goals; goals already using it keep working. Retiring is permanent. | ADR 0017, ADR 0078, ADR 0079 | 2 (see A-2) |
 | FR-09 | A Participant sees all active templates, read-only. | ADR 0018 | 1 |
 | FR-10 | A Participant creates a goal from a "+ New goal" form: template dropdown, daily target, start and end dates. A second active goal on the same template is rejected. | ADR 0049, ADR 0010 | 1 |
-| FR-11 | A Participant records a day's value by typing a number. The unit is shown and the template's range is checked. Rejections follow BR-01, BR-03 and BR-04, each with a clear message. | ADR 0039, ADR 0061 | 1 |
-| FR-12 | A Participant sees computed progress for a goal: days met out of days so far. | ADR 0013 | 1 |
+| FR-11 | A Participant records a day's value by typing a number. The unit is shown and the template's range is checked. Rejections follow BR-01, BR-03 and BR-04, each with a clear message. v3.2: "+1 <unit>" saves one entry at once with Undo, and "Other amount" opens the typed number (AC-11.6 to AC-11.9, AC-11.17). | ADR 0039, ADR 0061, ADR 0114 | 1 |
+| FR-12 | A Participant sees computed progress for a goal: days met out of days so far. v3.2: the goal page also shows the met rate, and the goals page shows each goal's last 12 days (AC-09.7, AC-09.11 to AC-09.13). | ADR 0013, ADR 0114 | 1 |
 | FR-13 | A Participant sees only their own goals, entries and progress. Requests for another Participant's data are refused. | ADR 0019 | 1 |
 | FR-14 | A Manager's request for any Participant's goals or entries is refused. | ADR 0019 | 1 |
-| FR-15 | After login a Participant sees this month's calendar first (its own page; the Sprint 1 goals page stays, ADR 0073). On desktop the calendar is on the left and a side panel on the right shows the chosen day (today at start); on a phone the day opens in a centre box. The day shows every goal active that day with an input for its kind and a typed number. The streak is not shown here; it comes in Sprint 3 with FR-20 (decided on PR #23). | ADR 0037, ADR 0047, ADR 0045, ADR 0063 to ADR 0069, ADR 0073, ADR 0074 | 2 (see A-3) |
-| FR-16 | The calendar colours each day green, yellow, red or grey per BR-15. | ADR 0040, ADR 0045, ADR 0046 | 2 (see A-3) |
-| FR-17 | A Participant edits or deletes an entry on any day inside the goal period. | ADR 0009 | 2 |
-| FR-18 | A Participant changes a goal's target from today on. Earlier days keep the old target. | ADR 0011 | 2 |
+| FR-15 | After login a Participant sees this month's calendar first (its own page; the Sprint 1 goals page stays, ADR 0073). On desktop the calendar is on the left and a side panel on the right shows the chosen day (today at start); on a phone the day opens in a centre box. The day shows every goal active that day with an input for its kind and a typed number. The streak is not shown here; it comes in Sprint 3 with FR-20 (decided on PR #23). v3.2: on a phone a Today list sits under the calendar; dates are shown in words; the look of ADR 0114 item 10 (AC-11.13, AC-11.14, AC-11.18 to AC-11.21). | ADR 0037, ADR 0047, ADR 0045, ADR 0063 to ADR 0069, ADR 0073, ADR 0074, ADR 0114 | 2 (see A-3) |
+| FR-16 | The calendar colours each day green, yellow, red or grey per BR-15. v3.2: today shows "x of y met" and no colour until the day is over (AC-12.3, AC-12.6). | ADR 0040, ADR 0045, ADR 0046, ADR 0114 | 2 (see A-3) |
+| FR-17 | A Participant edits or deletes an entry on any day inside the goal period. v3.2: an entry row has only Edit; Delete is inside the Edit entry dialog (AC-13.8, AC-13.9). | ADR 0009, ADR 0114 | 2 |
+| FR-18 | A Participant changes a goal's target from today on. Earlier days keep the old target. v3.2: from the goal page's "Daily target" row (AC-14.9). | ADR 0011, ADR 0114 | 2 |
 | FR-19 | A Participant switches between Calendar and List above the calendar. The list shows records by date, newest first, for the same month, grouped by day. | ADR 0014, ADR 0041, ADR 0048, ADR 0071 | 2 |
-| FR-20 | A Participant sees the current streak next to each goal and the best streak on the goal's detail page. | ADR 0015, ADR 0042 | 3 |
-| FR-21 | A Participant stores a reminder time and weekdays per goal. The app shows them and sends nothing. | ADR 0016 | 3 |
+| FR-20 | A Participant sees the current streak next to each goal and the best streak on the goal's detail page. v3.2: the goals page shows current and best on each card, and the goal page a streak card (AC-16.7, AC-16.10, AC-16.11). | ADR 0015, ADR 0042, ADR 0114 | 3 |
+| FR-21 | A Participant stores a reminder time and weekdays per goal. The app shows them and sends nothing. v3.2: from the goal page's "Reminder" row (AC-17.8). | ADR 0016, ADR 0114 | 3 |
 | FR-22 | The layout is the same for everyone. Menu items change with the role; the backend still checks every request. | ADR 0026 | 1 |
 | FR-23 | A request from a Participant to create, edit or retire a template is refused with 403 and changes nothing. | ADR 0018; GWS §5.2 | 1 |
 
@@ -195,3 +195,4 @@ The team cannot settle these. They are open points in the handouts (`docs/design
 | 2026-11-27 | Issue #157: A-10 decided | phittayanan, [review of 4010b68](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089586014) of PR #174 |
 | 2026-11-28 | Issue #161: status line at `v2.1`; Sprint 1 due date with its LEB2 source (1.2); ADR range (6.2). No requirement changed | projectnewy approved PR #202 ([review of 544723b](https://github.com/phittayanan/habit-tracker/pull/202#pullrequestreview-6098179475)) |
 | 2026-11-29 | Issue #203: BR-04 and A-11 say the Sprint 1 limit on editing entries ended in `v2.0`. No requirement changed. Row added in Issue #219 | phittayanan, [review of 567018d](https://github.com/phittayanan/habit-tracker/pull/204#pullrequestreview-6102331298) of PR #204 |
+| 2026-12-12 | Issue #256, ADR 0114: `v3.2` additions to BR-15, FR-01, FR-11, FR-12, FR-15 to FR-18, FR-20 and FR-21, each marked "v3.2" with its AC. No stored data, API rule or entry rule changed | pending (reviewer projectnewy) |
