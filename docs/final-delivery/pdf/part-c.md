@@ -64,17 +64,27 @@ Each BR is verified through the FR rows that carry it; BR-01 to BR-07 also have 
 
 Every NFR target in the SRS is met on `v3.0`. Seven are measured by automated tests in the release CI; NFR-07 by a timed run and NFR-08 by a local coverage run, both on `v3.0`. No performance target exists in the SRS, so none is measured.
 
-| NFR | Target (SRS) | Verification | Tests | Result on `v3.0` |
-|---|---|---|---|---|
-| NFR-01 | Stored passwords are bcrypt hashes; no plaintext password in code, Git, logs or screens | User table read; repository search for seed values | TC-44, TC-45 (`auth.test.js`) | PASS (CI) |
-| NFR-02 | Every protected endpoint gives 401 without a session and 403 for the wrong role; 100% covered by a test | Route audit: TC-08 finds every `/api` route in the running router and fails if one is unprotected or unlisted | TC-08, TC-66, TC-34 | PASS (CI). 20 API routes at `v3.0`: 3 public (login, health, ready), 17 protected; new since `v2.1`: `GET /api/goals/:id` (F-16) |
-| NFR-03 | 0 reads or writes of another account's goals or entries succeed (two Participants, one Manager) | API tests on every goal and entry endpoint | TC-33, TC-34, TC-57, TC-121, TC-147, TC-155, TC-172 | PASS (CI) |
-| NFR-04 | HTTP-only cookie; a session older than 8 hours refused; logout ends it at once | API and unit tests | TC-03, TC-06, TC-46, TC-63 | PASS (CI) |
-| NFR-05 | No horizontal scroll and every control works at 375 px and 1280 px | Playwright at both widths on every screen | TC-47 (a step in every browser file) | PASS (CI): 137 browser tests passed, 7 skipped at the other width; F-16 screens in TC-166 |
-| NFR-06 | Every action by keyboard alone; colour never the only signal of a day state | Playwright keyboard run; markup review | TC-48, TC-49 | PASS (CI). TC-49 markup review by phittayanan on `8cf2ee2` (`v2.0`); its automated part passed on `v3.0` |
-| NFR-07 | From a clean clone, build, migrate, seed and start in 15 minutes or less | Timed clean-clone run with Docker Compose | TC-50 (manual) | PASS: 48 s on `v3.0`, 2026-12-11, Windows 11, by script for projectnewy (record in D.9, page {{page:d-9}}). Earlier: 27 s on `ad3300a` (Lab 5) |
-| NFR-08 | One unit test per rule BR-01 to BR-07; at least 80% line coverage of the rule code | Coverage report | TC-51 | PASS, local run, not CI (C.3). Unit files only (37 of 37 passed): `entry-rules.js` 81.94%, `goal-rules.js` 86.67%, the other four rule files 100%. Whole server suite (168 of 168): every rule file and `template.js` 100%. Files: `docs/final-delivery/evidence/tc-51-coverage-v3.0-unit.txt` and `tc-51-coverage-v3.0.txt` |
-| NFR-09 | Tests run in CI on every PR, against a real test database, at unit, API and browser level | CI run on a PR | TC-52 | PASS: runs 48744931098 and 48744931166 on PR #232 (C.1); the ruleset `require-ci` requires `test-and-docker` on `staging` and `main`, and `staging-requires-issue-link` also requires `server-tests-windows` on `staging` |
+| NFR | Target (SRS) | Feature or responsibility | Sprint | Verification | Tests | Result on `v3.0` |
+|---|---|---|---|---|---|---|
+| NFR-01 | Stored passwords are bcrypt hashes; no plaintext password in code, Git, logs or screens | F-01 | set up 1; verified 1 | User table read; repository search for seed values | TC-44, TC-45 (`auth.test.js`) | PASS (CI) |
+| NFR-02 | Every protected endpoint gives 401 without a session and 403 for the wrong role; 100% covered by a test | F-02, every feature with an endpoint | set up 1; verified 1; each later endpoint | Route audit: TC-08 finds every `/api` route in the running router and fails if one is unprotected or unlisted | TC-08, TC-66, TC-34 | PASS (CI). 20 API routes at `v3.0`: 3 public (login, health, ready), 17 protected; new since `v2.1`: `GET /api/goals/:id` (F-16) |
+| NFR-03 | 0 reads or writes of another account's goals or entries succeed (two Participants, one Manager) | F-10, every goal and entry endpoint | set up 1; verified 1; again in 2 and 3 | API tests on every goal and entry endpoint | TC-33, TC-34, TC-57, TC-121, TC-147, TC-155, TC-172 | PASS (CI) |
+| NFR-04 | HTTP-only cookie; a session older than 8 hours refused; logout ends it at once | F-01 | set up 1; verified 1 | API and unit tests | TC-03, TC-06, TC-46, TC-63 | PASS (CI) |
+| NFR-05 | No horizontal scroll and every control works at 375 px and 1280 px | Screens of F-03 to F-17 | set up 1; verified 1; later screens in 2 and 3 | Playwright at both widths on every screen | TC-47 (a step in every browser file) | PASS (CI): 137 browser tests passed, 7 skipped at the other width; F-16 screens in TC-166 |
+| NFR-06 | Every action by keyboard alone; colour never the only signal of a day state | Same screens; calendar markup of F-12 | set up 1; verified 1; later screens in 2 and 3 | Playwright keyboard run; markup review | TC-48, TC-49 | PASS (CI). TC-49 markup review by phittayanan on `8cf2ee2` (`v2.0`); its automated part passed on `v3.0` |
+| NFR-07 | From a clean clone, build, migrate, seed and start in 15 minutes or less | System: setup commands and docs | set up 1; verified 1; timed in Lab 5 | Timed clean-clone run with Docker Compose | TC-50 (manual) | PASS: 48 s on `v3.0`, 2026-12-11, Windows 11, by script for projectnewy (record in D.9, page {{page:d-9}}). Earlier: 27 s on `ad3300a` (Lab 5) |
+| NFR-08 | One unit test per rule BR-01 to BR-07; at least 80% line coverage of the rule code | F-07, F-08, F-09 (rule code) | set up 1; verified 1; hardening in 3 | Coverage report | TC-51 | PASS, local run, not CI (C.3). Rule files alone, unit tests only (37 of 37 passed): 90.69% of lines; `entry-rules.js` 81.94%, `goal-rules.js` 86.67%, the other four 100%. Whole server suite (168 of 168): every rule file and `template.js` 100%. Commands and tables below |
+| NFR-09 | Tests run in CI on every PR, against a real test database, at unit, API and browser level | System: CI | set up 1 (local); verified CI from Lab 5 | CI run on a PR | TC-52 | PASS: runs 48744931098 and 48744931166 on PR #232 (C.1); the ruleset `require-ci` requires `test-and-docker` on `staging` and `main`, and `staging-requires-issue-link` also requires `server-tests-windows` on `staging` |
+
+**NFR-08 coverage on `v3.0`** (commit `08c283f`, run locally by Claude Code for Issue #238, macOS, Node 26; CI has no coverage step, C.3). Each run's full output is in `docs/final-delivery/evidence/`.
+
+| Run (in `server/`) | Tests | Rule files: line % | Total line % and what it holds |
+|---|---|---|---|
+| Unit, rule files only: `node --experimental-test-coverage '--test-coverage-include=src/services/*-rules.js' --test --test-concurrency=1 test/*-rules.test.js` | 37 of 37 | day-state 100, entry 81.94, goal 86.67, progress 100, reminder 100, streak 100 | **90.69%**: the six rule files only (`tc-51-coverage-v3.0-rules-only.txt`, 12 Dec) |
+| Unit, no filter: the same command without `--test-coverage-include` | 37 of 37 | as above | **79.12%**: the six rule files plus `calendar.js` at 53.76%, which the rule tests load but which holds no rule BR-01 to BR-07 (`tc-51-coverage-v3.0-unit.txt`, 11 Dec) |
+| Whole server suite: `node --experimental-test-coverage --test --test-concurrency=1 test/*.test.js` | 168 of 168 | all six 100; `template.js` (BR-03) 100 | **99.25%** over the files it loads (`tc-51-coverage-v3.0.txt`, 11 Dec) |
+
+The 80% target holds for the rule files in both the unit-only run (90.69%) and the whole suite (100%). With unit tests alone, two rule files are below 100%, `entry-rules.js` (81.94%) and `goal-rules.js` (86.67%), and both are still above 80%.
 
 ## C.3 Approved changes and work not complete {#c-3}
 
