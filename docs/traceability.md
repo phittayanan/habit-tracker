@@ -30,7 +30,7 @@ Issue #161. One row per requirement: requirement → feature → sprint → AC (
 | FR-14 | BR-10 | F-10 | 1 | AC-10.3 | TC-34 | `privacy.test.js` | Pass (CI) | `v1.0` |
 | FR-15 | none | F-11 | 2 | AC-11.1 to AC-11.13 | TC-36, TC-110 to TC-117, TC-120, TC-121, TC-130, TC-178, TC-47, TC-48 | `calendar.spec.js`, `day-colours.spec.js`, `calendar.test.js` | Pass (CI) | `v2.0` |
 | FR-16 | BR-15 | F-12 | 2 | AC-12.1 to AC-12.6 | TC-37, TC-49, TC-117, TC-122, TC-123, TC-124 | `day-state-rules.test.js`, `calendar.test.js`, `day-colours.spec.js`; TC-49 also a markup review | Pass (CI); TC-49 markup review recorded by phittayanan in the [review of 8cf2ee2](https://github.com/phittayanan/habit-tracker/pull/185#pullrequestreview-6091551110) | `v2.0` |
-| FR-17 | BR-11 | F-13 | 2 | AC-13.1 to AC-13.10 | TC-38, TC-144 to TC-151 | `entry-edit.test.js`, `entry-edit.spec.js` | Pass (CI) | `v2.0` |
+| FR-17 | BR-11 | F-13 | 2 | AC-13.1 to AC-13.10 | TC-38, TC-144 to TC-151, TC-177 | `entry-edit.test.js`, `entry-edit.spec.js` | Pass (CI) | `v2.0` |
 | FR-18 | BR-12 | F-14 | 2 | AC-14.1 to AC-14.9 | TC-39, TC-152 to TC-159 | `progress-rules.test.js`, `goal-change.test.js`, `goal-target-migration.test.js`, `goal-change.spec.js` | Pass (CI) | `v2.0` |
 | FR-19 | none | F-15 | 2 | AC-15.1 to AC-15.6 | TC-40, TC-121, TC-125, TC-126, TC-47, TC-48 | `day-colours.spec.js`, `calendar.test.js`, `time-format.test.js` | Pass (CI) | `v2.0` |
 | FR-20 | BR-13 | F-16 | 3 | AC-16.1 to AC-16.9 | TC-41, TC-42, TC-160 to TC-166, TC-176 | `streak-rules.test.js`, `streak.test.js`, `client.test.js`, `streaks.spec.js` | Pass (local, commit `cf4b4e2`; seen failing at `6a0e889`); CI on the #205 PR | not released |
@@ -78,7 +78,7 @@ Issue #161. One row per requirement: requirement → feature → sprint → AC (
 | BR-08 | FR-06, FR-07, FR-08 |
 | BR-09 | FR-09, FR-23 |
 | BR-10 | FR-13, FR-14 |
-| BR-11 | FR-17 |
+| BR-11 | FR-17, #225 (TC-177, rejection message cleared, ADR 0110) |
 | BR-12 | FR-18 |
 | BR-13 | FR-20 |
 | BR-14 | FR-21 |
@@ -108,7 +108,7 @@ Test IDs (`TC-nn`) map to the list below. Auth tests exist under `server/test/` 
 | BR-10 | FR-14 | F-10 | AC-10.3 | TC-34 | 1 | #28, #44, #9, [implementation](https://github.com/phittayanan/habit-tracker/pull/51) |
 | none | FR-15 | F-11 | AC-11.1 to AC-11.13 | TC-36, TC-110 to TC-117, TC-120, TC-121, TC-130, TC-178, TC-47, TC-48 | 2 | #151 ([contract](sprints/sprint-2/F-11-month-calendar.md)), #155 ([evidence](calendar-implementation-evidence.md); TC-117 and the List step of TC-110 run in #156, ADR 0097), #211 (TC-36 step that moves forward a month; it no longer fails on days 2 to 5), #226 (TC-178, ADR 0111) |
 | BR-15 | FR-16 | F-12 | AC-12.1 to AC-12.6 | TC-37, TC-49, TC-117, TC-122, TC-123, TC-124 | 2 | #151 ([contract](sprints/sprint-2/F-12-day-colours.md)), #156 ([evidence](colours-list-implementation-evidence.md)) |
-| BR-11 | FR-17 | F-13 | AC-13.1 to AC-13.10 | TC-38, TC-144 to TC-151 | 2 | #150 ([contract](sprints/sprint-2/F-13-entry-edit-delete.md)), #154, #213 (TC-150 other day stays on the shown month; it no longer fails on the 2nd) |
+| BR-11 | FR-17 | F-13 | AC-13.1 to AC-13.10 | TC-38, TC-144 to TC-151, TC-177 | 2 | #150 ([contract](sprints/sprint-2/F-13-entry-edit-delete.md)), #154, #213 (TC-150 other day stays on the shown month; it no longer fails on the 2nd), #225 (TC-177, rejection message cleared, ADR 0110) |
 | BR-12 | FR-18 | F-14 | AC-14.1 to AC-14.9 | TC-39, TC-152 to TC-159 | 2 | #150 ([contract](sprints/sprint-2/F-14-goal-change.md)), #153 (ADR 0092, ADR 0093) |
 | none | FR-19 | F-15 | AC-15.1 to AC-15.6 | TC-40, TC-121, TC-125, TC-126, TC-47, TC-48 | 2 | #151 ([contract](sprints/sprint-2/F-15-calendar-list.md)), #156 ([evidence](colours-list-implementation-evidence.md)) |
 | BR-13 | FR-20 | F-16 | AC-16.1 to AC-16.9 | TC-41, TC-42, TC-160 to TC-166, TC-176 | 3 | #157 ([contract](sprints/sprint-3/F-16-streaks.md)), #205 (OP-16.4) |
@@ -284,6 +284,7 @@ Names from the "Tested by" and "Verification" columns of the SRS. Auth implement
 | TC-173 | Set, change and remove a reminder on the goals page | Browser |
 | TC-174 | An ended goal's reminder | Browser |
 | TC-175 | Reminder by keyboard at both widths | Browser |
+| TC-177 | Rejection message goes on a change or discard | Browser |
 | TC-178 | Desktop panel and a month without the chosen day | Browser |
 | none | Lab 5 technical checks (Issue #80, no feature ID): `deploy/tests/test_release_stub.sh`, `deploy/tests/test_smoke.py`, `deploy/tests/test_deploy_workflow.py` (release script, smoke test and `deploy.yml` structure, offline) | Offline script and unit |
 

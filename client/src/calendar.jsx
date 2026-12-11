@@ -253,6 +253,8 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
   const focusInput = useRef(false);
   const editing = draft?.entryId ? draft : null;
   const checking = draft && !draft.entryId ? draft : null;
+  // ADR 0110: a rejection message goes when the draft changes or is discarded (OBS-1).
+  useEffect(() => { say(''); }, [checking, editing]);
   // Focus moves to the input once when it opens, and back to "+ Check in" after a save or Cancel.
   useEffect(() => { if (draft && focusInput.current && firstControl.current) { focusInput.current = false; firstControl.current.focus(); } });
   const fullText = useRef(null);
