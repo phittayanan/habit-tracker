@@ -19,10 +19,12 @@ Screens: login, calendar, calendar-list, goals, goal-detail, goal-entry ("Add fo
 
 The pages come from the prototype, which has fake data ("Participant One", "Manager One", demo goals) and a demo login that checks nothing. These parts of the pages are not built:
 
-- `template-new` and `template-edit` show an icon picker. `v3.2` chooses the icon from the template name and stores nothing (ADR 0114 item 1).
+- `template-new` and `template-edit` show an icon picker. `v3.2` has no picker: the app chooses the icon from the template name with the keyword table of ADR 0114 (OQ-4) and stores nothing (item 1).
 - `calendar` and `calendar-list` show today (12 Dec) as "✕ No goal met". `v3.2` keeps today with no colour and no sign until the day ends (ADR 0114 item 8, AC-12.6).
 - `login` says "any username and password work"; the real login is unchanged (F-01).
-- `goal-target` and `goal-reminder` are their own pages, and the reminder is On / Off; both are open question OQ-3 of ADR 0114.
+- The prototype types a Time amount in minutes only (its amount field and `goal-entry`). `v3.2` keeps the hour and minute boxes of ADR 0066 (ADR 0114, OQ-2).
+
+The `goal-target` and `goal-reminder` pages are built as shown: their own pages, with the reminder as On / Off (ADR 0114, OQ-3).
 
 ## Using the loop kit
 

@@ -120,12 +120,12 @@ Goal implementation evidence: [Issue #40](goal-implementation-evidence.md). AC-0
 
 ## v3.2 tests (ADR 0114)
 
-Issue #256. One row per test that `v3.2` adds or changes, for the AC in `docs/features.md`, "v3.2 acceptance criteria". Fixtures as F-11 section 10 (A with goal W, "Water", Count, glasses, 1 to 12, target 8; goal S, "Sleep", Time, 0 to 720, target 420; `D` is today). Every row is **Planned (v3.2)**: nothing is written yet. "A" and "B" are the two build Issues in `docs/v32/build-issues.md`. A test whose AC names an open question (OQ-n, ADR 0114) waits for its answer.
+Issue #256. One row per test that `v3.2` adds or changes, for the AC in `docs/features.md`, "v3.2 acceptance criteria". Fixtures as F-11 section 10 (A with goal W, "Water", Count, glasses, 1 to 12, target 8; goal S, "Sleep", Time, 0 to 720, target 420; `D` is today). Every row is **Planned (v3.2)**: nothing is written yet. "A" and "B" are the two build Issues in `docs/v32/build-issues.md`. "OQ-n" names a question of the spec draft, answered by phittayanan on 2026-12-12 (ADR 0114, "Answered questions").
 
 | Test | AC | New or changed | Planned test | Level | Status | Issue |
 |---|---|---|---|---|---|---|
-| TC-113 | AC-11.6 | changed | W has 10 on `D`: press "+1 glass" twice. Expected: each press stores one entry of 1 at once (12 / 8 ✓); the button is then disabled with "(day maximum reached)"; no − / + or Done exists | Browser | Planned (v3.2) | #256 spec; build in A |
-| TC-114 | AC-11.7 | changed | S on `D`: no bar; "Add" (or "Other amount") opens the amount field; 45 is stored | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-113 | AC-11.6 | changed | W has 10 on `D`: press "+1 glass" twice. Expected: each press stores one entry of 1 at once (12 / 8 ✓); the button is then disabled with "(day maximum reached)"; no − / + or Done exists. A Count goal with maximum above 100 (steps, 0 to 20,000) shows "Add", not "+1" (OQ-1) | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-114 | AC-11.7 | changed | S on `D`: no bar and no "+1"; "Add" opens the hour and minute boxes; 0 h 45 min is stored as 45 (OQ-1, OQ-2) | Browser | Planned (v3.2) | #256 spec; build in A |
 | TC-115 | AC-11.8 | changed | As TC-115, each amount typed after opening "Other amount" (or "Add"); the range hint shows | Browser and API | Planned (v3.2) | #256 spec; build in A |
 | TC-116 | AC-11.9 | changed | Phone: type 3 in "Other amount", press Escape: "Discard …?"; after a one-tap save the box closes at once | Browser | Planned (v3.2) | #256 spec; build in A |
 | TC-117 | AC-11.10, AC-12.3 | changed | Runs on `D-1` instead of `D` (W met, S empty): save 420 on S; the day turns from ½ to ✓ without a reload. On `D` the same save changes only "x of y met" | Browser | Planned (v3.2) | #256 spec; build in B |
@@ -134,14 +134,14 @@ Issue #256. One row per test that `v3.2` adds or changes, for the AC in `docs/fe
 | TC-149 | AC-13.8 | changed | On the goal page: Edit, change to 20 (rejected), then 4; Edit, "Delete entry", "Keep entry"; Edit, "Delete entry", confirm; reload | Browser | Planned (v3.2) | #256 spec; build in A |
 | TC-150 | AC-13.9 | changed | As TC-150 in the day box and panel, Delete reached through Edit | Browser | Planned (v3.2) | #256 spec; build in A |
 | TC-151 | AC-13.10 | changed | As TC-151 with the Edit entry dialog and its Delete question, keyboard only | Browser | Planned (v3.2) | #256 spec; build in A |
-| TC-158, TC-159 | AC-14.9 | changed | The change-target steps start from the goal page's "Daily target" row (OQ-3) | Browser | Planned (v3.2) | #256 spec; build in A |
-| TC-173 to TC-175 | AC-17.8 | changed | The reminder steps start from the goal page's "Reminder" row (OQ-3) | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-158, TC-159 | AC-14.9 | changed | The change-target steps start from the goal page's "Daily target" row and run on `/goals/:id/target` (OQ-3) | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-173 to TC-175 | AC-17.8 | changed | The reminder steps start from the goal page's "Reminder" row and run on `/goals/:id/reminder`; "Remove reminder" steps become "Off" and Save (OQ-3) | Browser | Planned (v3.2) | #256 spec; build in A |
 | TC-42 | AC-16.7 | changed | Goals page: the running goal's card shows "1 day" with the flame and "Best 3"; the ended goal no current streak; its card opens the goal page with the streak card | Browser | Planned (v3.2) | #256 spec; build in B |
 | TC-49 | AC-12.6 | changed | As TC-49; today's box has no sign and its name says "today" and "x of y met" | Browser and markup review | Planned (v3.2) | #256 spec; build in B |
 | TC-180 | AC-11.15, AC-11.21 | changed | As TC-180, with "+1 glass" and "Other amount" in place of the + button and the amount box; the day shades are unchanged | Browser | Planned (v3.2) | #256 spec; build in A |
-| TC-124 | AC-12.6 | kept | The API's live state for today, as now (OQ-5) | API | Planned (v3.2) | #256 spec; build in B |
+| TC-124 | AC-12.6 | kept | The API's live state for today, unchanged (OQ-5: only the screen is neutral) | API | Planned (v3.2) | #256 spec; build in B |
 | TC-185 | AC-01.11 | new | Type a password, press "Show", read the box type and `aria-pressed`, press "Hide", log in | Browser | Planned (v3.2) | #256 spec; build in B |
-| TC-186 | AC-07.15 | new | Unit: the icon chosen for each listed name and for an unknown name (first letter). Browser: W's icon on the goals page, goal page and day card is hidden from screen readers | Unit and browser | Planned (v3.2) | #256 spec; build in B |
+| TC-186 | AC-07.15 | new | Browser: W ("Water") shows the glass-water icon and a goal on "Yoga" shows "Y" on the goals page, goal page, day card and Today list; each icon is hidden from screen readers | Browser | Planned (v3.2) | #256 spec; build in B |
 | TC-187 | AC-09.7, AC-09.11 | new | A goal with 16 of 22 days met, and a goal not yet started: the goal page shows "Days met 16 of 22" and "Met rate 73 %"; the second "0 of 0" and "0 %" | Browser | Planned (v3.2) | #256 spec; build in A |
 | TC-188 | AC-09.12 | new | Goals page at 375 px and 1280 px with W met today, S below target and a goal with nothing today: header, today's totals, 12 days each with a sign or word, "N of 12 days met", streak and best; a card opens its goal page | Browser | Planned (v3.2) | #256 spec; build in B |
 | TC-189 | AC-09.13 | new | Read `GET /api/goals` as A (fields of AC-09.12, computed from entries), as B, the Manager and anonymous. Only if Issue B adds fields | API | Planned (v3.2) | #256 spec; build in B |
@@ -154,6 +154,9 @@ Issue #256. One row per test that `v3.2` adds or changes, for the AC in `docs/fe
 | TC-196 | AC-16.10 | new | One goal each for the five message cases and current 0, 1 and above best: read the flame state, the numbers, the bar's value and the line | Browser | Planned (v3.2) | #256 spec; build in A |
 | TC-197 | AC-16.11, AC-08.17 | new | Goal page at 375 px and 1280 px: the order of the layers, the entry groups (five days, then "Show earlier days"); an ended goal shows "This goal has ended." and still offers Edit; a reload keeps the page | Browser | Planned (v3.2) | #256 spec; build in A |
 | TC-198 | AC-08.22 | new | "Add for another day": save 3 on `D-2`; try `D+1` and a day before the start (API messages); Cancel returns with nothing stored | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-199 | AC-14.9 | new | From the goal page's "Daily target" row open `/goals/:id/target`; save 6 (back on the goal page, row shows 6); open again, type 0 (API message, 0 kept), Cancel (nothing changed); reload the page directly; open it for B's goal; an ended goal's row has no link | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-200 | AC-17.8 | new | From the "Reminder" row open `/goals/:id/reminder`; turn On, 08:00, Mon to Fri, Save (row "08:00 · Mon to Fri"); open, choose Off, Save (row "Off", `GET /api/goals` has no reminder); on an ended goal Off saves and On shows the `GOAL_ENDED` message; reload directly; B's goal shows "Goal not found." | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-201 | AC-07.15 | new | Unit: the icon function on each keyword of the OQ-4 table in lower, upper and mixed case; a keyword inside a word ("Unread" → "U", not book-open); two matches (first row wins: "Read while walking" → book-open); "Bedtime" → moon; "Yoga" → "Y"; a Thai name → its first letter; an empty name | Unit | Planned (v3.2) | #256 spec; build in B |
 
 ## NFR -> Feature -> Verification -> Test
 
