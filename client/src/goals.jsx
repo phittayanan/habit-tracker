@@ -46,13 +46,15 @@ function EntryPanel({ goal, onUnauthenticated, onSaved }) {
     } catch (error) { setMessage(error.message); }
     finally { setBusy(false); }
   }
+  // ADR 0110: a rejection message goes when the person changes a field; a load error (no entries yet) stays.
+  const change = set => event => { set(event.target.value); if (entries !== null) setMessage(''); };
   // F-13: the edited entry keeps its place (OP-13.2); a deleted one leaves the list.
   const replace = entry => setEntries(list => list.map(item => (item.id === entry.id ? entry : item)));
   const drop = id => setEntries(list => list.filter(item => item.id !== id));
   return <div className="entry-panel">
     <form className="entry-form" onSubmit={save} noValidate aria-label={`Entries for ${goal.template.name}`}>
-      <label>Date<input name="entryDate" type="date" value={entryDate} onChange={event => setEntryDate(event.target.value)} /></label>
-      <label>Value ({goal.template.unit})<input ref={valueRef} name="value" type="number" step="any" inputMode="decimal" value={value} onChange={event => setValue(event.target.value)} /></label>
+      <label>Date<input name="entryDate" type="date" value={entryDate} onChange={change(setEntryDate)} /></label>
+      <label>Value ({goal.template.unit})<input ref={valueRef} name="value" type="number" step="any" inputMode="decimal" value={value} onChange={change(setValue)} /></label>
       {goal.template.kind === 'TIME' ? <p className="time-hint">{minutesHint(value)}</p> : null}
       <button type="submit" disabled={busy}>Save entry</button>
       {message && <p role="alert" className="error">{message}</p>}
@@ -105,7 +107,7 @@ function EntryRow({ goal, entry, onUnauthenticated, onEdited, onDeleted }) {
     <span className="entry-text">{entry.entryDate}: {amountText(entry.value, goal.template)}</span>
     {editing ? <form className="entry-edit" onSubmit={save} noValidate>
       <label htmlFor={inputId}>New value ({goal.template.unit})</label>
-      <input id={inputId} ref={inputRef} type="number" step="any" inputMode="decimal" value={value} onChange={event => setValue(event.target.value)}
+      <input id={inputId} ref={inputRef} type="number" step="any" inputMode="decimal" value={value} onChange={event => { setValue(event.target.value); setMessage(''); }}
         aria-invalid={message ? true : undefined} aria-describedby={message ? `${inputId}-error` : undefined} />
       {goal.template.kind === 'TIME' ? <p className="time-hint">{minutesHint(value)}</p> : null}
       <div className="entry-actions">

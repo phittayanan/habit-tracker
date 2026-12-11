@@ -132,6 +132,46 @@ test('TC-149: the goals page edits in place, keeps a rejected value, and asks be
   expect(await fits(page)).toBe(true);
 });
 
+test('TC-177: a rejection message goes away when the value changes or the draft closes', async ({ page }) => {
+  const water = await goalsPage(page);
+  const alert = water.getByRole('alert');
+  const add = water.getByLabel('Value (glasses)', { exact: true });
+  await add.fill('20');
+  await water.getByRole('button', { name: 'Save entry', exact: true }).click();
+  await expect(alert).toHaveText('The value must be between 1 and 12.');
+  await add.fill('2');
+  await expect(alert).toHaveCount(0);
+  await water.getByRole('button', { name: `Edit 5 glasses on ${day(-1)}`, exact: true }).click();
+  const box = water.getByLabel('New value (glasses)', { exact: true });
+  await box.fill('20');
+  await water.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(alert).toHaveText('The value must be between 1 and 12.');
+  await box.fill('4');
+  await expect(alert).toHaveCount(0);
+
+  await page.getByRole('link', { name: 'Calendar', exact: true }).click();
+  const day1 = await openDay(page, day(-1));
+  const waterCard = card(day1, 'Water');
+  await waterCard.getByRole('button', { name: `Edit 5 glasses on ${day(-1)}`, exact: true }).click();
+  const edit = waterCard.getByLabel('New value (glasses)', { exact: true });
+  await edit.fill('20');
+  await waterCard.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(waterCard.getByRole('alert')).toHaveText('The value must be between 1 and 12.');
+  await edit.fill('4');
+  await expect(waterCard.getByRole('alert')).toHaveCount(0);
+  // OBS-1: discarding the draft through the ADR 0067 question leaves no message on the card.
+  await edit.fill('20');
+  await waterCard.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(waterCard.getByRole('alert')).toHaveCount(1);
+  if (phone()) await day1.getByRole('button', { name: 'Close', exact: true }).click();
+  else await dayButton(page, otherDay()).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Discard', exact: true }).click();
+  const again = phone() ? await openDay(page, day(-1)) : day1;
+  if (!phone()) await dayButton(page, day(-1)).click();
+  await expect(card(again, 'Water')).toBeVisible();
+  await expect(again.getByRole('alert')).toHaveCount(0);
+});
+
 // The other day TC-150 chooses at 1280 px while D-1 is open: D-2, or today when D-2 is in an earlier month,
 // so its button is on the shown month on any run date (Issue #213).
 const otherDay = () => (day(-2).slice(0, 7) === day(-1).slice(0, 7) ? day(-2) : day(0));
