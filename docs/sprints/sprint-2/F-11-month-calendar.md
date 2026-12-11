@@ -21,9 +21,9 @@ Sprint 2 contract (Deliverable 2 Part B, [Issue #151](https://github.com/phittay
 2. Arrows ‹ and › beside the month title move to earlier months and forward up to the current month, not past it (ADR 0068).
 3. A future day is shown but cannot be opened. Today and past days open (ADR 0069).
 4. **Desktop** (600 px wide and more, the current stylesheet breakpoint): the calendar is on the left and the panel on the right shows the chosen day, today at start. Choosing another day changes the panel; there is no pop-up (ADR 0047, ADR 0063). When the shown month does not contain the chosen day, the panel shows "Choose a day." instead; going back to that month shows the day again ([ADR 0111](../../adr/0111-panel-follows-shown-month.md)).
-5. **Phone** (below 600 px): tapping a day opens a box in the centre of the screen. The close button (✕), a tap outside the box or Escape closes it (ADR 0063).
+5. **Phone** (below 600 px): tapping a day opens a box as a sheet from the bottom of the screen, at most 85 % of the screen high, scrolling inside, with ✕ always visible at its top. The close button (✕), a tap outside the box or Escape closes it (ADR 0063, [ADR 0112](../../adr/0112-calm-visual-style.md)).
 6. The panel or box shows the date ("Fri 27 November", and "Today" under it for today), the day's sign from F-12 ("½ Some goals met"), and one card per goal active that day, that is, whose start and end dates include the day (ADR 0069). With no such goal it says "No goals on this day."
-7. Each goal card shows the goal's name, the day total against the target valid that day ("5 / 8 glasses", "6 h 30 min / 7 h"), "✓ met" when met, a progress bar, the day's entries (newest saved first), and one "+ Check in {name}" button (ADR 0063).
+7. Each goal card shows the goal's name, the day total against the target valid that day ("5 / 8 glasses", "6 h 30 min / 7 h"), "✓ met" when met, a progress ring (ADR 0112; full at the target, its value the real day total), the day's entries (newest saved first), and one "+ Check in {name}" button (ADR 0063).
 8. "+ Check in" opens the goal's input, chosen by the template kind (ADR 0064):
    - **Count**: − and + buttons around the amount to add (starts at +0, steps of 1), the new total beside it, and Done, disabled at +0 (ADR 0063, ADR 0074).
    - **Time**: the light-up bar from 0 to the template's maximum, one segment per 15 minutes. Logged time is dark, the time being added is highlighted, and a mark shows the target. Cancel and Check in, disabled at +0 (ADR 0063, ADR 0064, ADR 0074).
@@ -81,7 +81,11 @@ Another Participant's goals never appear (NFR-03). The acting user is always the
 
 ## 6. UI behaviour
 
-- Layout as in section 2; the current look of the app is kept (ADR 0063).
+- Layout as in section 2, in the calm style of [ADR 0112](../../adr/0112-calm-visual-style.md) (replaces "keep the current look" of ADR 0063): cream background, white rounded cards, one green accent, system fonts, light mode only.
+- Phone, Participant: the role menu is a bar fixed at the bottom of the screen; Log out and the build label stay in the top bar. The Manager's one-item menu stays at the top. The phone box covers the bottom bar.
+- The progress ring keeps `role="progressbar"`, `aria-valuemin`, `aria-valuemax` and `aria-valuenow` as the bar had them.
+- Every focused control shows an outline with at least 3:1 contrast; text on a primary button has at least 4.5:1 contrast.
+- With "reduce motion" set on the device, nothing moves; otherwise the phone box slides up briefly.
 - Day cells are buttons. Each has an accessible name with the date and the day state in words, for example "24 November, some goals met" (F-12). A future day is a disabled button named "28 November, future".
 - Phone box: a dialog (`role="dialog"`, `aria-modal="true"`) labelled by the date. Focus moves into it when it opens and returns to the day button when it closes. Escape closes it (with the ADR 0067 question when something is unsaved).
 - Count input: − and + are buttons with names such as "One glass less" and "One glass more"; the amount is announced (`aria-live="polite"`).
@@ -143,6 +147,9 @@ Saving uses `POST /api/goals/:id/entries` unchanged (F-08 section 7).
 | AC-11.11 | `GET /api/calendar` returns the shape in section 7 with only the caller's goals; a bad `month` gets `400 VALIDATION_ERROR`; anonymous gets 401; a Manager gets 403 |
 | AC-11.12 | The calendar screen has no horizontal scroll and works at 375 px and 1280 px, and every action on it works with the keyboard alone |
 | AC-11.13 | After login a Participant is on `/calendar`; the menu shows "Calendar", "Goals", "Templates"; "Goals" opens the Sprint 1 goals page, where every Sprint 1 check of its progress, entry list, day totals and record form still holds; a Manager on `/calendar` sees "This page is not available for your role." |
+| AC-11.14 | Phone, Participant: the role menu is fixed at the bottom of the screen with "Calendar", "Goals", "Templates"; the Manager's menu stays at the top; the phone box opens from the bottom, at most 85 % of the screen high, ✕ visible, and covers the menu (ADR 0112) |
+| AC-11.15 | The calendar goal card shows a progress ring with `role="progressbar"` and the same values as the bar had; every focused control has an outline of at least 3:1 contrast; primary button text has at least 4.5:1 contrast (ADR 0112) |
+| AC-11.16 | With reduced motion set, the phone box shows with no animation (ADR 0112) |
 
 ## 10. Test specification
 
@@ -163,6 +170,9 @@ Saving uses `POST /api/goals/:id/entries` unchanged (F-08 section 7).
 | TC-120 | AC-11.11 | API | A with W and S and entries on `D` and `D-1`; X ended `D-3` | `GET /api/calendar`; `?month=` previous month; `?month=2026-13`; `?month=abc` | Shape as in section 7; one item per day, oldest first; entries newest first; X only on its days; the bad months get `400 VALIDATION_ERROR` |
 | TC-121 | AC-11.11 | API | A, B, Manager, as above | `GET /api/calendar` as B, as the Manager, and anonymous | B sees none of A's goals; Manager `403 FORBIDDEN`; anonymous `401 UNAUTHENTICATED`. TC-08 lists the route as protected |
 | TC-130 | AC-11.13 | Browser | A with goal W and an entry on `D`; the Manager | As A: log in; read the address and the menu; choose "Goals". Run TC-07, TC-32, TC-59, TC-61, TC-65, TC-86 and the auth, goals and entries TC-47/TC-48 with only the steps of ADR 0073 point 4 changed. As the Manager: open `/calendar` | A is on `/calendar`; menu "Calendar", "Goals", "Templates"; "Goals" opens `/goals` with "x of y days met", the entry list with "Day total" and the record form; those Sprint 1 tests pass, with their goals-page checks as in Sprint 1; the Manager sees "This page is not available for your role." |
+| TC-179 | AC-11.14 | Browser (phone) | A with goal W; the Manager | As A at 375 px: read where the role menu is; open `D`; read the box. As the Manager at 375 px: read the menu | A's menu "Calendar", "Goals", "Templates" sits at the bottom of the viewport; the box's bottom edge is at the bottom of the viewport, it is at most 85 % of the viewport high, ✕ is inside the viewport and the box covers the menu; the Manager's menu is at the top |
+| TC-180 | AC-11.15 | Browser | A with goal W, 3 on `D` | At 1280 px read W's progress on the panel; press Tab to a day button, to "+ Check in water" and to a menu link; read the primary button colours on the login page | The progress element is an SVG ring with `role="progressbar"`, `aria-valuenow` 3 and `aria-valuemax` 8; each focused control has an outline whose contrast with the background is at least 3:1; the primary button's text contrast is at least 4.5:1 |
+| TC-181 | AC-11.16 | Browser (phone) | A, reduced motion set | Open `D` | The box has no running animation |
 | TC-47, TC-48 | AC-11.12 | Browser | A logged in | Run the NFR-05 and NFR-06 checks on the calendar screen, the phone box and the desktop panel | No horizontal scroll at 375 and 1280 px; every step of TC-113 to TC-116 can be done with the keyboard alone |
 
 ## 11. Definition of done
@@ -203,4 +213,5 @@ Saving uses `POST /api/goals/:id/entries` unchanged (F-08 section 7).
 | 2026-11-27 | Issue #155, independent check: the Minutes box takes 0 to 59, with the message "Minutes must be 0 to 59." (section 4) | phittayanan; projectnewy in the #155 PR review |
 | 2026-11-27 | Issue #155: the day state, colour, sign and chip are built in #156; `state` is `null` until then; TC-117 and TC-110's List step wait for #156 (ADR 0097; sections 1, 7, 10, 12) | phittayanan; projectnewy in the #155 PR review |
 | 2026-12-09 | Issue #211: TC-36 presses ‹ once before opening `D-1`, so it moves forward a month on every run and does not depend on the day of the month (section 10, TC-36 row; the expected results are unchanged) | phittayanan; projectnewy in the #211 PR review |
+| 2026-12-11 | Issue #233: ADR 0112, calm visual style; phone box as a bottom sheet, progress ring, bottom menu for the Participant on a phone (sections 2, 6, 9, 10; AC-11.14 to AC-11.16, TC-179 to TC-181) | phittayanan; projectnewy agreed Part A in #talk on 2026-12-11 and reviews the PR |
 | 2026-12-11 | Issue #226: ADR 0111, the desktop panel does not show a day outside the shown month (section 2, TC-178) | phittayanan agreed in #talk on 2026-12-11; reviews the PR |
