@@ -290,7 +290,7 @@ Names from the "Tested by" and "Verification" columns of the SRS. Auth implement
 
 ## Coverage Gaps
 
-The notes below were written while each Issue was built and keep their history; some describe states that later changed. The current state is in "Results at `v2.1`" above.
+The notes below were written while each Issue was built and keep their history; some describe states that later changed. The state at `v2.1` is in "Results at `v2.1`" above; the state at `v3.0` is in the Final Delivery PDF, Part C.
 
 - Every BR-01 to BR-15, FR-01 to FR-23 and NFR-01 to NFR-09 maps to a feature (or a named system responsibility for NFR-07 and NFR-09) and to at least one planned test. No requirement is uncovered.
 - AC exist for every Sprint 1 feature: F-07 to F-10 (Issue #28) and F-01 to F-04, F-06 (draft contracts, Issue #30). The five system checks for NFR-05 to NFR-09 (TC-47, TC-48, TC-50, TC-51, TC-52) have AC-SYS.1 to AC-SYS.5 in `docs/sprints/sprint-1/README.md` (Issue #8). Sprint 2 and 3 rows have none by design.
