@@ -2,89 +2,104 @@
 
 <!-- FD §1 (20 points), §3.4, §4.1 Part D, §4.2 "Tests and history" and "Reproduction and safe access". -->
 
-To fill: one or two summary lines: final test counts on the `v3.0` commit, UAT re-test result, open defects and blockers, DoD verdict. Source: D.1 to D.11. Fill: after the final release, `from v3.0`.
+To fill: one or two summary lines: final test counts on the `v3.1` commit, UAT re-test result, open defects and blockers, DoD verdict. Source: D.1 to D.11. Fill: after the final release, `from v3.1`.
 
 ## D.1 Final build and test run {#d-1}
 
-> To fill: the commands, the `v3.0` commit and readable output of the build and the full automated suites (server and browser) with passed, failed and skipped counts; every required test enabled. Source: a run on the `v3.0` commit (CI and local). Fill: after the final release, `from v3.0`.
+> To fill: the commands, the `v3.1` commit and readable output of the build and the full automated suites (server and browser) with passed, failed and skipped counts; every required test enabled. Source: a run on the `v3.1` commit (CI and local). Fill: after the final release, `from v3.1`.
 
 ## D.2 CI output for the final commit {#d-2}
 
-> To fill: the CI runs on the release PR and the `v3.0` commit (`ci-docker.yml`, `ci-windows.yml`) with their run IDs, jobs and results, and the passed, failed and skipped counts of each test job. Source: GitHub Actions. Fill: after the final release, `from v3.0`.
+> To fill: the CI runs on the release PR and the `v3.1` commit (`ci-docker.yml`, `ci-windows.yml`) with their run IDs, jobs and results, and the passed, failed and skipped counts of each test job. Source: GitHub Actions. Fill: after the final release, `from v3.1`.
 
 ## D.3 Two test excerpts {#d-3}
 
-One domain rule and one access restriction passed on the `v3.0` commit `08c283f`, where the server suite ran 168 tests with 168 passed, 0 failed and 0 skipped ([deploy run 48810579290](https://github.com/phittayanan/habit-tracker/actions/runs/48810579290)).
+One domain rule and one access restriction passed on the `v3.1` commit `1a49afc`, where the server suite ran 168 tests with 168 passed, 0 failed and 0 skipped ([deploy run 48866541635](https://github.com/phittayanan/habit-tracker/actions/runs/48866541635)). Both test files are the same at `v3.0` and `v3.1`. The excerpts are word for word, with their line ranges.
 
-**Domain rule: current and best streak (F-16, BR-13).** Source: `server/test/streak-rules.test.js` at `v3.0`, TC-41 (cases a and c shown).
+**Domain rule: current and best streak (F-16, BR-13).** Source: `server/test/streak-rules.test.js` lines 10 to 24, TC-41. The test sets the zone to UTC and calls `computeStreaks` with a goal of 30 per day.
 
 ```js
 const goal = { startDate: '2026-11-01', endDate: '2026-11-30', dailyTarget: 30 };
 const today = '2026-11-10';
 const met = ['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-05', '2026-11-06', '2026-11-08', '2026-11-09'];
 const entries = [...met.map(entryDate => ({ entryDate, value: 30 })), { entryDate: '2026-11-04', value: 29.99 }];
-// (a) nothing today: today does not end the run, so current is the run ending yesterday.
-assert.deepEqual(computeStreaks(goal, entries, today), { current: 2, best: 3 });
-// (c) 30 today meets the target, so today is counted.
-assert.deepEqual(computeStreaks(goal, [...entries, { entryDate: today, value: 30 }], today), { current: 3, best: 3 });
+
+test('TC-41: current and best streak with today not met, below target and met; a miss yesterday', () => {
+  // (a) nothing today: today does not end the run, so current is the run ending yesterday (11-08, 11-09).
+  assert.deepEqual(computeStreaks(goal, entries, today), { current: 2, best: 3 });
+  // (b) 29 today is below the target: the same as nothing today.
+  assert.deepEqual(computeStreaks(goal, [...entries, { entryDate: today, value: 29 }], today), { current: 2, best: 3 });
+  // (c) 30 today meets the target, so today is counted: 11-08, 11-09, 11-10.
+  assert.deepEqual(computeStreaks(goal, [...entries, { entryDate: today, value: 30 }], today), { current: 3, best: 3 });
+  // (d) yesterday missed: the run ending yesterday is empty. Best is still 11-01 to 11-03 (AC-16.2: not the latest run).
+  assert.deepEqual(computeStreaks(goal, entries.filter(entry => entry.entryDate !== '2026-11-09'), today), { current: 0, best: 3 });
+});
 ```
 
 ```
-✔ TC-41: current and best streak with today not met, below target and met; a miss yesterday (1.31208ms)
+✔ TC-41: current and best streak with today not met, below target and met; a miss yesterday (1.146073ms)
 ```
 
-**Access restriction: goals and entries belong to Participants (F-10, BR-10).** Source: `server/test/privacy.test.js` at `v3.0`, TC-34. The setup creates two Participants, one Manager, one goal and one entry of Participant A.
+**Access restriction: goals and entries belong to Participants (F-10, BR-10).** Source: `server/test/privacy.test.js` lines 53 to 65, TC-34. The setup (`beforeEach`) creates two Participants and one Manager, a goal for each Participant, and one entry of Participant A. The test calls 4 of the 9 routes of the goal and entry endpoints; TC-08 checks the other routes for the same 401 and 403 answers.
 
 ```js
-const before = await snapshot();                     // every goal and entry row
-for (const [method, path, body] of calls) {          // GET and POST of goals and of A's entries
-  const anon = await request(app)[method](path).send(body);
-  assert.equal(anon.status, 401); assert.equal(anon.body.error.code, 'UNAUTHENTICATED');
-  const mgr = await request(app)[method](path).set('Cookie', cookies.manager).send(body);
-  assert.equal(mgr.status, 403); assert.equal(mgr.body.error.code, 'FORBIDDEN');
-  assert.equal(JSON.stringify(mgr.body).includes(String(a.username)), false);
-}
-assert.equal(await snapshot(), before);              // nothing stored or changed
+test('TC-34: Manager 403 and anonymous 401 on every goal and entry endpoint, nothing stored', async () => {
+  const before = await snapshot();
+  const calls = [['get', '/api/goals', undefined], ['post', '/api/goals', { templateId: other.id, dailyTarget: 5, startDate: day(0), endDate: day(10) }],
+    ['get', `/api/goals/${ga.id}/entries`, undefined], ['post', `/api/goals/${ga.id}/entries`, { entryDate: day(0), value: 5 }]];
+  for (const [method, path, body] of calls) {
+    const anon = await request(app)[method](path).send(body);
+    assert.equal(anon.status, 401, `${method} ${path}`); assert.equal(anon.body.error.code, 'UNAUTHENTICATED');
+    const mgr = await request(app)[method](path).set('Cookie', cookies.manager).send(body);
+    assert.equal(mgr.status, 403, `${method} ${path}`); assert.equal(mgr.body.error.code, 'FORBIDDEN');
+    assert.equal(JSON.stringify(mgr.body).includes(String(a.username)), false);
+  }
+  assert.equal(await snapshot(), before);
+});
 ```
 
 ```
-✔ TC-34: Manager 403 and anonymous 401 on every goal and entry endpoint, nothing stored (73.505247ms)
+✔ TC-34: Manager 403 and anonymous 401 on every goal and entry endpoint, nothing stored (34.856764ms)
 ```
 
 ## D.4 Integration and system checks {#d-4}
 
-> To fill: integration and system checks on the integrated product (Docker build, browser tests against the running app, post-deploy smoke test), and a note that every required test stays enabled with meaningful assertions (any skip explained). Source: CI and the deploy run on `v3.0`. Fill: after the final release, `from v3.0`.
+> To fill: integration and system checks on the integrated product (Docker build, browser tests against the running app, post-deploy smoke test), and a note that every required test stays enabled with meaningful assertions (any skip explained). Source: CI and the deploy run on `v3.1`. Fill: after the final release, `from v3.1`.
 
 ## D.5 Independent UAT and re-tests {#d-5}
 
-> To fill: the Lab 6 UAT cases reused where relevant (UAT-01 to UAT-04) and the re-test of journeys affected by later changes: tester (not a developer), case, expected and actual result, release ID. Source: `docs/labs/lab-06/uat-cases/`, the re-test rows in `docs/deliverable-2/status.md` and the "Results at `v2.1`" gaps of `docs/traceability.md`. Fill: after the final release, `from v3.0`.
+> To fill: the Lab 6 UAT cases reused where relevant (UAT-01 to UAT-04) and the re-test of journeys affected by later changes: tester (not a developer), case, expected and actual result, release ID. Source: `docs/labs/lab-06/uat-cases/`, the re-test rows in `docs/deliverable-2/status.md` and the "Results at `v2.1`" gaps of `docs/traceability.md`. Fill: after the final release, `from v3.1`.
 
 ## D.6 Defect register {#d-6}
 
-Ten defects found in the product or its tests are fixed; nine were released in `v3.0` or earlier and the last one (#242, a test) is fixed after `v3.0`. No open defect is recorded. Read on 2026-12-12 from GitHub Issues and the Lab 6 records. Severity is shown only where it was recorded at triage.
+Twelve defects found in the product or its tests are fixed and released; no defect Issue is open. Three older items of the Deliverable 2 register (CR-16, CR-17 and CR-18) have no Issue and are listed below the table with their state. Read on 2026-12-12 from GitHub Issues and the Lab 6 records. Severity is shown only where it was recorded at triage; "test" in the first column marks a defect in a test, not in the product.
 
-| ID | Severity | Affected behaviour | Status | Fix version | Re-test (version, result) |
-|---|---|---|---|---|---|
-| [#74](https://github.com/phittayanan/habit-tracker/issues/74) | not recorded | Goal daily target could be below the template minimum (F-07) | Fixed | `v1.3` | TC-78 in the `v3.0` server run, passed |
-| [#79](https://github.com/phittayanan/habit-tracker/issues/79) | not recorded | Each deploy overwrote edited demo templates (seed) | Fixed | `v1.3` | TC-76 in the `v3.0` server run, passed |
-| [#126](https://github.com/phittayanan/habit-tracker/issues/126) | minor | NUL character in the login username returned 500 (F-01) | Fixed in [#128](https://github.com/phittayanan/habit-tracker/issues/128) | `v1.4` | partner tester on `v1.4`, PASS (2026-11-26) |
-| [#127](https://github.com/phittayanan/habit-tracker/issues/127) | minor | NUL character in a template name or unit returned 500 (F-03, F-04) | Fixed | `v1.4` | partner tester on `v1.4`, PASS (2026-11-26) |
-| [#192](https://github.com/phittayanan/habit-tracker/issues/192) | test defect | TC-07 could log in before the logout finished | Fixed | `v2.1` | TC-07 in the `v3.0` browser run, passed |
-| [#211](https://github.com/phittayanan/habit-tracker/issues/211) | test defect | TC-36 failed on days 2 to 5 of a month | Fixed | `v3.0` | TC-36 in the `v3.0` browser run, passed |
-| [#213](https://github.com/phittayanan/habit-tracker/issues/213) | test defect | TC-150 failed on the 2nd of a month | Fixed | `v3.0` | TC-150 in the `v3.0` browser run, passed |
-| [#225](https://github.com/phittayanan/habit-tracker/issues/225) (OBS-1, UX-04) | not recorded | A refused-entry message stayed after the value was fixed (F-11, F-13) | Fixed | `v3.0` | TC-177 passed; deployed check J-4 passed |
-| [#226](https://github.com/phittayanan/habit-tracker/issues/226) (UX-09) | not recorded | The side panel kept a day of another month (F-11) | Fixed | `v3.0` | TC-178 passed; deployed check UX-09 passed |
-| [#242](https://github.com/phittayanan/habit-tracker/issues/242) | test defect | TC-158 and TC-159 (goal change) failed when a run crossed 00:00 Asia/Bangkok, because the fixture dates were set before midnight | Fixed in [#243](https://github.com/phittayanan/habit-tracker/pull/243), merged into `staging` on 2026-12-12; not in `v3.0` | after `v3.0` | seen once in [run 48830645866](https://github.com/phittayanan/habit-tracker/actions/runs/48830645866) (the second attempt passed); after the fix both tests pass with the clock set to 16:59:58Z and 16:59:45Z (PR #243) |
+| ID | Severity | Affected behaviour | Status | Fix (PR) | Fix version | Re-test (version, result) |
+|---|---|---|---|---|---|---|
+| [#62](https://github.com/phittayanan/habit-tracker/issues/62) (test) | not recorded | TC-47 and TC-48 (goals keyboard test) failed on Windows (NFR-05, NFR-06) | Fixed | [PR #72](https://github.com/phittayanan/habit-tracker/pull/72) | `v1.1` | TC-47 and TC-48 in the `v3.1` browser run, passed |
+| [#74](https://github.com/phittayanan/habit-tracker/issues/74) | not recorded | Goal daily target could be below the template minimum (F-07) | Fixed | [PR #95](https://github.com/phittayanan/habit-tracker/pull/95) | `v1.3` | TC-78 in the `v3.1` server run, passed |
+| [#79](https://github.com/phittayanan/habit-tracker/issues/79) | not recorded | Each deploy overwrote edited demo templates (seed) | Fixed | [PR #92](https://github.com/phittayanan/habit-tracker/pull/92) | `v1.3` | TC-76 in the `v3.1` server run, passed |
+| [#126](https://github.com/phittayanan/habit-tracker/issues/126) | minor | NUL character in the login username returned 500 (F-01) | Fixed in [#128](https://github.com/phittayanan/habit-tracker/issues/128) | [PR #129](https://github.com/phittayanan/habit-tracker/pull/129) | `v1.4` | partner tester on `v1.4`, PASS (2026-11-26) |
+| [#127](https://github.com/phittayanan/habit-tracker/issues/127) | minor | NUL character in a template name or unit returned 500 (F-03, F-04) | Fixed in [#131](https://github.com/phittayanan/habit-tracker/issues/131) | [PR #132](https://github.com/phittayanan/habit-tracker/pull/132) | `v1.4` | partner tester on `v1.4`, PASS (2026-11-26) |
+| [#192](https://github.com/phittayanan/habit-tracker/issues/192) (test) | not recorded | TC-07 could log in before the logout finished | Fixed | [PR #193](https://github.com/phittayanan/habit-tracker/pull/193) | `v2.1` | TC-07 in the `v3.1` browser run, passed |
+| [#211](https://github.com/phittayanan/habit-tracker/issues/211) (test) | not recorded | TC-36 failed on days 2 to 5 of a month | Fixed | [PR #212](https://github.com/phittayanan/habit-tracker/pull/212) | `v3.0` | TC-36 in the `v3.1` browser run, passed |
+| [#213](https://github.com/phittayanan/habit-tracker/issues/213) (test) | not recorded | TC-150 failed on the 2nd of a month | Fixed | [PR #214](https://github.com/phittayanan/habit-tracker/pull/214) | `v3.0` | TC-150 in the `v3.1` browser run, passed |
+| [#225](https://github.com/phittayanan/habit-tracker/issues/225) (OBS-1, UX-04) | not recorded | A refused-entry message stayed after the value was fixed (F-11, F-13) | Fixed | [PR #227](https://github.com/phittayanan/habit-tracker/pull/227) | `v3.0` | TC-177 in the `v3.1` browser run, passed; deployed check J-4 on `v3.0` passed |
+| [#226](https://github.com/phittayanan/habit-tracker/issues/226) (UX-09) | not recorded | The side panel kept a day of another month (F-11) | Fixed | [PR #228](https://github.com/phittayanan/habit-tracker/pull/228) | `v3.0` | TC-178 in the `v3.1` browser run, passed; deployed check UX-09 on `v3.0` passed |
+| [#242](https://github.com/phittayanan/habit-tracker/issues/242) (test) | not recorded | TC-158 and TC-159 (goal change) failed when a run crossed 00:00 Asia/Bangkok, because the fixture dates were set before midnight | Fixed | [PR #243](https://github.com/phittayanan/habit-tracker/pull/243) | `v3.1` | seen once in [run 48830645866](https://github.com/phittayanan/habit-tracker/actions/runs/48830645866) (the second attempt passed); after the fix both tests pass with the clock set to 16:59:58Z and 16:59:45Z ([PR #243](https://github.com/phittayanan/habit-tracker/pull/243)) |
+| [#247](https://github.com/phittayanan/habit-tracker/issues/247) | not recorded | Template table broke words on a phone, "Retire" wrapped on a desktop, and Cancel looked like the main button (F-03, F-04, UI) | Fixed | [PR #248](https://github.com/phittayanan/habit-tracker/pull/248) | `v3.1` | TC-182 to TC-184 passed in CI on the fix (run 48859067610) |
+
+**Items without an Issue (Deliverable 2 register, `docs/deliverable-2/part-a-continuity.md`):** CR-16, a login timeout at 375 px seen once in each of two early CI runs: open, cause not known, both runs passed on the next try. CR-17, TC-44 and TC-45 fail when the seed passwords are in `server/.env`: no fix; the README says to remove them before the server tests; not run again in that setup. CR-18, TC-47 and TC-48 failed in 3 of 10 runs on macOS: not investigated; whether the fix of #62 covers it is not known. The `v3.1` CI run passed every server and browser test, but CI does not set up the three conditions, so it does not close them.
 
 No blocker is open. Usability points that are not requirement failures are listed with the known limitations in D.11. Findings that this team reported about the partner's product are not defects of this product and are not listed. The deployed script check for OBS-1 stopped on a wrong expectation of the script; its captures show the message gone ([v3.0 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.0-release.md), section 4).
 
 ## D.7 Deployment through the pipeline {#d-7}
 
-> To fill: the `deploy.yml` run that deployed `v3.0` (run ID, commit, revision) and the post-deployment checks with their results. Source: GitHub Actions deploy run; the `v3.0` release record. Fill: after the final release, `from v3.0`.
+> To fill: the `deploy.yml` run that deployed `v3.1` (run ID, commit, revision) and the post-deployment checks with their results. Source: GitHub Actions deploy run; the `v3.1` release record. Fill: after the final release, `from v3.1`.
 
 ## D.8 Durable data after restart or redeploy {#d-8}
 
-> To fill: evidence that saved data is retrieved after the expected restart or redeployment (data read before and after). Source: the `v3.0` release record (data compared across the release). Fill: after the final release, `from v3.0`.
+> To fill: evidence that saved data is retrieved after the expected restart or redeployment (data read before and after). Source: the `v3.1` release record (data compared across the release). Fill: after the final release, `from v3.1`.
 
 ## D.9 Reproducible setup summary {#d-9}
 
@@ -119,6 +134,8 @@ curl --fail http://localhost:3000/api/ready
 
 Open `http://localhost:5173` (nginx) or `http://localhost:3000`. `docker compose down` stops the stack and keeps the data.
 
+The `v3.1` release (tag on `1a49afc`) changed no setup file since `v3.0`: nothing in `server/prisma`, `deploy/`, the workflows, the Dockerfiles, `docker-compose.yml`, `.env.example` or a `package.json` differs, and the README differs in one line (the release number). The TC-50 run above on `v3.0` therefore also describes `v3.1`; it was not repeated on `v3.1`.
+
 **Native build, run and test**:
 
 | Step | Command | Folder |
@@ -127,15 +144,16 @@ Open `http://localhost:5173` (nginx) or `http://localhost:3000`. `docker compose
 | Build | `npm run build` | `client/`, then `server/` |
 | Generate, migrate, seed | `npm run prisma:generate`, `npm run prisma:migrate`, `npm run prisma:seed` | `server/` |
 | Run | `npm start` | `server/` |
-| Server tests | `npm test` (test database migrated, client built) | `server/` |
-| Browser tests | `npx playwright install chromium`, then `npm test` | `client/`, after the server tests |
+| Migrate the test database | `DATABASE_URL=<URL of the test database> npm run prisma:migrate` | `server/` |
+| Server tests | `npm test` (needs `TEST_DATABASE_URL`, a migrated test database and the built client) | `server/` |
+| Browser tests | `npx playwright install chromium`, then `TEST_DATABASE_URL=<URL of the test database> npm test` (the client does not read `.env`) | `client/`, after the server tests |
 
-**Deployment**: a release PR from `staging` into `main`, approved by the other student, starts `.github/workflows/deploy.yml`: it runs the CI job again, builds and pushes the image, runs the migration job, updates the Cloud Run service and runs a smoke test. The commit is tagged only after the run and the running revision are checked. Rollback is the same workflow run by hand with an earlier image tag; it does not undo a migration. Source: `README.md`, `server/.env.example`, `docker-compose.yml`, `docs/labs/lab-05/deployment.md` sections 3, 6 and 7, [v3.0 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.0-release.md) section 5.
+**Deployment**: a release PR from `staging` into `main`, approved by the other student, starts `.github/workflows/deploy.yml` when it is merged: it runs the CI job again, builds and pushes the image, runs the migration job, updates the Cloud Run service and runs a smoke test. The commit is tagged only after the run and the running revision are checked. Rollback is the same workflow run by hand with an earlier image tag; it does not undo a migration. Source: `README.md`, `server/.env.example`, `docker-compose.yml`, `docs/labs/lab-05/deployment.md` sections 3, 6 and 7, [v3.0 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.0-release.md) section 5.
 
 ## D.10 Product Definition of Done review {#d-10}
 
-> To fill: each DoD item (required behaviour, tests, review and integration, independent acceptance, deployment, documents, configuration) with met / not met and the page of its evidence. Source: D.1 to D.9 and Parts A to C. Fill: after the final release, `from v3.0`.
+> To fill: each DoD item (required behaviour, tests, review and integration, independent acceptance, deployment, documents, configuration) with met / not met and the page of its evidence. Source: D.1 to D.9 and Parts A to C. Fill: after the final release, `from v3.1`.
 
 ## D.11 Known defects, limitations, technical debt and blockers {#d-11}
 
-> To fill: the one known-limitations list of this PDF, plus technical debt (a design or implementation compromise, not an unfinished feature) and open defects, each with impact and next action; unresolved blockers stated plainly. Other parts refer here. Source: D.6, `docs/deliverable-2/readiness-and-plan.md` open items, the `v3.0` release record. Fill: after the final release, `from v3.0`.
+> To fill: the one known-limitations list of this PDF, plus technical debt (a design or implementation compromise, not an unfinished feature) and open defects, each with impact and next action; unresolved blockers stated plainly. Other parts refer here. Source: D.6, `docs/deliverable-2/readiness-and-plan.md` open items, the `v3.1` release record. Fill: after the final release, `from v3.1`.
