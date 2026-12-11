@@ -22,7 +22,7 @@ The final data, access and deployment design. The two diagrams are drawn from th
 
 ## Appendix D. Feature contracts with AC and STS {#app-d}
 
-Each contract is included as it is on `v3.0`; Issue #238 changed none of them. Sprint 1 also has the system checks AC-SYS.1 to AC-SYS.5 for the NFR (Sprint 1 README).
+Each contract is included as it is on `v3.0`. Issue #238 changed no contract; of the files in this appendix it changed only the state line of the Sprint 1 README. Sprint 1 also has the system checks AC-SYS.1 to AC-SYS.5 for the NFR (Sprint 1 README).
 
 ### Sprint 1 contracts and system checks {#d-s1}
 

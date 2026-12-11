@@ -2,7 +2,7 @@
 
 <!-- FD §1 (20 points), §3.3, §4.1 Part C, §4.2 (NFR measurements). The full documents are in the appendices (phittayanan's choice, 2026-11-30); this part holds the results and refers to their pages. -->
 
-On `v3.0` (commit `08c283f`) all 23 FR, all 15 BR and all 9 NFR pass: every planned automated test passed in the release CI, and the four planned checks that are not automated tests (two reviews, the timed clean-clone run and the coverage report) have a recorded result. None fails, is skipped or is incomplete. Two results differ from the SRS wording and are listed in C.3: the NFR-08 coverage report is a local run, not from CI, and the outside user test on `v3.0` is still to come (Issue #234).
+On `v3.0` (commit `08c283f`) all 23 FR, all 15 BR and all 9 NFR pass: every planned automated test passed in the release CI, and the four planned checks that are not automated tests (two reviews, the timed clean-clone run and the coverage report) have a recorded result; none of them fails. The independent acceptance of `v3.0` is INCOMPLETE: the outside user test (UAT-01 to UAT-04 with the partner team, Issue #234) has not run yet, so no Sprint 2 or Sprint 3 AC has an outside acceptance result. Also, the NFR-08 coverage report is a local run, not from CI. Both are listed in C.3.
 
 ## C.1 Requirement-to-verification results matrix {#c-1}
 
@@ -102,7 +102,7 @@ Seventeen approved changes before Deliverable 2 and two after it changed contrac
 | Item | Affected IDs | State | Reason and where it is handled |
 |---|---|---|---|
 | NFR-08 asks for a coverage report from CI; CI produces none | NFR-08, TC-51 | Met by a local run on `v3.0` | CI has no coverage step; it was planned under hardening (Issue #27) and not built. D.11, page {{page:d-11}} |
-| Outside user test on the final release not yet run | all Sprint 2 and Sprint 3 AC | Planned | UAT-01 to UAT-04 re-run with the partner team, Issue #234; D.5, page {{page:d-5}} |
+| Outside user test on the final release not yet run | all Sprint 2 and Sprint 3 AC | INCOMPLETE (planned) | UAT-01 to UAT-04 re-run with the partner team, Issue #234; D.5, page {{page:d-5}} |
 | Checks not run on the deployed app: keyboard-only use, data after a restart, cross-account writes, concurrency | NFR-03, NFR-06 | Automated suites only | Covered by the CI suites on `v3.0`; D.7 and D.8 |
 | TC-50 was run by a script on a machine with Docker installed | NFR-07, TC-50 | Passed | The 48 s holds no reading or typing time; the 15-minute target leaves the margin (D.9) |
 | TC-49 and TC-167 are reviews made on earlier commits | NFR-06, FR-16, FR-21 | Passed on `v2.0` and `v2.1` | Their automated parts passed on `v3.0`; no review was repeated |
