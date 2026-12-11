@@ -47,7 +47,9 @@ table.manager th:last-child, table.manager td:last-child { width: 5.5rem; }
   .identity { flex-basis: 60%; }
   .topbar nav { order: 3; flex-basis: 100%; }
   .shell { padding: 24px 16px; }
-  /* Participant on a phone: the role menu is a bar fixed at the bottom (ADR 0112). */
+}
+/* Participant on a phone, below 600 px as in calendar.jsx (min-width: 600px is desktop): the role menu is a bar fixed at the bottom (ADR 0112). */
+@media (max-width: 599.98px) {
   .topbar.with-tabs nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; gap: 0; flex-wrap: nowrap; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgb(60 50 30 / 0.06); }
   .topbar.with-tabs nav a { flex: 1 1 0; justify-content: center; font-size: 14px; }
   .shell.with-tabs { padding-bottom: 96px; }
