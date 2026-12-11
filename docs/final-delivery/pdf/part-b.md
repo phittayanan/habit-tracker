@@ -120,7 +120,7 @@ One chain from Sprint 1 and one from Sprint 2, with the authors swapped, so each
 
 ## B.6 Contribution table {#b-6}
 
-Each student owned about half of the Issues, wrote PRs in every sprint, and approved every PR of the other; no PR merged without the other student's approval. Source: `gh pr list --state merged` with reviews and `gh issue list --state all` with assignees, counted as of tag `v3.0` (11 Dec 2026 22:49, Asia/Bangkok): 113 merged PRs and 118 Issues. Twelve Issues have no assignee, and twelve are assigned to both students (#3 to #12, #15, #17: the shared Deliverable 1 parts, the Sprint 1 build and release, and two team-process Issues), so they count in both columns.
+Each student owned about half of the Issues, wrote PRs in every sprint, and approved every PR of the other; no PR merged without the other student's approval. Source: `gh pr list --state merged` with reviews and `gh issue list --state all` with assignees, counted as of tag `v3.0` (11 Dec 2026 22:49, Asia/Bangkok): 113 merged PRs and 118 Issues. Twelve Issues have no assignee, and twelve are assigned to both students (the Deliverable 1 work #3 to #8, #11, #12; the Sprint 1 build and release #9, #10; and two team-process Issues #15, #17), so they count in both columns.
 
 | | phittayanan | projectnewy |
 |---|---|---|
