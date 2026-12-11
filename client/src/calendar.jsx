@@ -322,9 +322,14 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
     <p className="goal-total">{goal.kind === 'TIME' ? `${formatMinutes(total)} / ${formatMinutes(goal.target)}` : `${total} / ${goal.target} ${goal.unit}`}</p>
     {goal.met ? <p className="met">✓ met</p> : null}
     {goal.currentStreak !== undefined ? <p>Current streak: {daysText(goal.currentStreak)}</p> : null}
-    <div className="progress" role="progressbar" aria-label={`${goal.name} progress`} aria-valuemin={0} aria-valuemax={goal.target}
+    {/* A ring, full at the target (ADR 0112); the progressbar values are those of the former bar. */}
+    <div className="progress-ring" role="progressbar" aria-label={`${goal.name} progress`} aria-valuemin={0} aria-valuemax={goal.target}
       aria-valuenow={Math.min(total, goal.target)} aria-valuetext={`${withUnit(total, goal)} of ${withUnit(goal.target, goal)}`}>
-      <span style={{ width: `${pct}%` }} />
+      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <circle className="track" cx="24" cy="24" r="20" />
+        {pct > 0 ? <circle className="value" cx="24" cy="24" r="20" pathLength="100" strokeDasharray={`${pct} 100`} /> : null}
+      </svg>
+      <span aria-hidden="true">{Math.floor(pct)}%</span>
     </div>
     {goal.entries.length > 0 ? <ul className="entries" aria-label={`${goal.name} entries`}>{goal.entries.map(entry => {
       const what = `${withUnit(entry.value, goal)} on ${date}`;
