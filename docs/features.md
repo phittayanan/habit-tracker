@@ -62,7 +62,7 @@ These NFRs apply to many features or to the system as a whole. Each links to the
 | NFR-02 401 and 403 coverage | F-02 (all features with endpoints) | 1 | 1; rechecked on each later endpoint |
 | NFR-03 Cross-account privacy | F-10 (all goal and entry endpoints) | 1 | 1; rechecked in 2 and 3 |
 | NFR-04 Session cookie and expiry | F-01 | 1 | 1 |
-| NFR-05 Phone and desktop width | Sprint 1 screens of F-03, F-04, F-06, F-07, F-08, F-09; later screens of F-11 to F-17 | 1 | 1 for Sprint 1 screens; 2 and 3 for later screens |
+| NFR-05 Phone and desktop width | Sprint 1 screens of F-03, F-04, F-06, F-07, F-08, F-09; later screens of F-11 to F-17; button roles and whole words on the F-03, F-04, F-05 and F-07 screens (ADR 0113, #247) | 1 | 1 for Sprint 1 screens; 2 and 3 for later screens; 3 for ADR 0113 (TC-182 to TC-184) |
 | NFR-06 Keyboard and non-colour signal | Same screens as NFR-05; calendar markup of F-12 | 1 | 1 for Sprint 1 screens; 2 and 3 for later screens |
 | NFR-07 Clean-clone setup | System responsibility: setup commands and documentation | 1 | 1 (documented); timed run in Lab 5 |
 | NFR-08 Rule unit tests and coverage | F-07, F-08, F-09 (rule code for BR-01 to BR-07) | 1 | 1; hardening in 3 |

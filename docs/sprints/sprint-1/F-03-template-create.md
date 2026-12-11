@@ -118,6 +118,8 @@ Sprint 2 (ADR 0064): the request may carry `"kind": "COUNT"` or `"kind": "TIME"`
 | AC-03.7 | The New template form creates the template through the API; a rejected request shows the API message and keeps the typed values |
 | AC-03.8 | (Sprint 2) A template created without `kind` is `COUNT`; with `"kind": "TIME"` it is stored with unit `minutes` whatever unit was sent; a `TIME` minimum or maximum with a fraction, and a `kind` other than `COUNT` or `TIME`, get `400 VALIDATION_ERROR` and nothing is stored; every template in `GET /api/templates` has `kind` |
 | AC-03.9 | (Sprint 2) The form's Kind choice: Time fills Unit with "minutes", makes it read-only and shows the range in hours and minutes; the table shows the kind in words, and a Time template's range in hours and minutes |
+| AC-03.10 | (Sprint 3, ADR 0113) At every width from 375 px to 1280 px the Manager template list shows every word whole (no word split across lines), Edit and Retire stay reachable, and the page has no horizontal scroll |
+| AC-03.11 | (Sprint 3, ADR 0113) On New template, Save is the main button (filled green) and Cancel the secondary one (white with a border, never green); on "Template not found", which has no Save, Cancel is the secondary one |
 
 ## 10. Test specification
 
@@ -133,6 +135,8 @@ Fixtures: each test starts from its own data with one Manager and Participant A 
 | TC-70 | AC-03.7 | Browser | Manager logged in; no templates | Open "New"; enter "Stretching", "minutes", 10, 5 and Save; change the minimum to 0 and Save | First Save: the message "Minimum must be below maximum." and the typed values stay. Second: the table shows "Stretching" |
 | TC-118 | AC-03.8 | API and database | Manager logged in; one template made before the kind migration | Read the old template; `POST` "Reading" (pages, 0 to 500) with no kind; `POST` "Sleep" with `"kind": "TIME"`, `"unit": "hours"`, 0 to 720; `POST` "Nap" `TIME` 0 to 90.5; `POST` "Run" with `"kind": "DISTANCE"` | Old template `COUNT`; "Reading" 201 `COUNT`; "Sleep" 201 `TIME` with unit `minutes`; "Nap" and "Run" `400 VALIDATION_ERROR` with nothing stored |
 | TC-119 | AC-03.9 | Browser | Manager logged in | Open "New"; choose Time; type maximum 720; Save as "Sleep" | Unit shows "minutes" and cannot be typed; "= 12 h" shows by the maximum; the table row shows "Time" and the range "0 min – 12 h" |
+| TC-182 | AC-03.10 | Browser | Manager; templates "Water" (glasses, 2000 to 20000, Count), "Sleep" (Time, 0 to 720), "Meditation practice" (kilometres, 10000 to 100000) and "Steps" (retired) | Open Templates at 375 px and 1280 px, and at 600, 650 and 700 px | No word in any cell or button of the list is split across two lines; no horizontal scroll; every header, row and cell is still in the accessibility tree, six cells on the retired row included; Edit and Retire can be pressed on each active row |
+| TC-184 | AC-03.11, AC-04.9, AC-07.14 | Browser | Manager; template "Water"; Participant A | As the Manager open New template, Edit template on "Water" and `/templates/99999/edit`; as A open "+ New goal". Read the computed style of the submit control and of Cancel | Save: green filled background with white text. Cancel: not green, the card background with a border, the ink text colour. Same on all four screens (on "Template not found" only Cancel) |
 
 ## 11. Definition of done
 
@@ -169,3 +173,4 @@ Fixtures: each test starts from its own data with one Manager and Participant A 
 | 2026-11-27 | Issue #151, ADR 0064 and ADR 0065: template kind (Count or Time) and whole minutes for Time; sections 3, 4, 6, 7, 8; AC-03.8, AC-03.9; TC-118, TC-119 | pending (reviewer projectnewy) |
 | 2026-11-27 | Review of PR #167 ([review of d4c72cb](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087108343)): a Time template's range shown in hours and minutes (section 6, AC-03.9, TC-119; ADR 0065 point 3) | pending (reviewer projectnewy) |
 | 2026-11-27 | Issue #150: "Retire" on active rows; AC-03.6 and TC-11 note (section 6) | pending (reviewer phittayanan) |
+| 2026-12-12 | Issue #247, ADR 0113 (screen review of the v3.1 candidate; CSS only): AC-03.10, AC-03.11; TC-182, TC-184 | pending (reviewer projectnewy) |

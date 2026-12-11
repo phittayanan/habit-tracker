@@ -89,6 +89,7 @@ No new table or column: `Template.state` already exists (F-03). No migration.
 | AC-05.6 | Anonymous gets 401 and a Participant 403, and the template stays active |
 | AC-05.7 | The browser asks before retiring; "Cancel" changes nothing; after "Retire" the row shows "Retired" with no Edit or Retire button |
 | AC-05.8 | When a retire and a goal creation on one template arrive together, either the goal is created and the template is then retired, or the goal gets `409 TEMPLATE_RETIRED`. When two retire requests arrive together, one gets 200 and the other `409 TEMPLATE_RETIRED` |
+| AC-05.9 | (Sprint 3, ADR 0113) Each "Retire" label stays on one line and sits on the same row as "Edit", at 1280 px and at 375 px |
 
 ## 10. Test specification
 
@@ -104,6 +105,7 @@ Fixtures: one Manager and Participant A (test-only passwords); templates "Sleep"
 | TC-142 | AC-05.8 | API and database | Besides the fixtures, three unused active templates: "Water", "Juice" and "Tea" | (a) Hold a lock on "Water" in a test transaction; start the retire of "Water" and see it wait; commit. (b) Send the retire of "Juice" and A's goal creation on "Juice" at the same time. (c) Send two retire requests for "Tea" at the same time | (a) The retire waits for the lock, then returns 200. (b) Either the goal is 201 and the retire 200, or the retire is 200 and the goal `409 TEMPLATE_RETIRED`. (c) One 200 and one `409 TEMPLATE_RETIRED`; "Tea" is `RETIRED` |
 | TC-143 | AC-05.7 | Browser | Manager, 375 px and 1280 px | Retire by keyboard only, once cancelling with Escape | No horizontal scroll; focus moves into the dialog and back; after the retire it is on the row's "Retired" cell |
 | TC-08 | AC-05.6 | API | Route audit | Run it | `POST /api/templates/:id/retire` is listed as protected |
+| TC-183 | AC-05.9 | Browser | Manager; active templates "Water" and "Sleep" | Open Templates at 1280 px and at 375 px; measure each Retire and Edit button | Each Retire label is one line high, Retire and Edit on a row share one line (their vertical middles within 4 px), and each button stays inside the table |
 
 ## 11. Definition of done
 
@@ -127,3 +129,4 @@ Fixtures: one Manager and Participant A (test-only passwords); templates "Sleep"
 | 2026-11-27 | [Review of 507ba1c](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6087598169) of PR #171: two retires at once added to AC-05.8 and TC-142; AC-05.8 reworded. phittayanan agreed to ADR 0078, ADR 0079 and the drafted points | phittayanan approved PR #171 ([review of 32c04e0](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088317635)) |
 | 2026-11-27 | [Review of 3048963](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088156899) of PR #171: TC-142 names its own unused templates and gives the status of step (a); review links corrected | phittayanan approved PR #171 ([review of 32c04e0](https://github.com/phittayanan/habit-tracker/pull/171#pullrequestreview-6088317635)) |
 | 2026-11-27 | Issue #152, review of PR #179: focus after a successful retire (section 6, TC-143; ADR 0095) | chosen by projectnewy; phittayanan approved PR #179 ([review of ed72f25](https://github.com/phittayanan/habit-tracker/pull/179#pullrequestreview-6090311224)) |
+| 2026-12-12 | Issue #247, ADR 0113 (screen review of the v3.1 candidate; CSS only): AC-05.9; TC-183 | pending (reviewer projectnewy) |
