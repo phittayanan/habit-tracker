@@ -111,6 +111,7 @@ Errors: 400, 401, 403, 404, 409 as in section 4.
 | AC-04.6 | In the browser, Edit opens the filled form, a valid change shows in the table, and a refused change shows the API message and keeps the typed values |
 | AC-04.7 | A Participant's `PATCH /api/templates/:id` gets `403 FORBIDDEN`, for an existing and for an unknown id, and the template is unchanged |
 | AC-04.8 | (Sprint 2) An unused template can change kind: to `TIME` its unit becomes `minutes` and a merged minimum or maximum with a fraction gets `400 VALIDATION_ERROR`; to `COUNT` the unit stays until edited. A kind change on a used template gets `409 TEMPLATE_IN_USE` |
+| AC-04.9 | (Sprint 3, ADR 0113) On Edit template, Save is the main button (filled green) and Cancel the secondary one (white with a border, never green). Test: TC-184 in the F-03 contract |
 
 ## 10. Test specification
 
@@ -157,3 +158,4 @@ Fixtures: each test starts from its own data with one Manager and Participant A 
 | 2026-11-26 | Issue #131, from the partner UAT finding #127: AC-04.4 lists a name or unit that contains a NUL character; TC-71 adds both cases | pending (reviewer projectnewy) |
 | 2026-11-27 | Issue #151, ADR 0064 and ADR 0065: template kind (Count or Time) and whole minutes for Time; section 4 note; AC-04.8; TC-129 | pending (reviewer projectnewy) |
 | 2026-11-27 | Issue #150: retired templates cannot be edited (section 4; OP-04.8) | pending (reviewer phittayanan) |
+| 2026-12-12 | Issue #247, ADR 0113 (screen review of the v3.1 candidate; CSS only): AC-04.9; TC-184 (test row in the F-03 contract) | pending (reviewer projectnewy) |

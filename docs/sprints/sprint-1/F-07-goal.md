@@ -127,6 +127,7 @@ Errors: 400, 401, 403, 409 as in section 4.
 | AC-07.11 | A target equal to the template's `min_value`, or below it, gets 400 `TARGET_NOT_ABOVE_TEMPLATE_MIN` and nothing is stored; a target 0.01 above the minimum is accepted. On a template whose minimum is 0 the rule changes nothing (Issue #74, ADR 0054) |
 | AC-07.12 | (Sprint 2) On a `TIME` template a target with a fraction gets `400 VALIDATION_ERROR` and nothing is stored; a whole-minute target inside the rules is accepted |
 | AC-07.13 | (Sprint 2) For a Time template the "+ New goal" form shows the typed minutes as hours and minutes beside the target box, and the goals page shows the target in hours and minutes |
+| AC-07.14 | (Sprint 3, ADR 0113) On "+ New goal", Save is the main button (filled green) and Cancel the secondary one (white with a border, never green). Test: TC-184 in the F-03 contract |
 
 ## 10. Test specification
 
@@ -185,6 +186,7 @@ Dates in tests (decided on PR #29, OP-07.9): `D` is today in Asia/Bangkok. Tests
 | 2026-11-27 | Issue #151, ADR 0064 and ADR 0065: template kind (Count or Time) and whole minutes for Time; section 4 note; AC-07.12; TC-128 | pending (reviewer projectnewy) |
 | 2026-11-27 | Review of PR #167 ([review of d4c72cb](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087108343)): Time target typed in minutes with an hours-and-minutes hint and shown in hours and minutes (AC-07.13, TC-131; ADR 0065 points 3 and 4) | pending (reviewer projectnewy) |
 | 2026-11-27 | Issue #150: retired-template refusal and first target version (section 4) | pending (reviewer phittayanan) |
+| 2026-12-12 | Issue #247, ADR 0113 (screen review of the v3.1 candidate; CSS only): AC-07.14; TC-184 (test row in the F-03 contract) | pending (reviewer projectnewy) |
 
 ## 14. Implementation evidence — Issue #40
 
