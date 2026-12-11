@@ -327,9 +327,9 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
       aria-valuenow={Math.min(total, goal.target)} aria-valuetext={`${withUnit(total, goal)} of ${withUnit(goal.target, goal)}`}>
       <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
         <circle className="track" cx="24" cy="24" r="20" />
-        <circle className="value" cx="24" cy="24" r="20" pathLength="100" strokeDasharray={`${pct} 100`} />
+        {pct > 0 ? <circle className="value" cx="24" cy="24" r="20" pathLength="100" strokeDasharray={`${pct} 100`} /> : null}
       </svg>
-      <span aria-hidden="true">{Math.round(pct)}%</span>
+      <span aria-hidden="true">{Math.floor(pct)}%</span>
     </div>
     {goal.entries.length > 0 ? <ul className="entries" aria-label={`${goal.name} entries`}>{goal.entries.map(entry => {
       const what = `${withUnit(entry.value, goal)} on ${date}`;

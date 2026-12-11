@@ -51,6 +51,7 @@ table.manager th:last-child, table.manager td:last-child { width: 5.5rem; }
   .topbar.with-tabs nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; gap: 0; flex-wrap: nowrap; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgb(60 50 30 / 0.06); }
   .topbar.with-tabs nav a { flex: 1 1 0; justify-content: center; font-size: 14px; }
   .shell.with-tabs { padding-bottom: 96px; }
+  html:has(.shell.with-tabs) { scroll-padding-bottom: 96px; }
 }
 
 .goal-form { display: grid; gap: 16px; max-width: 352px; }
@@ -115,7 +116,7 @@ button.day:disabled { cursor: default; background: transparent; color: #8f887b; 
 .backdrop.top { z-index: 20; }
 /* Phone day box: a sheet from the bottom, at most 85 % high, scrolling inside, ✕ kept at its top (ADR 0112). */
 .backdrop:not(.top) { align-items: flex-end; padding: 0; }
-.day-box { position: relative; background: var(--cream); border-radius: 24px 24px 0 0; padding: 12px 16px 24px; width: 100%; max-height: 85vh; overflow-y: auto; animation: sheet-up 0.22s ease-out; }
+.day-box { position: relative; background: var(--cream); border-radius: 24px 24px 0 0; padding: 12px 16px 24px; width: 100%; max-height: 85vh; max-height: 85dvh; overflow-y: auto; animation: sheet-up 0.22s ease-out; }
 .day-box .close { position: sticky; top: 0; z-index: 1; display: block; margin: 0 0 -44px auto; min-width: 44px; background: var(--card); border-radius: 999px; }
 .day-box h2 { padding-right: 52px; padding-top: 8px; }
 @keyframes sheet-up { from { transform: translateY(40px); opacity: 0.6; } to { transform: none; opacity: 1; } }
@@ -126,6 +127,8 @@ button.day:disabled { cursor: default; background: transparent; color: #8f887b; 
 .goal-cards { list-style: none; margin: 0; padding: 0; }
 .goal-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; background: var(--card); border-radius: 20px; padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
 .goal-card > * { grid-column: 1; }
+/* Only the heading lines sit beside the ring; entries and inputs after it use the full card width (ADR 0112: inputs unchanged). */
+.goal-card > .progress-ring ~ * { grid-column: 1 / -1; }
 .day-panel .goal-card { border: 1px solid var(--line); box-shadow: none; }
 .goal-card h3 { font-size: 18px; margin: 0 0 2px; }
 .goal-total { font-size: 17px; font-weight: 700; }
@@ -184,6 +187,19 @@ button.day.state-NOTHING, .state-chip.state-NOTHING { background: #e6e6e6; }
 .day-list p { margin: 0; }
 
 /* Manager templates table as a card (ADR 0112). */
-table.manager { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+table.manager { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
 table.manager th { background: #efeadf; }
 table.manager td, table.manager th { padding: 10px 8px; border-bottom: 1px solid #eee8dc; }
+
+/* Entry rows in the calendar goal card: the amount first, Edit and Delete as quiet text buttons (ADR 0112, look only). */
+.goal-card .entries { margin: 6px 0 8px; }
+.goal-card .entry-row { flex-wrap: nowrap; justify-content: space-between; margin: 0; padding: 2px 0; border-top: 1px solid #eee8dc; color: var(--ink); }
+.goal-card .entry-row:first-child { border-top: 0; }
+.goal-card .entry-row .entry-value { font-weight: 700; font-size: 17px; }
+.goal-card .entry-row .entry-actions { gap: 2px; flex-wrap: nowrap; }
+.goal-card .entry-actions button { border-color: transparent; background: transparent; color: var(--green); font-weight: 600; padding: 8px 10px; }
+.goal-card .entry-actions button + button { color: #a3271a; }
+.goal-card .entry-actions button:hover { background: var(--green-soft); }
+.goal-card .entry-row:has(.entry-edit), .goal-card .entry-row:has(.error) { flex-wrap: wrap; }
+.goal-card > button { width: 100%; background: var(--green-soft); border-color: var(--green-soft); color: #1f5a40; font-weight: 700; }
+.goal-card > button:hover { background: #d3e8db; }
