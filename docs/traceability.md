@@ -118,6 +118,43 @@ Test IDs (`TC-nn`) map to the list below. Auth tests exist under `server/test/` 
 
 Goal implementation evidence: [Issue #40](goal-implementation-evidence.md). AC-07.1/2 → TC-20; AC-07.3 → TC-21; AC-07.4 → TC-55; AC-07.5 → TC-22; AC-07.6/8 → TC-53; AC-07.7 → TC-54; AC-07.9 → TC-60; AC-07.10 → TC-74; AC-07.11 → TC-78. `server/test/goal.test.js` covers the API/database cases; `server/test/goal-rules.test.js` adds rule units; `client/test/goals.spec.js` covers TC-60 and Goal TC-47/48 at both widths. TC-08's independent discovery now includes both `/api/goals` methods and their implicit HEAD protection. Goal rule coverage is local evidence for NFR-08; this is not a claim of CI coverage or completion of the later BR-01 to BR-07 rules.
 
+## v3.2 tests (ADR 0114)
+
+Issue #256. One row per test that `v3.2` adds or changes, for the AC in `docs/features.md`, "v3.2 acceptance criteria". Fixtures as F-11 section 10 (A with goal W, "Water", Count, glasses, 1 to 12, target 8; goal S, "Sleep", Time, 0 to 720, target 420; `D` is today). Every row is **Planned (v3.2)**: nothing is written yet. "A" and "B" are the two build Issues in `docs/v32/build-issues.md`. A test whose AC names an open question (OQ-n, ADR 0114) waits for its answer.
+
+| Test | AC | New or changed | Planned test | Level | Status | Issue |
+|---|---|---|---|---|---|---|
+| TC-113 | AC-11.6 | changed | W has 10 on `D`: press "+1 glass" twice. Expected: each press stores one entry of 1 at once (12 / 8 ✓); the button is then disabled with "(day maximum reached)"; no − / + or Done exists | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-114 | AC-11.7 | changed | S on `D`: no bar; "Add" (or "Other amount") opens the amount field; 45 is stored | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-115 | AC-11.8 | changed | As TC-115, each amount typed after opening "Other amount" (or "Add"); the range hint shows | Browser and API | Planned (v3.2) | #256 spec; build in A |
+| TC-116 | AC-11.9 | changed | Phone: type 3 in "Other amount", press Escape: "Discard …?"; after a one-tap save the box closes at once | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-117 | AC-11.10, AC-12.3 | changed | Runs on `D-1` instead of `D` (W met, S empty): save 420 on S; the day turns from ½ to ✓ without a reload. On `D` the same save changes only "x of y met" | Browser | Planned (v3.2) | #256 spec; build in B |
+| TC-130 | AC-11.13, AC-08.17 | changed | As TC-130, with the Sprint 1 goals-page checks (TC-32, TC-59, TC-61, TC-86, goals and entries TC-47/TC-48) reached on the goal page; the goals page has no entry list or record form | Browser | Planned (v3.2) | #256 spec; build in B |
+| TC-179 | AC-11.14, AC-13.9 | changed | As TC-179; W's entry row in the box has the value and "Edit" only, no "Delete" | Browser (phone) | Planned (v3.2) | #256 spec; build in A |
+| TC-149 | AC-13.8 | changed | On the goal page: Edit, change to 20 (rejected), then 4; Edit, "Delete entry", "Keep entry"; Edit, "Delete entry", confirm; reload | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-150 | AC-13.9 | changed | As TC-150 in the day box and panel, Delete reached through Edit | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-151 | AC-13.10 | changed | As TC-151 with the Edit entry dialog and its Delete question, keyboard only | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-158, TC-159 | AC-14.9 | changed | The change-target steps start from the goal page's "Daily target" row (OQ-3) | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-173 to TC-175 | AC-17.8 | changed | The reminder steps start from the goal page's "Reminder" row (OQ-3) | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-42 | AC-16.7 | changed | Goals page: the running goal's card shows "1 day" with the flame and "Best 3"; the ended goal no current streak; its card opens the goal page with the streak card | Browser | Planned (v3.2) | #256 spec; build in B |
+| TC-49 | AC-12.6 | changed | As TC-49; today's box has no sign and its name says "today" and "x of y met" | Browser and markup review | Planned (v3.2) | #256 spec; build in B |
+| TC-180 | AC-11.15, AC-11.21 | changed | As TC-180, with "+1 glass" and "Other amount" in place of the + button and the amount box; the day shades are unchanged | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-124 | AC-12.6 | kept | The API's live state for today, as now (OQ-5) | API | Planned (v3.2) | #256 spec; build in B |
+| TC-185 | AC-01.11 | new | Type a password, press "Show", read the box type and `aria-pressed`, press "Hide", log in | Browser | Planned (v3.2) | #256 spec; build in B |
+| TC-186 | AC-07.15 | new | Unit: the icon chosen for each listed name and for an unknown name (first letter). Browser: W's icon on the goals page, goal page and day card is hidden from screen readers | Unit and browser | Planned (v3.2) | #256 spec; build in B |
+| TC-187 | AC-09.7, AC-09.11 | new | A goal with 16 of 22 days met, and a goal not yet started: the goal page shows "Days met 16 of 22" and "Met rate 73 %"; the second "0 of 0" and "0 %" | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-188 | AC-09.12 | new | Goals page at 375 px and 1280 px with W met today, S below target and a goal with nothing today: header, today's totals, 12 days each with a sign or word, "N of 12 days met", streak and best; a card opens its goal page | Browser | Planned (v3.2) | #256 spec; build in B |
+| TC-189 | AC-09.13 | new | Read `GET /api/goals` as A (fields of AC-09.12, computed from entries), as B, the Manager and anonymous. Only if Issue B adds fields | API | Planned (v3.2) | #256 spec; build in B |
+| TC-190 | AC-11.17 | new | Press "+1 glass": "Added 1 glass to Water" and Undo; press Undo: the entry is gone and "Removed 1 glass from Water" shows. Press again and wait 6 s: Undo is gone and the entry stays | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-191 | AC-11.18 | new | W at 5, 8 and 12 on `D` and at 5 on `D-1`; S at 400: read the line under each total and the header "x of y met" | Unit and browser | Planned (v3.2) | #256 spec; build in B |
+| TC-192 | AC-11.19 | new | At 375 px: the Today list under the calendar lists W and S with their buttons; "+1 glass" saves; a row opens today's sheet. At 600 px and 1280 px: no Today list | Browser | Planned (v3.2) | #256 spec; build in B |
+| TC-193 | AC-11.20 | new | Read the panel heading, List days, entry groups, a goal's period and entry button names: no text matches `\d{4}-\d{2}-\d{2}` | Browser | Planned (v3.2) | #256 spec; build in B |
+| TC-194 | AC-11.21 | new | Load each page and list its requests: the two Inter files come from the app's origin and no request goes to another host; the body font is Inter; with reduced motion no element has an animation or transition longer than 0 | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-195 | AC-12.6 | new | W met and S empty on `D` and `D-1`: `D-1` shows ½; `D` shows no colour and no sign and "1 of 2 met"; the same in the List | Browser | Planned (v3.2) | #256 spec; build in B |
+| TC-196 | AC-16.10 | new | One goal each for the five message cases and current 0, 1 and above best: read the flame state, the numbers, the bar's value and the line | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-197 | AC-16.11, AC-08.17 | new | Goal page at 375 px and 1280 px: the order of the layers, the entry groups (five days, then "Show earlier days"); an ended goal shows "This goal has ended." and still offers Edit; a reload keeps the page | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-198 | AC-08.22 | new | "Add for another day": save 3 on `D-2`; try `D+1` and a day before the start (API messages); Cancel returns with nothing stored | Browser | Planned (v3.2) | #256 spec; build in A |
+
 ## NFR -> Feature -> Verification -> Test
 
 | NFR | Feature or responsibility | Verification | Test ID | Verified in Sprint |
