@@ -15,23 +15,23 @@ Every feature is built, released and verified on `v3.0`: "verified" means every 
 
 | Feature | Sprint | Contract (Issue) | Build Issue and PR | Released in | On `v3.0` |
 |---|---|---|---|---|---|
-| F-01 Login, logout and session | 1 | `docs/sprints/sprint-1/` (#30) | #32, PR #34 | `v1.0`; NUL-username fix `v1.4` | complete, verified |
-| F-02 Role layout and endpoint protection | 1 | `docs/sprints/sprint-1/` (#30) | #32, PR #34 | `v1.0` | complete, verified |
-| F-03 Template creation and Manager list | 1; kind 2 | `docs/sprints/sprint-1/` (#30); kind #151 | #36, PR #37; kind #168, PR #173 | `v1.0`; kind `v2.0` | complete, verified |
-| F-04 Template edit | 1; kind 2 | `docs/sprints/sprint-1/` (#30); kind #151 | #53, PR #54; kind #168, PR #173 | `v1.0`; kind `v2.0` | complete, verified |
-| F-05 Template retire | 2 | `docs/sprints/sprint-2/F-05-template-retire.md` (#150) | #152, PR #179 | `v2.0` | complete, verified |
-| F-06 Participant template view and write refusal | 1 | `docs/sprints/sprint-1/` (#30) | #36, PR #37 | `v1.0` | complete, verified |
-| F-07 Goal creation | 1; Time target 2 | `docs/sprints/sprint-1/` (#28); kind #151 | #40, PR #41; kind #168, PR #173 | `v1.0`; TC-78 rule `v1.3`; Time target `v2.0` | complete, verified |
-| F-08 Daily entry recording | 1; Time value 2 | `docs/sprints/sprint-1/` (#28); kind #151 | #42, PR #43; several per day #140, PR #146; kind #168, PR #173 | `v1.0`; several per day `v1.5`; Time value `v2.0` | complete, verified |
-| F-09 Progress (days met) | 1 | `docs/sprints/sprint-1/` (#28) | #44, PR #51 | `v1.0` | complete, verified |
-| F-10 Participant data privacy | 1 | `docs/sprints/sprint-1/` (#28) | #44, PR #51 | `v1.0` | complete, verified |
-| F-11 Month calendar and side panel | 2 | `docs/sprints/sprint-2/F-11-month-calendar.md` (#151) | #155, PR #180; panel month #226, PR #228 | `v2.0`; panel month `v3.0` | complete, verified |
-| F-12 Calendar day colours | 2 | `docs/sprints/sprint-2/F-12-day-colours.md` (#151) | #156, PR #185 | `v2.0` | complete, verified |
-| F-13 Entry edit and delete | 2 | `docs/sprints/sprint-2/F-13-entry-edit-delete.md` (#150) | #154, PR #184; message cleared #225, PR #227 | `v2.0`; message cleared `v3.0` | complete, verified |
-| F-14 Goal change | 2 | `docs/sprints/sprint-2/F-14-goal-change.md` (#150) | #153, PR #176 | `v2.0` | complete, verified |
-| F-15 Calendar and List history | 2 | `docs/sprints/sprint-2/F-15-calendar-list.md` (#151) | #156, PR #185 | `v2.0` | complete, verified |
-| F-16 Streaks | 3 | `docs/sprints/sprint-3/F-16-streaks.md` (#157, OP-16.4 in #205) | #205, PR #206 | `v3.0` | complete, verified |
-| F-17 Stored reminder | 3 | `docs/sprints/sprint-3/F-17-stored-reminder.md` (#157) | #158, PR #183 | `v2.1` | complete, verified |
+| F-01 Login, logout and session | 1 | App. D, p. {{page:d-f01}} (#30) | #32, PR #34 | `v1.0`; NUL-username fix `v1.4` | complete, verified |
+| F-02 Role layout and endpoint protection | 1 | App. D, p. {{page:d-f02}} (#30) | #32, PR #34 | `v1.0` | complete, verified |
+| F-03 Template creation and Manager list | 1; kind 2 | App. D, p. {{page:d-f03}} (#30; kind #151) | #36, PR #37; kind #168, PR #173 | `v1.0`; kind `v2.0` | complete, verified |
+| F-04 Template edit | 1; kind 2 | App. D, p. {{page:d-f04}} (#30; kind #151) | #53, PR #54; kind #168, PR #173 | `v1.0`; kind `v2.0` | complete, verified |
+| F-05 Template retire | 2 | App. D, p. {{page:d-f05}} (#150) | #152, PR #179 | `v2.0` | complete, verified |
+| F-06 Participant template view and write refusal | 1 | App. D, p. {{page:d-f06}} (#30) | #36, PR #37 | `v1.0` | complete, verified |
+| F-07 Goal creation | 1; Time target 2 | App. D, p. {{page:d-f07}} (#28; kind #151) | #40, PR #41; kind #168, PR #173 | `v1.0`; TC-78 rule `v1.3`; Time target `v2.0` | complete, verified |
+| F-08 Daily entry recording | 1; Time value 2 | App. D, p. {{page:d-f08}} (#28; kind #151) | #42, PR #43; several per day #140, PR #146; kind #168, PR #173 | `v1.0`; several per day `v1.5`; Time value `v2.0` | complete, verified |
+| F-09 Progress (days met) | 1 | App. D, p. {{page:d-f09}} (#28) | #44, PR #51 | `v1.0` | complete, verified |
+| F-10 Participant data privacy | 1 | App. D, p. {{page:d-f10}} (#28) | #44, PR #51 | `v1.0` | complete, verified |
+| F-11 Month calendar and side panel | 2 | App. D, p. {{page:d-f11}} (#151) | #155, PR #180; panel month #226, PR #228 | `v2.0`; panel month `v3.0` | complete, verified |
+| F-12 Calendar day colours | 2 | App. D, p. {{page:d-f12}} (#151) | #156, PR #185 | `v2.0` | complete, verified |
+| F-13 Entry edit and delete | 2 | App. D, p. {{page:d-f13}} (#150) | #154, PR #184; message cleared #225, PR #227 | `v2.0`; message cleared `v3.0` | complete, verified |
+| F-14 Goal change | 2 | App. D, p. {{page:d-f14}} (#150) | #153, PR #176 | `v2.0` | complete, verified |
+| F-15 Calendar and List history | 2 | App. D, p. {{page:d-f15}} (#151) | #156, PR #185 | `v2.0` | complete, verified |
+| F-16 Streaks | 3 | App. D, p. {{page:d-f16}} (#157; OP-16.4 in #205) | #205, PR #206 | `v3.0` | complete, verified |
+| F-17 Stored reminder | 3 | App. D, p. {{page:d-f17}} (#157) | #158, PR #183 | `v2.1` | complete, verified |
 
 <!-- v3.1: if v3.1 is submitted, add the calm style (#233, PR #237) to F-11 and the other screens, and change the version in the column heads. -->
 

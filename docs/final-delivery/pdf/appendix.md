@@ -24,75 +24,75 @@ The final data, access and deployment design. The two diagrams are drawn from th
 
 Each contract is included as it is on `v3.0`; Issue #238 changed none of them. Sprint 1 also has the system checks AC-SYS.1 to AC-SYS.5 for the NFR (Sprint 1 README).
 
-### Sprint 1 contracts and system checks
+### Sprint 1 contracts and system checks {#d-s1}
 
 <!-- include: docs/sprints/sprint-1/README.md -->
 
-### F-01 Login, logout and session (Sprint 1)
+### F-01 Login, logout and session (Sprint 1) {#d-f01}
 
 <!-- include: docs/sprints/sprint-1/F-01-login.md -->
 
-### F-02 Role layout and endpoint protection (Sprint 1)
+### F-02 Role layout and endpoint protection (Sprint 1) {#d-f02}
 
 <!-- include: docs/sprints/sprint-1/F-02-roles.md -->
 
-### F-03 Template creation and Manager list (Sprint 1)
+### F-03 Template creation and Manager list (Sprint 1) {#d-f03}
 
 <!-- include: docs/sprints/sprint-1/F-03-template-create.md -->
 
-### F-04 Template edit (Sprint 1)
+### F-04 Template edit (Sprint 1) {#d-f04}
 
 <!-- include: docs/sprints/sprint-1/F-04-template-edit.md -->
 
-### F-06 Participant template view and write refusal (Sprint 1)
+### F-06 Participant template view and write refusal (Sprint 1) {#d-f06}
 
 <!-- include: docs/sprints/sprint-1/F-06-template-view.md -->
 
-### F-07 Goal creation (Sprint 1)
+### F-07 Goal creation (Sprint 1) {#d-f07}
 
 <!-- include: docs/sprints/sprint-1/F-07-goal.md -->
 
-### F-08 Daily entry recording (Sprint 1)
+### F-08 Daily entry recording (Sprint 1) {#d-f08}
 
 <!-- include: docs/sprints/sprint-1/F-08-entry.md -->
 
-### F-09 Progress (days met) (Sprint 1)
+### F-09 Progress (days met) (Sprint 1) {#d-f09}
 
 <!-- include: docs/sprints/sprint-1/F-09-progress.md -->
 
-### F-10 Participant data privacy (Sprint 1)
+### F-10 Participant data privacy (Sprint 1) {#d-f10}
 
 <!-- include: docs/sprints/sprint-1/F-10-privacy.md -->
 
-### F-05 Template retire (Sprint 2)
+### F-05 Template retire (Sprint 2) {#d-f05}
 
 <!-- include: docs/sprints/sprint-2/F-05-template-retire.md -->
 
-### F-11 Month calendar and side panel (Sprint 2)
+### F-11 Month calendar and side panel (Sprint 2) {#d-f11}
 
 <!-- include: docs/sprints/sprint-2/F-11-month-calendar.md -->
 
-### F-12 Calendar day colours (Sprint 2)
+### F-12 Calendar day colours (Sprint 2) {#d-f12}
 
 <!-- include: docs/sprints/sprint-2/F-12-day-colours.md -->
 
-### F-13 Entry edit and delete (Sprint 2)
+### F-13 Entry edit and delete (Sprint 2) {#d-f13}
 
 <!-- include: docs/sprints/sprint-2/F-13-entry-edit-delete.md -->
 
-### F-14 Goal change (Sprint 2)
+### F-14 Goal change (Sprint 2) {#d-f14}
 
 <!-- include: docs/sprints/sprint-2/F-14-goal-change.md -->
 
-### F-15 Calendar and List history (Sprint 2)
+### F-15 Calendar and List history (Sprint 2) {#d-f15}
 
 <!-- include: docs/sprints/sprint-2/F-15-calendar-list.md -->
 
-### F-16 Streaks (Sprint 3)
+### F-16 Streaks (Sprint 3) {#d-f16}
 
 <!-- include: docs/sprints/sprint-3/F-16-streaks.md -->
 
-### F-17 Stored reminder (Sprint 3)
+### F-17 Stored reminder (Sprint 3) {#d-f17}
 
 <!-- include: docs/sprints/sprint-3/F-17-stored-reminder.md -->
 
