@@ -22,7 +22,7 @@ browser  12 skipped
          148 passed (2.2m)
 ```
 
-The browser suite also ran on the machine of projectnewy (Windows 11, Chrome) on the head of PR #248, `bea0ed8`, whose `client/` is the same as in `v3.1`: 148 passed, 12 skipped, 2.3 min. The server suite ran again on Windows in CI (D.2, page {{page:d-2}}).
+The browser suite also ran on the machine of projectnewy on the head of PR #248, `bea0ed8`, whose `client/` is the same as in `v3.1`: 148 passed, 12 skipped (as written in the review of #248). The server suite ran again on Windows in CI (D.2, page {{page:d-2}}).
 
 **The 12 skipped tests.** Every browser test runs at two widths; 12 tests are written for one width, and each has a `test.skip(...)` for the other (12 conditions in 4 files of `client/test/`). The same test runs at its own width and passes there. No server test is skipped, and no test uses `.only`.
 
@@ -183,7 +183,7 @@ All saved data was still there after the `v3.1` deployment: the templates, goals
 | `participant1` | 12 templates, 8 goals, 20 entries | 12 templates, 8 goals, 20 entries | identical |
 | `participant2` | 12 templates, 4 goals, 6 entries | 12 templates, 4 goals, 6 entries | identical |
 
-**What the deploy did in between:** the deploy run built a new image, ran the migration job (no new migration) and started revision `habit-tracker-00012-94q` in place of `habit-tracker-00011-7wz` (D.7, page {{page:d-7}}). The data is stored in the Cloud SQL database `habit-tracker-pg`, not in the container, and an on-demand backup (`before-v3.1-release`) was taken at 00:46:16.
+**What the deploy did in between:** the deploy run built a new image, ran the migration job (no new migration) and started revision `habit-tracker-00012-94q` in place of `habit-tracker-00011-7wz` (D.7, page {{page:d-7}}). The data is stored in the database `habit_tracker` of the Cloud SQL instance `habit-tracker-pg`, not in the container, and an on-demand backup (`before-v3.1-release`) was taken at 00:46:16.
 
 **Method.** The same script signed in as each account (projectnewy typed the passwords) and read the templates, the goals and each goal's entries through the API, and took a screenshot of the page. It reads every goal of the account and the entries the API returns for each goal. Test data created later by the post-deployment checks (D.7, page {{page:d-7}}) is not in these files.
 
@@ -242,20 +242,20 @@ The `v3.1` release (tag on `1a49afc`) changed no setup file since `v3.0`: nothin
 
 ## D.10 Product Definition of Done review {#d-10}
 
-Seven of the eight Definition of Done items are met on `v3.1`; one, independent acceptance, is not met yet because the UAT of Issue #234 has not been run. The items restate the Product Definition of Done of Sprint 1 (`docs/sprints/sprint-1/README.md`, "Product Definition of Done") and add independent acceptance and deployment, as FD §3.4 asks. Each row names the page of its evidence.
+Five of the eight Definition of Done items are met on `v3.1`; two are met in part (item 2: the coverage check TC-51; item 8: the human-check cells of the AI-use files); one, independent acceptance, is not met yet because the UAT of Issue #234 has not been run. The items restate the Product Definition of Done of Sprint 1 (`docs/sprints/sprint-1/README.md`, "Product Definition of Done") and add independent acceptance and deployment, as FD §3.4 asks. Each row names the page of its evidence.
 
 | # | DoD item | Verdict | Evidence |
 |---|---|---|---|
 | 1 | The required behaviour is implemented on `main` | **Met** | `v3.1` is `main` at `1a49afc`; the features F-01 to F-17 are in the completion table, A.1, page {{page:a-1}}; approved changes and work not complete, C.3, page {{page:c-3}}; 15 checks on the deployed app, D.7, page {{page:d-7}} |
-| 2 | The planned verification was executed | **Met** for the automated tests; the independent UAT is item 5 | server 168 of 168 and browser 148 passed, 12 skipped, on the final commit, D.1, page {{page:d-1}}; CI runs, D.2, page {{page:d-2}}; results matrix, C.1, page {{page:c-1}} |
+| 2 | The planned verification was executed | **Met in part**: the automated tests are met; TC-51 (NFR-08 coverage) was last run on `v2.1` and `docs/traceability.md` still marks it Open, its run on `v3.1` is to be recorded by PR #246 (not merged when this was written); the independent UAT is item 5 | server 168 of 168 and browser 148 passed, 12 skipped, on the final commit, D.1, page {{page:d-1}}; CI runs, D.2, page {{page:d-2}}; results matrix, C.1, page {{page:c-1}} |
 | 3 | The tests are meaningful and pass | **Met** | no failed test and no required test disabled; the 12 skipped are width conditions that run at the other width, D.1; two test excerpts, D.3, page {{page:d-3}}; red before green, B.4, page {{page:b-4}} |
-| 4 | Review and integration are complete | **Met** | each change has its Issue, branch and a PR reviewed by the other student; the release PR #241 has two approvals and `main` is tagged `v3.1`; release and history table, B.1, page {{page:b-1}}; Issue and PR chains, B.2 and B.5, pages {{page:b-2}} and {{page:b-5}} |
+| 4 | Review and integration are complete | **Met** | each change has its Issue, branch and a PR reviewed by the other student; the release PR #241 was approved by projectnewy on `ca7ccb4` and again on the final head `1151a6b`, and `main` is tagged `v3.1`; release and history table, B.1, page {{page:b-1}}; Issue and PR chains, B.2 and B.5, pages {{page:b-2}} and {{page:b-5}} |
 | 5 | Independent acceptance | **Not met yet** | the Lab 6 cases UAT-01 to UAT-04 are to be run on `v3.1` by a tester who is not a developer (Issue #234); D.5, page {{page:d-5}}, has the result when it exists |
 | 6 | Deployment through the pipeline and durable data | **Met** | `deploy.yml` run, revision and 15 checks, D.7, page {{page:d-7}}; data identical before and after the deploy, D.8, page {{page:d-8}} |
 | 7 | Setup, configuration and documents are current | **Met** | clean clone in 40 s, D.9, page {{page:d-9}} and D.4, page {{page:d-4}}; no secret in Git; final documents, C.4, page {{page:c-4}} |
-| 8 | Incomplete work and AI use are declared | **Met** | limitations, debt, open defects and blockers, D.11, page {{page:d-11}}; AI-use declaration, B.7, page {{page:b-7}} |
+| 8 | Incomplete work and AI use are declared | **Met in part**: the lists are declared; the human-check cells of the last AI-use files are still open | limitations, debt, open defects and blockers, D.11, page {{page:d-11}}; AI-use declaration, B.7, page {{page:b-7}} |
 
-Two things behind the verdicts: the "Human check" column of some per-Issue AI-use files (`docs/ai-use/`) for the last days of work is still being filled in by the students, and D.5 is empty until the UAT is run.
+Two things behind the verdicts: item 8 is met in full once the "Human check" column of the per-Issue AI-use files (`docs/ai-use/`) for the last days of work is filled in by the students, and D.5 is empty until the UAT is run.
 
 ## D.11 Known defects, limitations, technical debt and blockers {#d-11}
 
@@ -272,6 +272,7 @@ No defect Issue and no blocker is open on `v3.1`. This is the one list of limita
 | The behaviour changes of the UI proposal are not built: a today summary card, quick check-in buttons, a goals page of cards | none for the requirements | separate Issue after the final delivery, if wanted |
 | On a phone the Manager's template list is a card per template without Kind, Unit and Range labels; its table roles were checked in Chromium only ([ADR 0113](https://github.com/phittayanan/habit-tracker/blob/staging/docs/adr/0113-button-roles-and-whole-words.md)) | a screen reader in another browser may read it differently | check with another browser and a screen reader |
 | A template or a goal cannot be deleted in the app | the test templates and goals made by the checks stay in the demo accounts (for example `PD-v30 Count`, `PD-v31 Count`) | say so in the demo; remove them only by a tested SQL run by a human (ADR 0059) |
+| NFR-08 asks for a coverage report from CI and CI produces none; TC-51 is a local run, last on `v2.1` (Open in `docs/traceability.md`) | an unmet requirement: the 80% line-coverage target of the rule code has no CI number | add the CI report and re-run TC-51 on `v3.1` (PR #246 records the re-run); not done before the final delivery |
 | Failed-login limiting is excluded (OP-01.11) | repeated password guesses are not slowed down | not planned for this course project |
 
 **Not checked on the deployed app:** keyboard-only use; the reminder on `v3.1` (checked on `v2.1`); concurrent requests; a restart of the service or of the database; a restore from the backup; some cross-account API requests; the Manager's template list of Issue #247 (checked in CI and in a screen review, not by the deployed script).
@@ -282,10 +283,8 @@ No defect Issue and no blocker is open on `v3.1`. This is the one list of limita
 |---|---|---|
 | A rollback does not undo a migration | going back to an older tag keeps newer tables | fix forward; take a backup before each release (done for `v3.1`: `before-v3.1-release`) |
 | `server-tests-windows` is a required check on `staging` only; on `main` only `test-and-docker` is required | a Windows failure alone would not block a release PR | read its result on each release PR (`success` on #241) |
-| CI does not produce the NFR-08 coverage report | the 80% line-coverage target of the rule code has no CI number | add the report after the final delivery |
 | Some date tests depend on the clock; TC-158 and TC-159 failed once across midnight (#242, fixed in #243) | a flaky run near 00:00 Asia/Bangkok | the opt-in test clock of ADR 0108 is the way to pin a date |
-| The release step "sync `main` into `staging`" was skipped once and the release PR could not merge (v3.1 record section 2) | a few minutes lost | keep step 6.2.2 of `deployment.md` as the first release step |
 
 **Open defects:** none as a GitHub Issue (D.6, page {{page:d-6}}). The Deliverable 2 register names three items without an Issue: CR-16, CR-17 and CR-18, with their state, in D.6.
 
-**Blockers:** none. Work not yet done when this PDF was written, and not a blocker of the product: the independent UAT of Issue #234 (D.5) and the demonstration video (Part E).
+**Blockers:** none. Work not yet done when this PDF was written, and not a blocker of the product: the independent UAT of Issue #234 (D.5), the demonstration video (Part E), the regression QA of Issue #253 and the entries behind "N entries ›" of Issue #236 (undecided).
