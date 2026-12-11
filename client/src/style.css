@@ -205,3 +205,30 @@ table.manager td, table.manager th { padding: 10px 8px; border-bottom: 1px solid
 .goal-card .entry-row:has(.entry-edit), .goal-card .entry-row:has(.error) { flex-wrap: wrap; }
 .goal-card > button { width: 100%; background: var(--green-soft); border-color: var(--green-soft); color: #1f5a40; font-weight: 700; }
 .goal-card > button:hover { background: #d3e8db; }
+
+/* Button roles (ADR 0113, Issue #247): on the template and goal forms Save is the main button, filled green;
+   Cancel and any other link-button in a form's actions is the secondary one, white with a border, never green. */
+.template-form .form-actions button[type=submit], .goal-form .form-actions button[type=submit] { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+.template-form .form-actions button[type=submit]:hover, .goal-form .form-actions button[type=submit]:hover { background: #276a4d; }
+.template-form .form-actions button[type=submit]:disabled, .goal-form .form-actions button[type=submit]:disabled { background: #ece8df; border-color: var(--line); color: #5e5a52; }
+.form-actions a.button { justify-content: center; background: var(--card); border-color: var(--line); color: var(--ink); font-weight: 400; }
+.form-actions a.button:hover { background: var(--green-soft); }
+
+/* Manager template list (ADR 0113): no word broken inside a cell, and Edit and Retire on one line each, side by side. */
+table.manager th:last-child, table.manager td:last-child { width: 11rem; }
+table.manager .row-actions { display: flex; gap: 8px; }
+table.manager .row-actions button { white-space: nowrap; }
+/* On a phone each template is a card: the name on its own line, then kind, unit, range and state, then Edit and Retire.
+   The table, row, header and cell roles stay; the header row is kept for screen readers and hidden from view. */
+@media (max-width: 599.98px) {
+  table.manager, table.manager tbody { display: block; }
+  table.manager thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  table.manager tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 14px 16px; border-bottom: 1px solid #eee8dc; }
+  table.manager tbody tr:last-child { border-bottom: 0; }
+  table.manager td { display: block; padding: 0; border: 0; overflow-wrap: break-word; min-width: 0; max-width: 100%; }
+  table.manager td:first-child { flex-basis: 100%; font-weight: 700; }
+  table.manager td:not(:first-child):not(:last-child) { color: var(--muted); }
+  table.manager td:last-child { flex-basis: 100%; width: auto; }
+  table.manager td:last-child:empty { display: none; }
+  table.manager .row-actions { margin-top: 6px; }
+}
