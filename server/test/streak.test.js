@@ -83,9 +83,15 @@ test('TC-163: list and detail fields; null for an ended goal; 401, 403 and 404 i
   assert.equal((await request(app).get('/api/goals').set('Cookie', cookies.manager)).status, 403);
   assert.equal((await request(app).get('/api/goals')).status, 401);
 
-  // Section 7: the detail is the list item plus bestStreak.
-  assert.deepEqual((await detail(running.id).expect(200)).body, { goal: { ...runningItem, bestStreak: 2 } });
-  assert.deepEqual((await detail(ended.id).expect(200)).body, { goal: { ...endedItem, bestStreak: 2 } });
+  // AC-09.13: the list item also carries bestStreak, todayTotal and the 12-day history; the detail does not carry the last two.
+  assert.equal(runningItem.bestStreak, 2);
+  assert.equal(endedItem.bestStreak, 2);
+  const { todayTotal: runningToday, history: runningHistory, ...runningDetail } = runningItem;
+  const { todayTotal: endedToday, history: endedHistory, ...endedDetail } = endedItem;
+  assert.deepEqual([runningToday, runningHistory.length, endedToday, endedHistory.length], [0, 12, 0, 12]);
+  // Section 7: the detail is the list item (without todayTotal and history) plus bestStreak.
+  assert.deepEqual((await detail(running.id).expect(200)).body, { goal: { ...runningDetail, bestStreak: 2 } });
+  assert.deepEqual((await detail(ended.id).expect(200)).body, { goal: { ...endedDetail, bestStreak: 2 } });
 
   const notFound = { error: { code: 'GOAL_NOT_FOUND', message: 'Goal not found.' } };
   assert.deepEqual((await detail(running.id, cookies.b).expect(404)).body, notFound);

@@ -60,7 +60,8 @@ test('TC-20: exact shape, stripped ownership, real process restart, own-only new
   try {
     const listed = await request(restarted.url).get('/api/goals').set('Cookie', cookies.a).expect(200);
     assert.deepEqual(listed.body.goals.map(g => g.id), [second.body.goal.id, goal.id]);
-    assert.deepEqual(listed.body.goals[1], { ...goal, progress: { daysMet: 0, daysSoFar: 1 }, currentStreak: 0 }); // F-09 adds progress, F-16 currentStreak
+    assert.deepEqual(listed.body.goals[1], { ...goal, progress: { daysMet: 0, daysSoFar: 1 }, currentStreak: 0, bestStreak: 0, todayTotal: 0,
+      history: Array.from({ length: 12 }, (_, i) => ({ date: day(i - 11), total: 0, met: i === 11 ? false : null })) }); // F-09 adds progress, F-16 currentStreak, AC-09.13 bestStreak, todayTotal, history
   } finally { restarted.child.kill('SIGTERM'); await once(restarted.child, 'exit'); }
 });
 

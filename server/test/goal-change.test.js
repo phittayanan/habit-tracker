@@ -65,7 +65,7 @@ test('TC-152: change to 5 then 6 keeps one version for today, old days keep 8, a
   const shown = await listed(w.id);
   assert.equal(shown.dailyTarget, 6);
   assert.deepEqual(shown.progress, { daysMet: 1, daysSoFar: 11 }, 'D-2 (7 < 8) not met, D (7 >= 6) met');
-  assert.deepEqual(Object.keys(shown).sort(), ['currentStreak', 'dailyTarget', 'endDate', 'id', 'progress', 'reminder', 'startDate', 'state', 'template', 'templateId'], 'GET keeps its shape, plus reminder (F-17) and currentStreak (F-16)');
+  assert.deepEqual(Object.keys(shown).sort(), ['bestStreak', 'currentStreak', 'dailyTarget', 'endDate', 'history', 'id', 'progress', 'reminder', 'startDate', 'state', 'template', 'templateId', 'todayTotal'], 'GET keeps its shape, plus reminder (F-17), currentStreak (F-16) and bestStreak, todayTotal, history (AC-09.13)');
   const child = spawn(process.execPath, [fileURLToPath(new URL('./goal-process.js', import.meta.url))], { env: process.env, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] });
   try {
     const [{ port }] = await Promise.race([once(child, 'message'), once(child, 'exit').then(() => { throw new Error('App exited before startup'); })]);
