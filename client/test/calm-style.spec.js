@@ -103,6 +103,7 @@ test('TC-179 (phone): the Participant menu is at the bottom; the day box is a bo
   await sheet.evaluate(el => { el.scrollTop = el.scrollHeight; });
   expect(await sheet.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
   await expect(close).toBeInViewport();
+  expect(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await close.click();
 
   for (const link of ['Goals', 'Templates']) {
@@ -118,6 +119,19 @@ test('TC-179 (phone): the Participant menu is at the bottom; the day box is a bo
   const top = await menu(page).boundingBox();
   expect(top.y).toBeLessThan(height / 2);
   expect(await fits(page)).toBe(true);
+});
+
+test('TC-180 (phone): ✕ and a bottom-menu link show a focus outline with enough contrast', async ({ page }) => {
+  test.skip(!phone(), 'the desktop part is the next test');
+  await login(page);
+  await colourTools(page);
+  await page.keyboard.press('Tab');
+  await menu(page).getByRole('link', { name: 'Goals', exact: true }).focus();
+  expect(await focusContrast(page)).toBeGreaterThanOrEqual(3);
+  const sheet = await openToday(page);
+  await page.keyboard.press('Tab');
+  await sheet.getByRole('button', { name: 'Close', exact: true }).focus();
+  expect(await focusContrast(page)).toBeGreaterThanOrEqual(3);
 });
 
 test('TC-180: the goal card shows a progress ring with the bar values; focus outlines and the primary button have enough contrast; day shades differ', async ({ page }) => {
@@ -140,14 +154,24 @@ test('TC-180: the goal card shows a progress ring with the bar values; focus out
   const panel = box(page, day(0));
   await expect(panel).toBeVisible();
   const water = panel.getByRole('progressbar', { name: 'Water progress', exact: true });
+  await expect(water).toHaveAttribute('aria-valuemin', '0');
   await expect(water).toHaveAttribute('aria-valuenow', '3');
   await expect(water).toHaveAttribute('aria-valuemax', '8');
-  expect(await water.evaluate(el => el.tagName.toLowerCase() === 'svg' || el.querySelector('svg circle') !== null)).toBe(true);
+  // The ring is drawn to 3 of 8 = 37.5 of 100 (full at the target, ADR 0112).
+  expect(await water.evaluate(el => el.querySelector('svg circle[stroke-dasharray]')?.getAttribute('stroke-dasharray'))).toBe('37.5 100');
 
   await page.keyboard.press('Tab');
-  for (const target of [dayButton(page, day(0)), panel.getByRole('button', { name: '+ Check in Water', exact: true }), menu(page).getByRole('link', { name: 'Goals', exact: true })]) {
+  const focusable = [dayButton(page, day(0)), page.getByRole('button', { name: 'Previous month', exact: true }), page.getByRole('button', { name: 'List', exact: true }),
+    panel.getByRole('button', { name: '+ Check in Water', exact: true }), menu(page).getByRole('link', { name: 'Goals', exact: true })];
+  for (const target of focusable) {
     await target.focus();
-    expect(await focusContrast(page)).toBeGreaterThanOrEqual(3);
+    expect(await focusContrast(page), await target.evaluate(el => el.textContent)).toBeGreaterThanOrEqual(3);
+  }
+  await panel.getByRole('button', { name: '+ Check in Water', exact: true }).focus();
+  await page.keyboard.press('Enter'); // by keyboard, so focus stays visible
+  for (const target of [panel.getByRole('button', { name: /more$/ }), panel.getByLabel('Other amount')]) {
+    await target.focus();
+    expect(await focusContrast(page), await target.evaluate(el => el.outerHTML.slice(0, 60))).toBeGreaterThanOrEqual(3);
   }
 
   if (early) {
