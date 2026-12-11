@@ -14,7 +14,42 @@ To fill: one or two summary lines: final test counts on the `v3.0` commit, UAT r
 
 ## D.3 Two test excerpts {#d-3}
 
-> To fill: two short actual test excerpts with setup, assertions and execution result: one domain or cross-feature rule (for example a streak or day-total test) and one access restriction. Source: `server/test/`, `client/test/`, run on `v3.0`. Fill: after the final release, `from v3.0` (the rule excerpt can use F-16 after F-16).
+One domain rule and one access restriction passed on the `v3.0` commit `08c283f`, where the server suite ran 168 tests with 168 passed, 0 failed and 0 skipped ([deploy run 48810579290](https://github.com/phittayanan/habit-tracker/actions/runs/48810579290)).
+
+**Domain rule: current and best streak (F-16, BR-13).** Source: `server/test/streak-rules.test.js` at `v3.0`, TC-41 (cases a and c shown).
+
+```js
+const goal = { startDate: '2026-11-01', endDate: '2026-11-30', dailyTarget: 30 };
+const today = '2026-11-10';
+const met = ['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-05', '2026-11-06', '2026-11-08', '2026-11-09'];
+const entries = [...met.map(entryDate => ({ entryDate, value: 30 })), { entryDate: '2026-11-04', value: 29.99 }];
+// (a) nothing today: today does not end the run, so current is the run ending yesterday.
+assert.deepEqual(computeStreaks(goal, entries, today), { current: 2, best: 3 });
+// (c) 30 today meets the target, so today is counted.
+assert.deepEqual(computeStreaks(goal, [...entries, { entryDate: today, value: 30 }], today), { current: 3, best: 3 });
+```
+
+```
+✔ TC-41: current and best streak with today not met, below target and met; a miss yesterday (1.31208ms)
+```
+
+**Access restriction: goals and entries belong to Participants (F-10, BR-10).** Source: `server/test/privacy.test.js` at `v3.0`, TC-34. The setup creates two Participants, one Manager, one goal and one entry of Participant A.
+
+```js
+const before = await snapshot();                     // every goal and entry row
+for (const [method, path, body] of calls) {          // GET and POST of goals and of A's entries
+  const anon = await request(app)[method](path).send(body);
+  assert.equal(anon.status, 401); assert.equal(anon.body.error.code, 'UNAUTHENTICATED');
+  const mgr = await request(app)[method](path).set('Cookie', cookies.manager).send(body);
+  assert.equal(mgr.status, 403); assert.equal(mgr.body.error.code, 'FORBIDDEN');
+  assert.equal(JSON.stringify(mgr.body).includes(String(a.username)), false);
+}
+assert.equal(await snapshot(), before);              // nothing stored or changed
+```
+
+```
+✔ TC-34: Manager 403 and anonymous 401 on every goal and entry endpoint, nothing stored (73.505247ms)
+```
 
 ## D.4 Integration and system checks {#d-4}
 
@@ -26,7 +61,22 @@ To fill: one or two summary lines: final test counts on the `v3.0` commit, UAT r
 
 ## D.6 Defect register {#d-6}
 
-> To fill: every known defect: ID, severity, affected behaviour, status, fix version and re-test version, and any blocker. Source: GitHub Issues labelled as defects, Lab 6 findings, the release records (for example OBS-1). Fill: after the final release, `from v3.0`.
+Nine defects found in the product or its tests are fixed and released; one test defect is open. No open product defect is recorded. Read on 2026-12-12 from GitHub Issues and the Lab 6 records. Severity is shown only where it was recorded at triage.
+
+| ID | Severity | Affected behaviour | Status | Fix version | Re-test (version, result) |
+|---|---|---|---|---|---|
+| [#74](https://github.com/phittayanan/habit-tracker/issues/74) | not recorded | Goal daily target could be below the template minimum (F-07) | Fixed | `v1.3` | TC-78 in the `v3.0` server run, passed |
+| [#79](https://github.com/phittayanan/habit-tracker/issues/79) | not recorded | Each deploy overwrote edited demo templates (seed) | Fixed | `v1.3` | TC-76 in the `v3.0` server run, passed |
+| [#126](https://github.com/phittayanan/habit-tracker/issues/126) | minor | NUL character in the login username returned 500 (F-01) | Fixed in [#128](https://github.com/phittayanan/habit-tracker/issues/128) | `v1.4` | partner tester on `v1.4`, PASS (2026-11-26) |
+| [#127](https://github.com/phittayanan/habit-tracker/issues/127) | minor | NUL character in a template name or unit returned 500 (F-03, F-04) | Fixed | `v1.4` | partner tester on `v1.4`, PASS (2026-11-26) |
+| [#192](https://github.com/phittayanan/habit-tracker/issues/192) | test defect | TC-07 could log in before the logout finished | Fixed | `v2.1` | TC-07 in the `v3.0` browser run, passed |
+| [#211](https://github.com/phittayanan/habit-tracker/issues/211) | test defect | TC-36 failed on days 2 to 5 of a month | Fixed | `v3.0` | TC-36 in the `v3.0` browser run, passed |
+| [#213](https://github.com/phittayanan/habit-tracker/issues/213) | test defect | TC-150 failed on the 2nd of a month | Fixed | `v3.0` | TC-150 in the `v3.0` browser run, passed |
+| [#225](https://github.com/phittayanan/habit-tracker/issues/225) (OBS-1, UX-04) | not recorded | A refused-entry message stayed after the value was fixed (F-11, F-13) | Fixed | `v3.0` | TC-177 passed; deployed check J-4 passed |
+| [#226](https://github.com/phittayanan/habit-tracker/issues/226) (UX-09) | not recorded | The side panel kept a day of another month (F-11) | Fixed | `v3.0` | TC-178 passed; deployed check UX-09 passed |
+| TC-159 at midnight (no Issue yet) | test defect | TC-159 (goal change) can fail when the run crosses 00:00 Asia/Bangkok, because its fixture dates are set before midnight | Open | none | seen once on 2026-12-12 in [run 48830645866](https://github.com/phittayanan/habit-tracker/actions/runs/48830645866); the second attempt passed |
+
+No blocker is open. Usability points that are not requirement failures are listed with the known limitations in D.11. Findings that this team reported about the partner's product are not defects of this product and are not listed. The deployed script check for OBS-1 stopped on a wrong expectation of the script; its captures show the message gone ([v3.0 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.0-release.md), section 4).
 
 ## D.7 Deployment through the pipeline {#d-7}
 
@@ -38,7 +88,49 @@ To fill: one or two summary lines: final test counts on the `v3.0` commit, UAT r
 
 ## D.9 Reproducible setup summary {#d-9}
 
-> To fill: dependencies, environment variable names with example values, Docker, build, run and test commands, database migration and seed, deployment procedure; synthetic data only; safe test accounts come from the local seed procedure or the private course handoff, never with a real password or secret in the PDF or Git. Source: `README.md`, `.env.example`, `docker-compose.yml`, `deploy/`, `docs/labs/lab-05/deployment.md`. Fill: now; re-check against `v3.0` after the final release.
+A fresh clone of `v3.0` ran with Docker Compose and accepted a sign-in after 48 seconds on Windows 11 with Docker 29.8.1, with generated seed passwords (TC-50, 2026-12-11; script-run, base images possibly already present). All data is synthetic, and no real password or secret is in this PDF or in Git.
+
+| Item | Value |
+|---|---|
+| Stack | React and Vite client; Node.js, Express and Prisma server; PostgreSQL 16 |
+| Prerequisite, Docker way | Docker running; ports 3000 and 5173 free |
+| Prerequisite, native way | Node.js 22.16 or newer (the images use Node.js 24), npm, a local PostgreSQL 16 with two databases |
+| Safe test accounts | `manager1`, `participant1`, `participant2`, created by the seed with passwords that you choose locally |
+
+| Variable (`server/.env`) | Example value | Use |
+|---|---|---|
+| `DATABASE_URL` | `postgresql://YOUR_LOCAL_ROLE@localhost:5432/habit_tracker` | application database |
+| `TEST_DATABASE_URL` | `postgresql://YOUR_LOCAL_ROLE@localhost:5432/habit_tracker_test` | tests only; a separate disposable database |
+| `PORT` | `3000` | server port |
+| `NODE_ENV` | `development` | `production` makes the session cookie Secure |
+| `SEED_MANAGER_PASSWORD` | `<set-a-private-manager-password>` | password of `manager1` |
+| `SEED_PARTICIPANT_PASSWORD` | `<set-a-private-participant-password>` | password of both Participants |
+| `SEED_DEMO_DATA` | `true` (optional) | adds three synthetic templates |
+
+**Docker Compose** (from the repository root; database migration and seed run in the `migrate` service):
+
+```sh
+cp server/.env.example server/.env      # then set the two SEED_* passwords
+docker compose up --build -d
+docker compose ps -a                    # migrate must show Exited (0)
+curl --fail http://localhost:3000/api/health
+curl --fail http://localhost:3000/api/ready
+```
+
+Open `http://localhost:5173` (nginx) or `http://localhost:3000`. `docker compose down` stops the stack and keeps the data.
+
+**Native build, run and test**:
+
+| Step | Command | Folder |
+|---|---|---|
+| Install | `npm ci` | `client/`, then `server/` |
+| Build | `npm run build` | `client/`, then `server/` |
+| Generate, migrate, seed | `npm run prisma:generate`, `npm run prisma:migrate`, `npm run prisma:seed` | `server/` |
+| Run | `npm start` | `server/` |
+| Server tests | `npm test` (test database migrated, client built) | `server/` |
+| Browser tests | `npx playwright install chromium`, then `npm test` | `client/`, after the server tests |
+
+**Deployment**: a release PR from `staging` into `main`, approved by the other student, starts `.github/workflows/deploy.yml`: it runs the CI job again, builds and pushes the image, runs the migration job, updates the Cloud Run service and runs a smoke test. The commit is tagged only after the run and the running revision are checked. Rollback is the same workflow run by hand with an earlier image tag; it does not undo a migration. Source: `README.md`, `server/.env.example`, `docker-compose.yml`, `docs/labs/lab-05/deployment.md` sections 3, 6 and 7, [v3.0 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.0-release.md) section 5.
 
 ## D.10 Product Definition of Done review {#d-10}
 
