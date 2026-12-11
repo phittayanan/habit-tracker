@@ -284,6 +284,7 @@ Names from the "Tested by" and "Verification" columns of the SRS. At `v3.0` (202
 | TC-173 | Set, change and remove a reminder on the goals page | Browser |
 | TC-174 | An ended goal's reminder | Browser |
 | TC-175 | Reminder by keyboard at both widths | Browser |
+| TC-176 | Current streak on the first day of a month: the calendar and the goals list agree, for today only | API |
 | TC-177 | Rejection message goes on a change or discard | Browser |
 | TC-178 | Desktop panel and a month without the chosen day | Browser |
 | TC-179 | Phone menu at the bottom and the box as a bottom sheet | Browser |
