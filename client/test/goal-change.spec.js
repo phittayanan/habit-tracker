@@ -17,7 +17,15 @@ async function makeGoal(name, unit, max, target, start, end, kind = 'COUNT') {
   await db.goalTarget.create({ data: { goalId: goal.id, effectiveFrom: asDate(start), dailyTarget: target } });
   return goal;
 }
-test.beforeEach(async () => {
+// The fixtures are dated from today and the change applies from the day it is saved, so both must fall on one Bangkok
+// day (Issue #242). A test ends within its timeout: with less than that left before 00:00 (UTC+7, no summer time),
+// wait for the new day first.
+test.beforeEach(async ({}, testInfo) => {
+  const left = 86400000 - (Date.now() + 7 * 3600000) % 86400000;
+  if (left < testInfo.timeout) {
+    testInfo.setTimeout(testInfo.timeout + left + 1000);
+    await new Promise(resolve => setTimeout(resolve, left + 1000));
+  }
   await db.entry.deleteMany(); await db.goal.deleteMany(); await db.template.deleteMany(); await db.session.deleteMany(); await db.user.deleteMany();
   const passwordHash = await bcrypt.hash(password, 10);
   manager = await db.user.create({ data: { username: 'manager1', displayName: 'Manager One', role: 'MANAGER', passwordHash } });
