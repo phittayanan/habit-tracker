@@ -62,7 +62,7 @@ Issue #161. One row per requirement: requirement → feature → sprint → AC (
 | No outside user test on `v2.0`, `v2.1` or `v3.0` | all Sprint 2 and Sprint 3 AC | Open | Lab 6 UAT cases re-run on the final release (FD §3.4): #234, owner projectnewy, planned 2026-12-12 after 17:30 |
 | Checks not run on the deployed app (keyboard-only, cross-account writes, concurrency) | NFR-03, NFR-06 | Automated suites only | [v2.0 record](deliverable-2/v2.0-release.md) and [v2.1 record](deliverable-2/v2.1-release.md), section 5 each |
 | OBS-1: a rejected-entry message stays on a calendar card after the draft is discarded (`v2.0`) | F-11 | Closed by #225 (TC-177, ADR 0110), in `v3.0` | plan row "OBS-1", [readiness-and-plan.md](deliverable-2/readiness-and-plan.md) section 3 |
-| TC-75 to TC-77 have no requirement ID (Lab 5 technical checks); TC-79 and TC-80 are defined nowhere (TC-80 was renamed TC-75) | none | Known, kept | none |
+| TC-75 to TC-77 have no requirement ID (Lab 5 technical checks); TC-79, TC-80, TC-91 to TC-109 and TC-132 to TC-139 are not used (TC-80 was renamed TC-75; TC-132 to TC-139 are the unused end of the block reserved in ADR 0072) | none | Known, kept | none |
 
 ## BR -> FR
 

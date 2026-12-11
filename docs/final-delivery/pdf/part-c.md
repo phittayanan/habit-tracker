@@ -106,7 +106,7 @@ Seventeen approved changes before Deliverable 2 and two after it changed contrac
 | Checks not run on the deployed app: keyboard-only use, data after a restart, cross-account writes, concurrency | NFR-03, NFR-06 | Automated suites only | Covered by the CI suites on `v3.0`; D.7 and D.8 |
 | TC-50 was run by a script on a machine with Docker installed | NFR-07, TC-50 | Passed | The 48 s holds no reading or typing time; the 15-minute target leaves the margin (D.9) |
 | TC-49 and TC-167 are reviews made on earlier commits | NFR-06, FR-16, FR-21 | Passed on `v2.0` and `v2.1` | Their automated parts passed on `v3.0`; no review was repeated |
-| TC-75 to TC-77 have no requirement ID; TC-79 and TC-80 are defined nowhere | none | Known, kept | Lab 5 technical checks; TC-80 was renamed TC-75 |
+| TC-75 to TC-77 have no requirement ID. 29 numbers in the TC range are not used: TC-79, TC-80, TC-91 to TC-109 and TC-132 to TC-139 | none | Known, kept | TC-75 to TC-77 are Lab 5 technical checks; TC-80 was renamed TC-75; TC-132 to TC-139 are the unused end of the block TC-110 to TC-139 reserved in ADR 0072. No test, contract or requirement uses any of the 29 (`git grep -w`, 12 Dec) |
 
 **Closed since Deliverable 2:** F-16 streaks built and released (FR-20, BR-13); OBS-1 fixed (#225); TC-50 repeated on the final release.
 
