@@ -1,16 +1,34 @@
-/* Calm style (ADR 0112): cream ground, white rounded cards, one green accent, system fonts, light mode only. */
-:root { --cream: #f6f3ec; --card: #fff; --ink: #1d2a24; --muted: #56625a; --line: #ddd6c8; --green: #2f7d5b; --green-soft: #e2efe7; --shadow: 0 4px 14px rgb(60 50 30 / 0.08); color-scheme: light; }
+/* v3.2 look (ADR 0114 item 10): the tokens of docs/v32/design/tokens.css, Inter from the app itself, short motion. Calm style of ADR 0112 below keeps its names as aliases of the tokens. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-latin-400.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-latin-600.woff2') format('woff2'); }
+/* Design tokens of option A (prototype). Inter 400/600 is served from /fonts (SIL Open Font License 1.1). */
+:root{
+  --ground:#f5f2ea;--surface:#fff;--well:#f9f7f2;
+  --ink:#17231d;--ink-2:#4c5850;--ink-3:#5f6a63;
+  --accent:#2a6b4f;--accent-strong:#1e5640;--accent-soft:#e3eee7;--accent-wash:#f1f6f2;
+  --track:#e9e4d9;--ui-line:#8a8170;--hair:#ebe6dc;
+  --danger:#a3271a;--danger-strong:#86200f;--danger-soft:#fbe9e6;
+  --day-met:#cfe8d4;--day-part:#f6e7a8;--day-miss:#f3c4c4;--day-none:#e6e6e6;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-display:var(--font);
+  --r-sm:10px;--r-md:14px;--r-lg:20px;
+  --e1:0 0 0 1px rgba(23,35,29,.06),0 1px 2px rgba(23,35,29,.05),0 2px 8px rgba(23,35,29,.03);
+  --e2:0 0 0 1px rgba(23,35,29,.06),0 4px 12px rgba(23,35,29,.06),0 16px 40px rgba(23,35,29,.07);
+  --e3:0 -1px 0 rgba(23,35,29,.06),0 -12px 48px rgba(23,35,29,.18);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+:root { --cream: var(--ground); --card: var(--surface); --muted: var(--ink-2); --line: #ddd6c8; --green: var(--accent); --green-soft: var(--accent-soft); --shadow: var(--e1); color-scheme: light; }
 * { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--cream); }
+body { margin: 0; font: 16px/1.5 var(--font); color: var(--ink); background: var(--cream); }
 button, input, select { font: inherit; }
-button, input, select, nav a, a.button { min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); padding: 8px 14px; }
-input, select { border-color: #a99f8c; }
+button, input, select, nav a, a.button { min-height: 44px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); color: var(--ink); padding: 8px 14px; transition: box-shadow 0.15s var(--ease); }
+input, select { border-color: var(--ui-line); }
 button { cursor: pointer; }
 button:hover, nav a:hover { background: var(--green-soft); }
 button:disabled { cursor: wait; background: #ece8df; color: #5e5a52; }
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, td:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 a.button { display: inline-flex; align-items: center; text-decoration: none; width: fit-content; background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
-a.button:hover { background: #276a4d; }
+a.button:hover { background: var(--accent-strong); }
 h1, p { margin: 0 0 12px; }
 h1 { font-size: 26px; line-height: 1.25; font-weight: 750; letter-spacing: -0.01em; }
 a { color: var(--green); }
@@ -19,7 +37,7 @@ a { color: var(--green); }
 .login label { display: grid; gap: 6px; margin-bottom: 16px; }
 .login input { width: 100%; }
 .login button { width: 100%; background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
-.login button:hover { background: #276a4d; }
+.login button:hover { background: var(--accent-strong); }
 .login button:disabled { background: #ece8df; color: #4a463f; }
 .error { border: 1px solid #c9877b; background: #fde8e4; color: #6e1f12; border-radius: 12px; padding: 12px; margin: 0 0 20px; font-weight: 600; overflow-wrap: anywhere; }
 .loading { font-size: 14px; margin-top: 12px; min-height: 24px; }
@@ -169,10 +187,10 @@ button.day:disabled { cursor: default; background: transparent; color: #8f887b; 
 .typed button { justify-self: start; }
 
 /* F-12 day colours (prototype shades, ADR 0063; kept by ADR 0112) and the F-15 Calendar / List switch (Issue #156). */
-button.day.state-ALL_MET, .state-chip.state-ALL_MET { background: #cfe8d4; }
-button.day.state-SOME_MET, .state-chip.state-SOME_MET { background: #f6e7a8; }
-button.day.state-NONE_MET, .state-chip.state-NONE_MET { background: #f3c4c4; }
-button.day.state-NOTHING, .state-chip.state-NOTHING { background: #e6e6e6; }
+button.day.state-ALL_MET, .state-chip.state-ALL_MET { background: var(--day-met); }
+button.day.state-SOME_MET, .state-chip.state-SOME_MET { background: var(--day-part); }
+button.day.state-NONE_MET, .state-chip.state-NONE_MET { background: var(--day-miss); }
+button.day.state-NOTHING, .state-chip.state-NOTHING { background: var(--day-none); }
 .state-chip { display: inline-block; border: 0; border-radius: 999px; padding: 3px 12px; font-weight: 700; font-size: 14px; }
 .legend { font-size: 14px; margin: 10px 0 0; color: var(--muted); }
 .calendar-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
@@ -209,7 +227,7 @@ table.manager td, table.manager th { padding: 10px 8px; border-bottom: 1px solid
 /* Button roles (ADR 0113, Issue #247): on the template and goal forms Save is the main button, filled green;
    Cancel and any other link-button in a form's actions is the secondary one, white with a border, never green. */
 .template-form .form-actions button[type=submit], .goal-form .form-actions button[type=submit] { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
-.template-form .form-actions button[type=submit]:hover, .goal-form .form-actions button[type=submit]:hover { background: #276a4d; }
+.template-form .form-actions button[type=submit]:hover, .goal-form .form-actions button[type=submit]:hover { background: var(--accent-strong); }
 .template-form .form-actions button[type=submit]:disabled, .goal-form .form-actions button[type=submit]:disabled { background: #ece8df; border-color: var(--line); color: #5e5a52; }
 .form-actions a.button { justify-content: center; background: var(--card); border-color: var(--line); color: var(--ink); font-weight: 400; }
 .form-actions a.button:hover { background: var(--green-soft); }
@@ -235,3 +253,5 @@ table.manager .row-actions button { white-space: nowrap; }
   table.manager td:last-child:empty { flex-basis: 0; }
   table.manager .row-actions { margin-top: 6px; }
 }
+/* Reduced motion (AC-11.21): nothing moves or fades. */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
