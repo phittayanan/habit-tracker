@@ -1,28 +1,34 @@
+/* Calm style (ADR 0112): cream ground, white rounded cards, one green accent, system fonts, light mode only. */
+:root { --cream: #f6f3ec; --card: #fff; --ink: #1d2a24; --muted: #56625a; --line: #ddd6c8; --green: #2f7d5b; --green-soft: #e2efe7; --shadow: 0 4px 14px rgb(60 50 30 / 0.08); color-scheme: light; }
 * { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #222; background: #fff; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--cream); }
 button, input, select { font: inherit; }
-button, input, select, nav a, a.button { min-height: 44px; border: 1px solid #777; border-radius: 3px; background: #fff; color: #222; padding: 8px 12px; }
+button, input, select, nav a, a.button { min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); padding: 8px 14px; }
+input, select { border-color: #a99f8c; }
 button { cursor: pointer; }
-button:hover, nav a:hover { background: #e5e5e5; }
-button:disabled { cursor: wait; background: #ddd; color: #555; }
-button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, td:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
-a.button { display: inline-flex; align-items: center; text-decoration: none; width: fit-content; }
+button:hover, nav a:hover { background: var(--green-soft); }
+button:disabled { cursor: wait; background: #ece8df; color: #5e5a52; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, td:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+a.button { display: inline-flex; align-items: center; text-decoration: none; width: fit-content; background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+a.button:hover { background: #276a4d; }
 h1, p { margin: 0 0 12px; }
-h1 { font-size: 24px; line-height: 1.3; font-weight: 600; }
+h1 { font-size: 26px; line-height: 1.25; font-weight: 750; letter-spacing: -0.01em; }
+a { color: var(--green); }
 .login { min-height: 440px; display: flex; padding: 48px; align-items: center; justify-content: center; }
-.login form { width: 100%; max-width: 352px; min-width: 0; }
+.login form { width: 100%; max-width: 352px; min-width: 0; background: var(--card); border-radius: 22px; padding: 28px; box-shadow: var(--shadow); }
 .login label { display: grid; gap: 6px; margin-bottom: 16px; }
 .login input { width: 100%; }
-.login button { width: 100%; background: #333; color: #fff; }
-.login button:disabled { background: #ddd; color: #444; }
-.error { border: 2px solid #555; background: #eee; padding: 12px; margin: 0 0 20px; font-weight: 600; overflow-wrap: anywhere; }
+.login button { width: 100%; background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+.login button:hover { background: #276a4d; }
+.login button:disabled { background: #ece8df; color: #4a463f; }
+.error { border: 1px solid #c9877b; background: #fde8e4; color: #6e1f12; border-radius: 12px; padding: 12px; margin: 0 0 20px; font-weight: 600; overflow-wrap: anywhere; }
 .loading { font-size: 14px; margin-top: 12px; min-height: 24px; }
-.topbar { display: flex; gap: 24px; align-items: center; padding: 16px 24px; border-bottom: 1px solid #aaa; flex-wrap: wrap; }
-.identity { margin-right: auto; min-width: 0; overflow-wrap: anywhere; }
+.topbar { display: flex; gap: 24px; align-items: center; padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.identity { margin-right: auto; min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
 .topbar nav { display: flex; gap: 8px; flex-wrap: wrap; }
-nav a { display: inline-flex; align-items: center; text-decoration: none; }
-nav a[aria-current=page] { font-weight: 700; border-bottom: 3px solid #333; }
-.shell { padding: 40px 24px; min-height: 350px; min-width: 0; }
+nav a { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); border-color: transparent; background: transparent; }
+nav a[aria-current=page] { font-weight: 700; color: var(--green); background: var(--green-soft); }
+.shell { padding: 32px 24px; min-height: 350px; min-width: 0; max-width: 1180px; margin: 0 auto; }
 .toolbar { margin: 0 0 16px; }
 .template-form { display: grid; gap: 16px; max-width: 352px; }
 .template-form label { display: grid; gap: 6px; }
@@ -33,14 +39,21 @@ th, td { padding: 8px 4px; text-align: left; vertical-align: middle; overflow-wr
 th { font-weight: 600; }
 table.manager th:last-child, table.manager td:last-child { width: 5.5rem; }
 .row-actions { display: grid; gap: 8px; }
-.retire-dialog { width: min(352px, calc(100% - 32px)); border: 1px solid #777; border-radius: 3px; padding: 24px; overflow-wrap: anywhere; }
+.retire-dialog { width: min(352px, calc(100% - 32px)); border: 0; border-radius: 20px; box-shadow: var(--shadow); padding: 24px; overflow-wrap: anywhere; }
 .retire-dialog::backdrop { background: rgb(0 0 0 / 0.4); }
 @media (max-width: 600px) {
   .login { padding: 32px 20px; min-height: 410px; }
   .topbar { padding: 16px; gap: 12px; }
   .identity { flex-basis: 60%; }
   .topbar nav { order: 3; flex-basis: 100%; }
-  .shell { padding: 28px 20px; }
+  .shell { padding: 24px 16px; }
+}
+/* Participant on a phone, below 600 px as in calendar.jsx (min-width: 600px is desktop): the role menu is a bar fixed at the bottom (ADR 0112). */
+@media (max-width: 599.98px) {
+  .topbar.with-tabs nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; gap: 0; flex-wrap: nowrap; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgb(60 50 30 / 0.06); }
+  .topbar.with-tabs nav a { flex: 1 1 0; justify-content: center; font-size: 14px; }
+  .shell.with-tabs { padding-bottom: 96px; }
+  html:has(.shell.with-tabs) { scroll-padding-bottom: 96px; }
 }
 
 .goal-form { display: grid; gap: 16px; max-width: 352px; }
@@ -54,10 +67,11 @@ table.manager th:last-child, table.manager td:last-child { width: 5.5rem; }
 .target-form .time-hint { margin: -4px 0 0; }
 .time-hint:empty { display: none; }
 .goal-list { list-style: none; margin: 0; padding: 0; }
-.goal-list li { margin-bottom: 24px; overflow-wrap: anywhere; }
+.goal-list > li { margin-bottom: 16px; overflow-wrap: anywhere; background: var(--card); border-radius: 20px; padding: 16px 18px; box-shadow: var(--shadow); }
+.goal-list li li { box-shadow: none; padding: 0; border-radius: 0; margin-bottom: 4px; }
 .goal-list h2 { font-size: 20px; margin: 0 0 8px; }
 .goal-list p { margin: 0 0 4px; }
-.goal-detail { overflow-wrap: anywhere; }
+.goal-detail { overflow-wrap: anywhere; background: var(--card); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); }
 .goal-detail p { margin: 0 0 4px; }
 .entry-form { display: grid; gap: 12px; max-width: 352px; margin-top: 12px; }
 .entry-form label { display: grid; gap: 6px; }
@@ -76,7 +90,7 @@ table.manager th:last-child, table.manager td:last-child { width: 5.5rem; }
 .entry-list li { margin-bottom: 4px; }
 .entry-list ul { list-style: none; margin: 0; padding: 0; }
 .entry-list .day-total { margin: 0 0 8px; font-weight: 600; }
-.build { color: #555; font-size: 0.8125rem; margin: 8px 0 0; }
+.build { color: var(--muted); font-size: 0.8125rem; margin: 8px 0 0; }
 .topbar .build { margin: 0; }
 
 /* F-11 month calendar and day box (Issue #155). */
@@ -87,32 +101,49 @@ table.manager th:last-child, table.manager td:last-child { width: 5.5rem; }
 .month-bar button { min-width: 44px; font-size: 20px; line-height: 1; }
 table.month th { text-align: center; font-size: 14px; padding: 4px 0; }
 table.month td { padding: 2px; }
-button.day { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 2px 0; line-height: 1.25; }
-button.day[aria-current=date] { outline: 2px solid #222; outline-offset: -4px; font-weight: 700; }
+table.month { border-collapse: separate; border-spacing: 0; }
+table.month th { color: var(--muted); }
+button.day { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 2px 0; line-height: 1.25; border-radius: 12px; border-color: transparent; font-weight: 600; box-shadow: 0 1px 0 var(--line); }
+button.day[aria-current=date] { outline: 2px solid var(--green); outline-offset: -4px; font-weight: 700; }
 /* The chosen day keeps its colour and gets a thick border (ADR 0105); the outline of today stays inside it. */
 button.day.chosen { border: 3px solid #222; }
 button.day.chosen[aria-current=date] { outline-offset: -6px; }
-button.day[aria-current=date]:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
-button.day:disabled { cursor: default; background: #fff; color: #999; border-color: #ccc; }
+button.day[aria-current=date]:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+button.day:disabled { cursor: default; background: transparent; color: #8f887b; border-color: transparent; box-shadow: none; }
 .day-panel, .day-box { min-width: 0; overflow-wrap: anywhere; }
-.day-panel h2, .day-box h2 { font-size: 20px; margin: 0; }
-.today-note { color: #555; margin: 0 0 12px; }
-.backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+.day-panel { background: var(--card); border-radius: 22px; padding: 20px; box-shadow: var(--shadow); }
+.day-panel h2, .day-box h2 { font-size: 22px; margin: 0; }
+.today-note { color: var(--muted); margin: 0 0 12px; }
+.backdrop { position: fixed; inset: 0; background: rgb(29 42 36 / 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
 .backdrop.top { z-index: 20; }
-.day-box { position: relative; background: #fff; border-radius: 6px; padding: 20px 16px; width: 100%; max-width: 420px; max-height: calc(100vh - 32px); overflow-y: auto; }
-.day-box .close { position: absolute; top: 8px; right: 8px; min-width: 44px; }
-.day-box h2 { padding-right: 52px; }
-.ask { background: #fff; border-radius: 6px; padding: 20px; max-width: 352px; width: 100%; }
+/* Phone day box: a sheet from the bottom, at most 85 % high, scrolling inside, ✕ kept at its top (ADR 0112). */
+.backdrop:not(.top) { align-items: flex-end; padding: 0; }
+.day-box { position: relative; background: var(--cream); border-radius: 24px 24px 0 0; padding: 12px 16px 24px; width: 100%; max-height: 85vh; max-height: 85dvh; overflow-y: auto; animation: sheet-up 0.22s ease-out; }
+.day-box .close { position: sticky; top: 0; z-index: 1; display: block; margin: 0 0 -44px auto; min-width: 44px; background: var(--card); border-radius: 999px; }
+.day-box h2 { padding-right: 52px; padding-top: 8px; }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .day-box { animation: none; } }
+.ask { background: var(--card); border-radius: 20px; padding: 20px; max-width: 352px; width: 100%; }
 .ask p { font-weight: 600; }
 .ask-actions, .check-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .goal-cards { list-style: none; margin: 0; padding: 0; }
-.goal-card { border: 1px solid #aaa; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
-.goal-card h3 { font-size: 18px; margin: 0 0 4px; }
+.goal-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; background: var(--card); border-radius: 20px; padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
+.goal-card > * { grid-column: 1; }
+/* Only the heading lines sit beside the ring; entries and inputs after it use the full card width (ADR 0112: inputs unchanged). */
+.goal-card > .progress-ring ~ * { grid-column: 1 / -1; }
+.day-panel .goal-card { border: 1px solid var(--line); box-shadow: none; }
+.goal-card h3 { font-size: 18px; margin: 0 0 2px; }
+.goal-total { font-size: 17px; font-weight: 700; }
 .goal-card p { margin: 0 0 6px; }
-.met { font-weight: 700; }
-.progress { height: 8px; background: #e5e5e5; border-radius: 4px; overflow: hidden; margin: 0 0 8px; }
-.progress span { display: block; height: 100%; background: #333; }
-.entries { color: #444; list-style: none; margin: 0 0 6px; padding: 0; }
+.met { font-weight: 700; color: var(--green); }
+/* Progress ring on the calendar goal card (ADR 0112). */
+.goal-card > .progress-ring { grid-column: 2; grid-row: 1 / span 3; align-self: start; position: relative; width: 64px; height: 64px; }
+.progress-ring svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+.progress-ring circle { fill: none; stroke-width: 6; }
+.progress-ring .track { stroke: var(--green-soft); }
+.progress-ring .value { stroke: var(--green); stroke-linecap: round; }
+.progress-ring span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.entries { color: var(--muted); list-style: none; margin: 0 0 6px; padding: 0; }
 /* F-13 (#154): each entry with Edit and Delete, on the goals page and in the day box. */
 .entry-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; }
 .entry-row .entry-text, .entry-row .entry-value { min-width: 0; overflow-wrap: anywhere; }
@@ -125,32 +156,82 @@ button.day:disabled { cursor: default; background: #fff; color: #999; border-col
 .counter { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .counter > button[aria-label] { min-width: 44px; font-size: 20px; line-height: 1; }
 .counter output, .adding output { font-weight: 700; min-width: 3ch; }
-.time-bar { position: relative; display: flex; height: 44px; border: 1px solid #777; border-radius: 3px; cursor: pointer; }
-.time-bar:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
-.segment { flex: 1 1 0; min-width: 0; border-right: 1px solid #ddd; }
-.segment.logged { background: #333; }
-.segment.adding { background: #8ab4f8; }
+.time-bar { position: relative; display: flex; height: 44px; border: 1px solid #a99f8c; border-radius: 10px; overflow: hidden; cursor: pointer; background: var(--card); }
+.time-bar:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.segment { flex: 1 1 0; min-width: 0; border-right: 1px solid #ece6da; }
+.segment.logged { background: var(--green); }
+.segment.adding { background: #9fd3b5; }
 .target-mark { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; background: #c00; }
 .typed { display: grid; gap: 8px; }
 .typed label { display: grid; gap: 6px; }
 .typed input { width: 100%; min-width: 0; }
-.typed fieldset { border: 1px solid #aaa; border-radius: 3px; display: grid; gap: 8px; margin: 0; padding: 8px 12px 12px; }
+.typed fieldset { border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 8px; margin: 0; padding: 8px 12px 12px; }
 .typed button { justify-self: start; }
 
-/* F-12 day colours (prototype shades, ADR 0063) and the F-15 Calendar / List switch (Issue #156). */
+/* F-12 day colours (prototype shades, ADR 0063; kept by ADR 0112) and the F-15 Calendar / List switch (Issue #156). */
 button.day.state-ALL_MET, .state-chip.state-ALL_MET { background: #cfe8d4; }
 button.day.state-SOME_MET, .state-chip.state-SOME_MET { background: #f6e7a8; }
 button.day.state-NONE_MET, .state-chip.state-NONE_MET { background: #f3c4c4; }
 button.day.state-NOTHING, .state-chip.state-NOTHING { background: #e6e6e6; }
-.state-chip { display: inline-block; border: 1px solid #777; border-radius: 999px; padding: 2px 10px; }
-.legend { font-size: 14px; margin: 8px 0 0; }
+.state-chip { display: inline-block; border: 0; border-radius: 999px; padding: 3px 12px; font-weight: 700; font-size: 14px; }
+.legend { font-size: 14px; margin: 10px 0 0; color: var(--muted); }
 .calendar-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .view-switch { display: flex; }
 .view-switch button { border-radius: 0; }
+.view-switch button:first-child { border-radius: 12px 0 0 12px; }
+.view-switch button:last-child { border-radius: 0 12px 12px 0; }
 .view-switch button + button { border-left: 0; }
-.view-switch button[aria-pressed=true] { background: #e5e5e5; font-weight: 700; }
+.view-switch button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; }
 .day-list { overflow-wrap: anywhere; }
-.day-list section { border-top: 1px solid #aaa; padding: 8px 0; }
+.day-list section { background: var(--card); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
 .day-list h3 { font-size: 16px; margin: 0 0 4px; }
 .day-list ul { list-style: none; margin: 0; padding: 0; }
 .day-list p { margin: 0; }
+
+/* Manager templates table as a card (ADR 0112). */
+table.manager { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
+table.manager th { background: #efeadf; }
+table.manager td, table.manager th { padding: 10px 8px; border-bottom: 1px solid #eee8dc; }
+
+/* Entry rows in the calendar goal card: the amount first, Edit and Delete as quiet text buttons (ADR 0112, look only). */
+.goal-card .entries { margin: 6px 0 8px; }
+.goal-card .entry-row { flex-wrap: nowrap; justify-content: space-between; margin: 0; padding: 2px 0; border-top: 1px solid #eee8dc; color: var(--ink); }
+.goal-card .entry-row:first-child { border-top: 0; }
+.goal-card .entry-row .entry-value { font-weight: 700; font-size: 17px; }
+.goal-card .entry-row .entry-actions { gap: 2px; flex-wrap: nowrap; }
+.goal-card .entry-actions button { border-color: transparent; background: transparent; color: var(--green); font-weight: 600; padding: 8px 10px; }
+.goal-card .entry-actions button + button { color: #a3271a; }
+.goal-card .entry-actions button:hover { background: var(--green-soft); }
+.goal-card .entry-row:has(.entry-edit), .goal-card .entry-row:has(.error) { flex-wrap: wrap; }
+.goal-card > button { width: 100%; background: var(--green-soft); border-color: var(--green-soft); color: #1f5a40; font-weight: 700; }
+.goal-card > button:hover { background: #d3e8db; }
+
+/* Button roles (ADR 0113, Issue #247): on the template and goal forms Save is the main button, filled green;
+   Cancel and any other link-button in a form's actions is the secondary one, white with a border, never green. */
+.template-form .form-actions button[type=submit], .goal-form .form-actions button[type=submit] { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+.template-form .form-actions button[type=submit]:hover, .goal-form .form-actions button[type=submit]:hover { background: #276a4d; }
+.template-form .form-actions button[type=submit]:disabled, .goal-form .form-actions button[type=submit]:disabled { background: #ece8df; border-color: var(--line); color: #5e5a52; }
+.form-actions a.button { justify-content: center; background: var(--card); border-color: var(--line); color: var(--ink); font-weight: 400; }
+.form-actions a.button:hover { background: var(--green-soft); }
+
+/* Manager template list (ADR 0113): no word broken inside a cell, and Edit and Retire on one line each, side by side. */
+/* Auto layout with break-word: a column is never narrower than its longest word; the actions column takes only what Edit and Retire need. */
+table.manager { table-layout: auto; }
+table.manager th, table.manager td { overflow-wrap: break-word; }
+table.manager th:last-child, table.manager td:last-child { width: 1%; white-space: nowrap; }
+table.manager .row-actions { display: flex; gap: 8px; }
+table.manager .row-actions button { white-space: nowrap; }
+/* On a phone each template is a card: the name on its own line, then kind, unit, range and state, then Edit and Retire.
+   The table, row, header and cell roles stay; the header row is kept for screen readers and hidden from view. */
+@media (max-width: 599.98px) {
+  table.manager, table.manager tbody { display: block; }
+  table.manager thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  table.manager tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 14px 16px; border-bottom: 1px solid #eee8dc; }
+  table.manager tbody tr:last-child { border-bottom: 0; }
+  table.manager td { display: block; padding: 0; border: 0; overflow-wrap: break-word; min-width: 0; max-width: 100%; }
+  table.manager td:first-child { flex-basis: 100%; font-weight: 700; }
+  table.manager td:not(:first-child):not(:last-child) { color: var(--muted); }
+  table.manager td:last-child { flex-basis: 100%; width: auto; }
+  table.manager td:last-child:empty { flex-basis: 0; }
+  table.manager .row-actions { margin-top: 6px; }
+}

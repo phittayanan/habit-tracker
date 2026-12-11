@@ -102,7 +102,7 @@ export function App({ extraPage }) {
   // F-16: any other /goals/<x> is a detail address; the server answers "Goal not found." for a bad id (OP-16.4).
   else if (/^\/goals\/(?!new\/?$)[^/]+\/?$/.test(path)) page = <GoalDetail key={path} id={path.split('/')[2]} navigate={navigate} onUnauthenticated={unauthenticated} />;
   return <>
-    <header className="topbar">
+    <header className={`topbar${user.role === 'MANAGER' ? '' : ' with-tabs'}`}>
       <div className="identity">{user.displayName}</div>
       <nav aria-label="Role menu">{menu.map(label => {
         const next = `/${label.toLowerCase()}`;
@@ -111,7 +111,7 @@ export function App({ extraPage }) {
       <span className="build">build {build}</span>
       <button type="button" onClick={logout} disabled={busy}>Log out</button>
     </header>
-    <main className="shell">
+    <main className={`shell${user.role === 'MANAGER' ? '' : ' with-tabs'}`}>
       {message && <p role="alert" className="error">{message}</p>}
       {page}
     </main>
