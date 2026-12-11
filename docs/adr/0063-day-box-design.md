@@ -2,6 +2,8 @@
 
 Status: decided by phittayanan on 2026-11-27 from the F-11 prototype (variants M and N), before [Issue #151](https://github.com/phittayanan/habit-tracker/issues/151); written into the F-11 contract in [Issue #151](https://github.com/phittayanan/habit-tracker/issues/151). To be agreed by projectnewy in the review of the #151 PR.
 
+Superseded in part by [ADR 0114](0114-v32-ui.md) (`v3.2`): item 3 (one-tap check-in instead of the Check in button with − / + and Done, or the bar).
+
 Items 1 and 2 are replaced by [ADR 0112](0112-calm-visual-style.md) (calm style; phone box as a bottom sheet) on 2026-12-11. Items 3 and 4 still hold.
 
 ## Decision

@@ -2,6 +2,8 @@
 
 Status: chosen by phittayanan on 2026-12-11 from a phone prototype (https://claude.ai/artifact/29BMWWyMxjmDjp2Bp1275j) after a style interview; Part A (look only) agreed by projectnewy in #talk on 2026-12-11 21:48. Built in [Issue #233](https://github.com/phittayanan/habit-tracker/issues/233). Implementation owner phittayanan, reviewer projectnewy. Replaces items 1 and 2 of ADR 0063.
 
+Superseded in part by [ADR 0114](0114-v32-ui.md) (`v3.2`): item 1's "no web font" (Inter is served from the app) and the Part B line of "Options considered" (built as `v3.2`).
+
 ## Context
 
 The app worked but looked like a wireframe. In the style interview phittayanan named the Participant on a phone as the main user, could not name a feel in words, and picked the "calm" sample of three (cream and green, rounded, soft cards) and then the prototype built from it. projectnewy agreed to the look (Part A) and not to the behaviour changes shown in the prototype (Part B).

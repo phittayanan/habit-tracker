@@ -2,6 +2,8 @@
 
 Status: chosen by phittayanan on 2026-11-27 in [Issue #151](https://github.com/phittayanan/habit-tracker/issues/151) (Q1, Q9, Q10). The Issue says both students decide this: agreed by projectnewy in the [review of d4c72cb](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087108343) of PR #167.
 
+Superseded in part by [ADR 0114](0114-v32-ui.md) (`v3.2`): item 5 (no counter or bar; one-tap check-in and the typed amount instead).
+
 ## Decision
 
 1. Each template has a kind, `COUNT` or `TIME`, chosen by the Manager on the template form. The default is `COUNT`.

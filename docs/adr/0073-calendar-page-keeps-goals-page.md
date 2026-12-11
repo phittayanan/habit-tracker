@@ -2,6 +2,8 @@
 
 Status: chosen by phittayanan on 2026-11-27 (R1), answering projectnewy's blocking finding 1 in the [review of d4c72cb](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087108343) of PR #167 ([Issue #151](https://github.com/phittayanan/habit-tracker/issues/151)). Point 4 chosen by phittayanan on 2026-11-27 (R4), answering projectnewy's blocking finding 1 in the [review of 2a4b0e5](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087213487); point 2's wording follows suggestion 2 of that review.
 
+Superseded in part by [ADR 0114](0114-v32-ui.md) (`v3.2`): points 2 and 4 (the entry list, day totals and record form move to the goal page; the goals page shows cards).
+
 ## Decision
 
 1. The month calendar (F-11) is a new page, `/calendar`, and the Participant's first page after login.

@@ -2,6 +2,8 @@
 
 Status: chosen by phittayanan on 2026-11-27 in [Issue #151](https://github.com/phittayanan/habit-tracker/issues/151) (Q7). To be agreed by projectnewy in the review of the #151 PR. Adds to ADR 0040, 0045 and 0046.
 
+Superseded in part by [ADR 0114](0114-v32-ui.md) (`v3.2`): today shows no colour until the day is over.
+
 ## Decision
 
 | Day | Colour | Sign |
