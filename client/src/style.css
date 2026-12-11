@@ -215,7 +215,10 @@ table.manager td, table.manager th { padding: 10px 8px; border-bottom: 1px solid
 .form-actions a.button:hover { background: var(--green-soft); }
 
 /* Manager template list (ADR 0113): no word broken inside a cell, and Edit and Retire on one line each, side by side. */
-table.manager th:last-child, table.manager td:last-child { width: 11rem; }
+/* Auto layout with break-word: a column is never narrower than its longest word; the actions column takes only what Edit and Retire need. */
+table.manager { table-layout: auto; }
+table.manager th, table.manager td { overflow-wrap: break-word; }
+table.manager th:last-child, table.manager td:last-child { width: 1%; white-space: nowrap; }
 table.manager .row-actions { display: flex; gap: 8px; }
 table.manager .row-actions button { white-space: nowrap; }
 /* On a phone each template is a card: the name on its own line, then kind, unit, range and state, then Edit and Retire.
@@ -229,6 +232,6 @@ table.manager .row-actions button { white-space: nowrap; }
   table.manager td:first-child { flex-basis: 100%; font-weight: 700; }
   table.manager td:not(:first-child):not(:last-child) { color: var(--muted); }
   table.manager td:last-child { flex-basis: 100%; width: auto; }
-  table.manager td:last-child:empty { display: none; }
+  table.manager td:last-child:empty { flex-basis: 0; }
   table.manager .row-actions { margin-top: 6px; }
 }
