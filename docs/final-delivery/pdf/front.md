@@ -43,9 +43,9 @@ Student IDs are never written in these files: for the submission build, set FD_I
 
 **Submission deadline:** 13 Dec 2026 23:59 (FD §4; LEB2 per Issue #209; re-read on LEB2 before submitting)
 
-**Submitted release:** To fill: tag `v3.0` (annotated), its commit and the release PR from `staging` into `main`. Source: `git show v3.0`, the release PR. Fill: after the final release, `from v3.0`. The submitted tag is never moved; later commits do not replace it (FD §4.2)
+**Submitted release:** tag `v3.0` (annotated, 11 Dec 2026 22:49), on merge commit `08c283f` of release PR #232 from `staging` into `main` (author projectnewy, approved and merged by phittayanan). The submitted tag is never moved; later commits do not replace it (FD §4.2) <!-- v3.1: tag, commit, date and release PR change if v3.1 is submitted -->
 
-**Deployed URL and version:** To fill: https://habit-tracker-rfi4eg2u4q-as.a.run.app, the page's build label and the Cloud Run revision. Source: the `v3.0` deploy run and release record. Fill: after the final release, `from v3.0`
+**Deployed URL and version:** https://habit-tracker-rfi4eg2u4q-as.a.run.app, page label `build 08c283f`, Cloud Run revision `habit-tracker-00011-7wz` serving 100% (deploy run 48810579290). The label and `/api/health` 200 were read live on 12 Dec 2026 00:06; the revision is from the deploy run log <!-- v3.1: label, revision and run change if v3.1 is submitted -->
 
 **Demonstration video:** To fill: YouTube link (anyone with the link can view) and its title; details in Part E, page {{page:e-1}}. Source: YouTube. Fill: after the video, `from v3.0`
 

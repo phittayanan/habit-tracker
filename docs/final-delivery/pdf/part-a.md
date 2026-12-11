@@ -2,15 +2,38 @@
 
 <!-- FD §1 (35 points), §3.1, §4.1 Part A, §4.2 "Program demonstrations". -->
 
-To fill: one or two summary lines: how many features are complete on `v3.0`, and which major journeys the figures show. Source: A.1 and A.2. Fill: after the final release, `from v3.0`.
+<!-- v3.1: if v3.1 is submitted, the version in these lines, A.1 and the figures changes; F-11 then also has the calm style (#233, ADR 0112). -->
+All 17 features F-01 to F-17 are complete on the submitted release `v3.0`, and every automated test of each passes in the release CI (C.1, page {{page:c-1}}); none is partial or left out. To fill: the major journeys the figures show. Source: A.2. Fill: after the v3.0 or v3.1 decision (12 Dec, 13:00).
 
-To fill: one line on how the product meets the stakeholder brief (FD §3.1), with a link to the stakeholder and problem decision (ADR 0003). Source: `docs/adr/0003-general-programme.md`, GWS §6.8. Fill: now.
+The brief (Theme 8, GWS §6.8) asks for users to define activity goals, record progress and review history, with valid daily entries, progress calculations, goal changes and reminders, and private Participant histories. The team chose a general programme with no named organisation (ADR 0003, Appendix F, page {{page:app-f}}): a Program Manager defines activity templates, and each Participant sets daily goals on them, records entries and sees progress, day colours, streaks and reminders, with their data private to them.
 
 Every figure caption gives: feature and AC IDs, role, starting conditions, brief steps, expected result, actual result and tested version (FD §4.2). A UI screenshot alone does not prove persistence or backend protection, so A.3 and A.6 also show the API request and response.
 
 ## A.1 Product completion table {#a-1}
 
-> To fill: one row per feature F-01 to F-17: sprint, contract, Issue and PR, status (complete / partial / not done, with reason), release first shipped, and verified on `v3.0` (yes / no). Requirement statuses are in the results matrix, C.1, page {{page:c-1}}. Source: `docs/features.md` status section, updated to `v3.0`. Fill: after the final release, `from v3.0` (F-16 row after F-16).
+Every feature is built, released and verified on `v3.0`: "verified" means every automated test of the feature passed in the release CI (runs 48744931098 and 48744931166 on the tree of `v3.0`); the requirements of each feature and their results are in C.1, page {{page:c-1}}. No feature is partial or not done. Source: `docs/features.md`, status at `v3.0` (Appendix B, page {{page:app-b}}), read 2026-12-12.
+
+| Feature | Sprint | Contract (Issue) | Build Issue and PR | Released in | On `v3.0` |
+|---|---|---|---|---|---|
+| F-01 Login, logout and session | 1 | `docs/sprints/sprint-1/` (#30) | #32, PR #34 | `v1.0`; NUL-username fix `v1.4` | complete, verified |
+| F-02 Role layout and endpoint protection | 1 | `docs/sprints/sprint-1/` (#30) | #32, PR #34 | `v1.0` | complete, verified |
+| F-03 Template creation and Manager list | 1; kind 2 | `docs/sprints/sprint-1/` (#30); kind #151 | #36, PR #37; kind #168, PR #173 | `v1.0`; kind `v2.0` | complete, verified |
+| F-04 Template edit | 1; kind 2 | `docs/sprints/sprint-1/` (#30); kind #151 | #53, PR #54; kind #168, PR #173 | `v1.0`; kind `v2.0` | complete, verified |
+| F-05 Template retire | 2 | `docs/sprints/sprint-2/F-05-template-retire.md` (#150) | #152, PR #179 | `v2.0` | complete, verified |
+| F-06 Participant template view and write refusal | 1 | `docs/sprints/sprint-1/` (#30) | #36, PR #37 | `v1.0` | complete, verified |
+| F-07 Goal creation | 1; Time target 2 | `docs/sprints/sprint-1/` (#28); kind #151 | #40, PR #41; kind #168, PR #173 | `v1.0`; TC-78 rule `v1.3`; Time target `v2.0` | complete, verified |
+| F-08 Daily entry recording | 1; Time value 2 | `docs/sprints/sprint-1/` (#28); kind #151 | #42, PR #43; several per day #140, PR #146; kind #168, PR #173 | `v1.0`; several per day `v1.5`; Time value `v2.0` | complete, verified |
+| F-09 Progress (days met) | 1 | `docs/sprints/sprint-1/` (#28) | #44, PR #51 | `v1.0` | complete, verified |
+| F-10 Participant data privacy | 1 | `docs/sprints/sprint-1/` (#28) | #44, PR #51 | `v1.0` | complete, verified |
+| F-11 Month calendar and side panel | 2 | `docs/sprints/sprint-2/F-11-month-calendar.md` (#151) | #155, PR #180; panel month #226, PR #228 | `v2.0`; panel month `v3.0` | complete, verified |
+| F-12 Calendar day colours | 2 | `docs/sprints/sprint-2/F-12-day-colours.md` (#151) | #156, PR #185 | `v2.0` | complete, verified |
+| F-13 Entry edit and delete | 2 | `docs/sprints/sprint-2/F-13-entry-edit-delete.md` (#150) | #154, PR #184; message cleared #225, PR #227 | `v2.0`; message cleared `v3.0` | complete, verified |
+| F-14 Goal change | 2 | `docs/sprints/sprint-2/F-14-goal-change.md` (#150) | #153, PR #176 | `v2.0` | complete, verified |
+| F-15 Calendar and List history | 2 | `docs/sprints/sprint-2/F-15-calendar-list.md` (#151) | #156, PR #185 | `v2.0` | complete, verified |
+| F-16 Streaks | 3 | `docs/sprints/sprint-3/F-16-streaks.md` (#157, OP-16.4 in #205) | #205, PR #206 | `v3.0` | complete, verified |
+| F-17 Stored reminder | 3 | `docs/sprints/sprint-3/F-17-stored-reminder.md` (#157) | #158, PR #183 | `v2.1` | complete, verified |
+
+<!-- v3.1: if v3.1 is submitted, add the calm style (#233, PR #237) to F-11 and the other screens, and change the version in the column heads. -->
 
 ## A.2 Major journeys across the three sprints {#a-2}
 
