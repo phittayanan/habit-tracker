@@ -106,17 +106,17 @@ After D2 four fixes were built. The two test fixes have the failing test or the 
 
 ## B.5 Two Issue and PR chains from different sprints {#b-5}
 
-One chain from Sprint 1 and one from Sprint 2, with the authors swapped, so each student is shown writing and reviewing. In both the first review asked for changes and the approval came only after the fixes. Source: GitHub Issues, PRs and reviews (read 2026-12-10).
+One chain from Sprint 1 and one from Sprint 2, with the authors swapped, so each student is shown writing and reviewing. In both the first review asked for changes and the approval came only after the fixes. Source: GitHub Issues, PRs and reviews (chain 1 read 2026-12-10, chain 2 read 2026-12-12).
 
-| | Chain 1 (Sprint 1): F-08 daily entry | Chain 2 (Sprint 2): Lab 7, several entries per day |
+| | Chain 1 (Sprint 1): F-08 daily entry | Chain 2 (Sprint 2): F-14 goal change |
 |---|---|---|
-| Contract | F-07 to F-10 contracts, Issue #28 (`db9efae`), revised in Issue #38 (`f2114c4`) | Issue #139, PR #143 (author projectnewy), merged 27 Nov 12:38 |
-| Build Issue and branch | #42, `feat/42-daily-entry` | #140, `feat/140-multiple-entries-per-day` |
-| PR and author | PR #43, projectnewy | PR #146, phittayanan |
-| Review | phittayanan: changes requested 9 Nov 06:28, approved 10 Nov 00:03 | projectnewy: changes requested 27 Nov 13:33 (review of `a3ea23a`), approved 13:51 (re-check of `d30cf8c`) |
-| What the review found | Two gaps, found by changing the code: moving the input check above the ownership check still passed every test, and the browser date test could not tell the Bangkok date from the browser's local date. The author added a TC-56 case and a fixed browser clock in TC-27; the re-review saw both new tests fail on the changed code, then approved | Blocking: TC-89 ran the Prisma CLI with `execFile`, which fails on Windows, so `npm test` could not pass there. The author ran the CLI through Node (`f8736c9`); the re-check saw server 99 of 99 on Windows and TC-89 still failing on the old code, then approved |
-| Merge into `staging` | `a5a9266`, 10 Nov 00:08, merged by phittayanan | `83ab8a2`, 27 Nov 13:52, merged by projectnewy |
-| Release on `main` | Release PR #61, merged 10 Nov 13:31, `64831f7`; tag `v1.0`, 10 Nov 13:35 | Release PR #147, merged 27 Nov 15:57, `b8d5acb`; tag `v1.5`, 27 Nov 16:54; also in `v2.0` |
+| Contract | F-07 to F-10 contracts, Issue #28 (`db9efae`), revised in Issue #38 (`f2114c4`) | Issue #150, PR #171 (author projectnewy), merged 27 Nov 19:44 (`fab8fb8`) |
+| Build Issue and branch | #42, `feat/42-daily-entry` | #153, `feat/153-goal-change` |
+| PR and author | PR #43, projectnewy | PR #176, phittayanan |
+| Review | phittayanan: changes requested 9 Nov 06:28, approved 10 Nov 00:03 | projectnewy: changes requested 27 Nov 20:39 (review of `136c4b3`), approved 21:14 (re-check of `56e8ea5`) |
+| What the review found | Two gaps, found by changing the code: moving the input check above the ownership check still passed every test, and the browser date test could not tell the Bangkok date from the browser's local date. The author added a TC-56 case and a fixed browser clock in TC-27; the re-review saw both new tests fail on the changed code, then approved | Blocking: the Time part of F-14 (a Time target changes only in whole minutes, with the "= 7 h" hint; TC-154 (d)) was not built. Also, ADR 0086 and 0087 clashed with the numbers of PR #174. The author renumbered them to ADR 0092 and 0093 (`67a8050`), committed the failing TC-154 (d) and TC-158 Time tests (`b130677`), then the fix (`c40b15e`, `32316c0`). The re-check ran server 113 of 113 and browser 62 passed on Windows, then approved |
+| Merge into `staging` | `a5a9266`, 10 Nov 00:08, merged by phittayanan | `a8a047c`, 27 Nov 21:14, merged by projectnewy |
+| Release on `main` | Release PR #61, merged 10 Nov 13:31, `64831f7`; tag `v1.0`, 10 Nov 13:35 | Release PR #189, merged 28 Nov 01:59, `f510619`; tag `v2.0`, 28 Nov 03:12 |
 
 ## B.6 Contribution table {#b-6}
 
