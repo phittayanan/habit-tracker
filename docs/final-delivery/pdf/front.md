@@ -53,16 +53,17 @@ Student IDs are never written in these files: for the submission build, set FD_I
 
 ## Navigation {#navigation}
 
-One row per rubric part (FD §1). Page numbers refer to this PDF. Each "IDs covered" cell is filled from the sources in the last column, `from v3.0`. Contribution table: page {{page:b-6}}. AI-use declaration: page {{page:b-7}}. Known limitations: page {{page:d-11}}.
+One row per rubric part (FD §1). Page numbers refer to this PDF. Each "IDs covered" cell is filled from the sources in the last column, from the submitted release; "Status" says which parts of this PDF are complete (GWS §11 evidence index). Contribution table: page {{page:b-6}}. AI-use declaration: page {{page:b-7}}. Known limitations: page {{page:d-11}}.
 
-| Part | Points | Pages | IDs covered | Main sources |
-|---|---|---|---|---|
-| A. Final working product | 35 | {{pages:part-a}} | To fill: F-01 to F-17; journey and figure IDs; AC IDs shown. Fill: after the final release | `docs/features.md`; release record of `v3.0` |
-| B. Engineering process and team evidence | 15 | {{pages:part-b}} | To fill: tags `v1.0` to `v3.0`; the two chains (Issue → PR); TDD rows. Fill: after the final release | git tags and release PRs; `docs/ai-use.md` and `docs/ai-use/` |
-| C. Final requirements and verification traceability | 20 | {{pages:part-c}} | To fill: BR-01 to BR-15, FR-01 to FR-23, NFR-01 to NFR-09; F-01 to F-17; TC IDs. Fill: after the final release | `docs/traceability.md`; Appendices A to E |
-| D. Final QA and Product Definition of Done | 20 | {{pages:part-d}} | To fill: final test and CI runs; UAT-01 to UAT-04 re-test; defect and debt IDs; DoD items. Fill: after the final release | CI runs on `v3.0`; `docs/labs/lab-06/`; deploy run |
-| E. Demonstration video | 10 | {{pages:part-e}} | To fill: video title, link, release, timestamps. Fill: after the video | YouTube |
-| Appendices | | {{pages:appendix}} | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADRs, long logs (App. A to G) | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
+| Part | Points | Pages | IDs covered | Status | Main sources |
+|---|---|---|---|---|---|
+| A. Final working product | 35 | {{pages:part-a}} | F-01 to F-17 with their status on `v3.0` (A.1). Journeys, figures and AC IDs shown: to fill in A.2 to A.6 | A.1 done; A.2 to A.6 to fill | `docs/features.md`; release record of the submitted tag |
+| B. Engineering process and team evidence | 15 | {{pages:part-b}} | Tags `v1.0` to `v3.0` (B.1); F-01 to F-17 builds with their Issues and PRs (B.2); TDD rows for F-01 to F-17, template kind, Lab 7 and fixes #211, #213, #225, #226 (B.4); chains #42 → PR #43 and #140 → PR #146 (B.5); contribution table and AI use (B.6, B.7) | Done | git tags and release PRs; PR reviews; `docs/ai-use.md` and `docs/ai-use/` |
+| C. Final requirements and verification traceability | 20 | {{pages:part-c}} | BR-01 to BR-15, FR-01 to FR-23 (C.1); NFR-01 to NFR-09 (C.2); F-01 to F-17; TC-01 to TC-178; approved changes ADR 0110, ADR 0111 and open items (C.3) | Done | `docs/traceability.md`; Appendices A to E |
+| D. Final QA and Product Definition of Done | 20 | {{pages:part-d}} | To fill: final test and CI runs; UAT-01 to UAT-04 re-test (Issue #234); defect and debt IDs; DoD items | To fill | CI runs on the submitted tag; `docs/labs/lab-06/`; deploy run |
+| E. Demonstration video | 10 | {{pages:part-e}} | To fill: video title, link, release, timestamps | To fill | YouTube |
+| Total | 100 | | | | |
+| Appendices | | {{pages:appendix}} | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADR 0001 to ADR 0111, long logs (App. A to G) | A to F done; G to fill | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
 
 ### Criteria and their sections {#criteria}
 

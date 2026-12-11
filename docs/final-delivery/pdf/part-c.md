@@ -81,7 +81,7 @@ Every NFR target in the SRS is met on `v3.0`. Seven are measured by automated te
 | Run (in `server/`) | Tests | Rule files: line % | Total line % and what it holds |
 |---|---|---|---|
 | Unit, rule files only: `node --experimental-test-coverage '--test-coverage-include=src/services/*-rules.js' --test --test-concurrency=1 test/*-rules.test.js` | 37 of 37 | day-state 100, entry 81.94, goal 86.67, progress 100, reminder 100, streak 100 | **90.69%**: the six rule files only (`tc-51-coverage-v3.0-rules-only.txt`, 12 Dec) |
-| Unit, no filter: the same command without `--test-coverage-include` | 37 of 37 | as above | **79.12%**: the six rule files plus `calendar.js` at 53.76%, which the rule tests load but which holds no rule BR-01 to BR-07 (`tc-51-coverage-v3.0-unit.txt`, 11 Dec) |
+| Unit, no filter: the same command without `--test-coverage-include` | 37 of 37 | as above | **79.12%**: the six rule files plus `calendar.js` at 53.76%: the month calendar assembly, which `day-state-rules.test.js` loads; it calls the rule files but holds none of BR-01 to BR-07 itself (`tc-51-coverage-v3.0-unit.txt`, 11 Dec) |
 | Whole server suite: `node --experimental-test-coverage --test --test-concurrency=1 test/*.test.js` | 168 of 168 | all six 100; `template.js` (BR-03) 100 | **99.25%** over the files it loads (`tc-51-coverage-v3.0.txt`, 11 Dec) |
 
 The 80% target holds for the rule files in both the unit-only run (90.69%) and the whole suite (100%). With unit tests alone, two rule files are below 100%, `entry-rules.js` (81.94%) and `goal-rules.js` (86.67%), and both are still above 80%.

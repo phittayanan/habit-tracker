@@ -1,7 +1,7 @@
 TC-51 (AC-SYS.4, NFR-08) unit-only coverage of the six rule files on v3.0, commit 08c283fcbbbadf1009ec959ca748b779648c1648
 Run by Claude Code for Issue #238 on 2026-12-12, macOS, Node v26.8.1, detached checkout of tag v3.0 with npm ci. No database is needed.
 Command (in server/): node --experimental-test-coverage '--test-coverage-include=src/services/*-rules.js' --test --test-concurrency=1 test/*-rules.test.js
-Same tests as tc-51-coverage-v3.0-unit.txt; the include filter leaves out calendar.js (53.76%), which the rule tests load but which holds no rule BR-01 to BR-07.
+Same tests as tc-51-coverage-v3.0-unit.txt; the include filter leaves out calendar.js (53.76%), the month calendar assembly that day-state-rules.test.js loads; it calls the rule files but holds none of BR-01 to BR-07 itself.
 
 ℹ tests 37
 ℹ pass 37
