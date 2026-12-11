@@ -25,3 +25,22 @@ export function computeProgress(goal, entries, today) {
   const daysMet = [...totals].filter(([day, total]) => total >= hundredths(targetOn(goal, day))).length;
   return { daysMet, daysSoFar: dayNumber(lastDay) - dayNumber(goal.startDate) + 1 };
 }
+
+// v3.2 (AC-09.13): today's total and the last 12 days (today and the 11 before), oldest first, each with its total
+// and whether it met that day's target. A day outside the goal's period (before start or after end) has met: null.
+// Whole hundredths, as above, so totals are exact.
+export const HISTORY_DAYS = 12;
+const dayText = number => new Date(number * 86400000).toISOString().slice(0, 10);
+export function computeHistory(goal, entries, today) {
+  const hundredths = number => Math.round(number * 100);
+  const totals = new Map();
+  for (const entry of entries) totals.set(entry.entryDate, (totals.get(entry.entryDate) || 0) + hundredths(entry.value));
+  const history = [];
+  for (let n = dayNumber(today) - HISTORY_DAYS + 1; n <= dayNumber(today); n++) {
+    const date = dayText(n);
+    const total = totals.get(date) || 0;
+    const inPeriod = date >= goal.startDate && date <= goal.endDate;
+    history.push({ date, total: total / 100, met: inPeriod ? total >= hundredths(targetOn(goal, date)) : null });
+  }
+  return history;
+}

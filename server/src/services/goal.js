@@ -1,4 +1,4 @@
-import { computeProgress } from './progress-rules.js';
+import { computeHistory, computeProgress } from './progress-rules.js';
 import { computeStreaks } from './streak-rules.js';
 import { parseReminder, toReminder } from './reminder-rules.js';
 import { bangkokToday, goalState, targetWithinMaximum, targetAboveMinimum, hasActiveGoal, parseTargetChange, effectiveFrom } from './goal-rules.js';
@@ -21,7 +21,9 @@ function withStats(row, entries, today) {
   // Each day is judged against its own target version (F-14, ADR 0075).
   const targets = row.targets.map(version => ({ effectiveFrom: dateText(version.effectiveFrom), dailyTarget: Number(version.dailyTarget) }));
   const streaks = computeStreaks({ ...goal, targets }, own, today);
-  return { item: { ...goal, progress: computeProgress({ ...goal, targets }, own, today), currentStreak: streaks.current }, bestStreak: streaks.best };
+  const history = computeHistory({ ...goal, targets }, own, today);
+  return { item: { ...goal, progress: computeProgress({ ...goal, targets }, own, today), currentStreak: streaks.current }, bestStreak: streaks.best,
+    todayTotal: history[history.length - 1].total, history };
 }
 const goalInclude = { template: true, targets: true, reminder: true };
 const entryFields = { goalId: true, entryDate: true, value: true };
@@ -29,7 +31,8 @@ export async function listGoals(db, user, now = new Date()) {
   const today = bangkokToday(now);
   const rows = await db.goal.findMany({ where: { participantId: user.id }, include: goalInclude, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }] });
   const entries = rows.length ? await db.entry.findMany({ where: { goalId: { in: rows.map(row => row.id) } }, select: entryFields }) : [];
-  return rows.map(row => withStats(row, entries, today).item);
+  // v3.2 (AC-09.13): the list also carries today's total, the 12-day history and bestStreak.
+  return rows.map(row => { const { item, bestStreak, todayTotal, history } = withStats(row, entries, today); return { ...item, bestStreak, todayTotal, history }; });
 }
 // F-16 GET /api/goals/:id: the list item plus bestStreak (contract section 7). The route has already checked the owner.
 export async function readGoal(db, user, goalId, now = new Date()) {
