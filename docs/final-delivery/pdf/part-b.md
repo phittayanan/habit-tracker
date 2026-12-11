@@ -2,11 +2,11 @@
 
 <!-- FD §1 (15 points), §3.2, §4.1 Part B, §4.2 "Tests and history". -->
 
-To fill: one or two summary lines: number of releases, Issues and reviewed PRs across the three sprints, and that both students wrote and reviewed work. Source: B.1 and B.6. Fill: after the final release.
+Nine releases reached `main`, the last `v3.0`, through 113 merged PRs; the other student approved every one of them before it merged. Both students wrote, built and reviewed in every sprint: phittayanan wrote 64 of the PRs and projectnewy 49, and each approved the other's (B.6). Source: B.1 and B.6.
 
 ## B.1 Release and history table {#b-1}
 
-Eight releases reached `main` before the final release, each through a release PR from `staging` that the other student approved; each tag is on the merge commit of its PR. Source: `git tag`, `gh pr list --base main --state merged` (read 2026-12-10). Times are Asia/Bangkok.
+Nine releases reached `main`, each through a release PR from `staging` that the other student approved; each tag is on the merge commit of its PR. Source: `git tag`, `gh pr list --base main --state merged` (read 2026-12-10; `v3.0` read 2026-12-11). Times are Asia/Bangkok.
 
 | Tag | Merged into `main` | Release PR (author / approver) | Commit | Sprint or lab | Main content |
 |---|---|---|---|---|---|
@@ -18,12 +18,11 @@ Eight releases reached `main` before the final release, each through a release P
 | `v1.5` | 27 Nov 15:57 | #147 (projectnewy / phittayanan) | `b8d5acb` | Lab 7 | Several entries per day with a day-total maximum (#141) |
 | `v2.0` | 28 Nov 01:59 | #189 (projectnewy / phittayanan) | `f510619` | Sprint 2 | Template retire, goal change, entry edit and delete, month calendar with day colours and List, template kind |
 | `v2.1` | 28 Nov 15:15 | #198 (projectnewy / phittayanan) | `9b09bfe` | Sprint 3 candidate | Stored reminder (F-17) on the Sprint 2 release |
-
-> To fill: the `v3.0` row after the final release, `from v3.0`.
+| `v3.0` | 11 Dec 22:10 | #232 (projectnewy / phittayanan) | `08c283f` | Sprint 3, final | Streaks (F-16); a refused-entry message goes on a change (#225); the panel follows the shown month (#226); browser test date fixes (#211, #213) |
 
 ## B.2 Engineering chain over three sprints {#b-2}
 
-In all three sprints the contract PR merged before the build's first test, each build ran on its own branch from `staging`, and the other student approved every build PR before it merged. All builds except F-16 have reached `main` (B.1). Source: `docs/sprints/`, GitHub Issues and PRs, PR commit lists.
+In all three sprints the contract PR merged before the build's first test, each build ran on its own branch from `staging`, and the other student approved every build PR before it merged. All builds have reached `main` (B.1). Source: `docs/sprints/`, GitHub Issues and PRs, PR commit lists.
 
 | Sprint | Contract (Issue, PR) | Build: Issue → branch → PR | Author / reviewer | Release |
 |---|---|---|---|---|
@@ -41,13 +40,24 @@ In all three sprints the contract PR merged before the build's first test, each 
 | 2 | F-13 (PR #171) | #154 → `feat/154-entry-edit-delete` → PR #184 | phittayanan / projectnewy | PR #189, `v2.0` |
 | 2 | F-12, F-15 (PR #167) | #156 → `feat/156-calendar-colours-list` → PR #185 | projectnewy / phittayanan | PR #189, `v2.0` |
 | 3 | F-17 (Issue #157, PR #174) | #158 → `feat/158-stored-reminder` → PR #183 | phittayanan / projectnewy | PR #198, `v2.1` |
-| 3 | F-16 (Issue #157, PR #174; edge cases OP-16.4, `2ebfbf1`) | #205 → `feat/205-streaks` → PR #206 | phittayanan / projectnewy | merged into `staging` 2 Dec; final release |
-
-> To fill: the Sprint 3 hardening Issues from #27 and the final release, after the final release.
+| 3 | F-16 (Issue #157, PR #174; edge cases OP-16.4, `2ebfbf1`) | #205 → `feat/205-streaks` → PR #206 | phittayanan / projectnewy | PR #232, `v3.0` |
+| 3 | TC-36 date fix (F-11 contract, `926b280` in the same PR) | #211 → `fix/211-tc36-month-helper` → PR #212 | phittayanan / projectnewy | PR #232, `v3.0` |
+| 3 | TC-150 date fix and test clock (ADR 0108, in the same PR) | #213 → `fix/213-tc150-month-helper` → PR #214 | phittayanan / projectnewy | PR #232, `v3.0` |
+| 3 | Hardening (#27), UX-04: ADR 0110, `f4ada0e` in the same PR | #225 → `fix/225-clear-rejected-message` → PR #227 | projectnewy / phittayanan | PR #232, `v3.0` |
+| 3 | Hardening (#27), UX-09: ADR 0111, `e48fc2e` in the same PR | #226 → `fix/226-panel-follows-month` → PR #228 | projectnewy / phittayanan | PR #232, `v3.0` |
+| 3 | Final release: sync of `main` into `staging` | #229 → `chore/229-sync-main` → PR #231 | projectnewy / phittayanan | PR #232, `v3.0` |
 
 ## B.3 Justified contract changes {#b-3}
 
-> To fill: the approved contract and scope changes with their reason and approving review; the full list is in the traceability appendix, page {{page:app-e}}. Source: "Approved Changes" in `docs/traceability.md`, contract revision histories. Fill: after the final release.
+Nineteen contract and scope changes were approved after the baseline, each approved by the other student in a review or in #talk; none removed a requirement. The full list with every approving review is in Appendix E, page {{page:app-e}}; this table groups them by reason. Source: "Approved Changes" in `docs/traceability.md` and the ADRs named.
+
+| Reason | Changes | Example | Approved in |
+|---|---|---|---|
+| Sprint plan: Sprint 1 is the handout slice | 5 (7 Nov) | FR-08 retire and FR-15, FR-16 calendar move to Sprint 2; FR-23 added; no separate summary feature | reviews of PR #21, #23, #26 by both students |
+| A defect or a gap found after a release | 3 | A NUL character in a login name or template name gave 500; now 401 or 400 (partner findings #126, #127); the seed no longer overwrites a Manager's template edit on each release (ADR 0053); a goal target must be above the template minimum (ADR 0054) | PR #129, #132, #92, #95 reviews |
+| A lab task changed a rule | 1 | Lab 7: several entries per day with a day-total maximum; progress judges the day total (BR-04, BR-07, ADR 0061) | review of PR #143 |
+| Detail decided while writing the Sprint 2 and Sprint 3 contracts or building them | 8 (27 Nov) | Template kind Count or Time (ADR 0064); goal versions in a new table (ADR 0075); one removable reminder per goal (ADR 0086); ask before discarding an unsaved edit (ADR 0101) | reviews of PR #167, #171, #174, #176, #180, #183, #184, #185 |
+| Usability check on `v2.0` (Issue #27) | 2 (11 Dec) | A refused-entry message goes away on a change (UX-04, ADR 0110); the desktop panel follows the shown month (UX-09, ADR 0111) | agreed in #talk; reviews of PR #227, #228 |
 
 ## B.4 TDD red and green evidence {#b-4}
 
@@ -79,7 +89,20 @@ Every row below had its new tests committed before the code commit, the red run 
 
 Sprint 2 rows are the same evidence as D2 B.2; all those tests pass again in the CI runs of release PRs #189 (head `175bbbc`) and #198 (head `d5f968b`), whose trees are the same as `v2.0` (`f510619`) and `v2.1` (`9b09bfe`).
 
-> To fill: any fix after D2 with a red and green run, and the `v3.0` re-run, after the final release.
+After D2 four fixes were built. The two test fixes have the failing test or the failing run before the fix. The two app fixes (#225, #226) put the new test and the code in one commit: their red run is reported in the PR text only, so it cannot be repeated from the history. Times are Asia/Bangkok. Source: PR commit lists and PR descriptions.
+
+<div class="tdd">
+
+| Fix (Issue, PR) | Spec | Failing test | Fix | Red run before the fix | Green run |
+|---|---|---|---|---|---|
+| TC-36 on days 2 to 5 of a month (#211, PR #212) | `926b280`, 9 Dec 00:04 | `9ca5072`, 00:05 | `9babf64`, 00:07 | on `9ca5072`: TC-36 1 failed at 1280 px (`August 2026` shown, `December 2026` expected) | on `9babf64`: browser 134 passed, 6 skipped |
+| TC-150 on the 2nd of a month (#213, PR #214) | `55cca16`, 9 Dec 01:09 | the fix is in the test itself | `0b655a9`, 01:14 | `staging`'s TC-150 with the test clock on 2 Jan 2027 (ADR 0108): 1 failed, time-out | same command: 2 passed; on `611f4d9`: server 168 of 168, browser 134 passed, 6 skipped |
+| UX-04 message stays (#225, PR #227) | ADR 0110 `f4ada0e`, 11 Dec 02:49 | TC-177, in the fix commit | `b611bae`, 02:49 | TC-177 failed at both widths (PR text) | browser 136 passed, 6 skipped |
+| UX-09 panel keeps the day (#226, PR #228) | ADR 0111 `e48fc2e`, 11 Dec 02:54 | TC-178, in the fix commit | `f13a47e`, 02:54 | TC-178 failed at 1280 px (PR text) | browser 135 passed, 7 skipped |
+
+</div>
+
+**`v3.0` re-run:** every test in the two tables passes again in the CI of release PR #232 (head `4d1da63`, the same tree as `v3.0`): server 168 of 168 on Linux and on Windows, browser 137 passed, 7 skipped at the other width (runs 48744931098 and 48744931166; C.1, page {{page:c-1}}).
 
 ## B.5 Two Issue and PR chains from different sprints {#b-5}
 
@@ -97,8 +120,24 @@ One chain from Sprint 1 and one from Sprint 2, with the authors swapped, so each
 
 ## B.6 Contribution table {#b-6}
 
-> To fill: the one contribution table of this PDF: per student, the Issues owned, PRs written, PRs reviewed and main areas, across the three sprints. Other parts refer here. Source: `gh pr list --state merged` and reviews. Fill: after the final release.
+Each student owned about half of the Issues, wrote PRs in every sprint, and approved every PR of the other; no PR merged without the other student's approval. Source: `gh pr list --state merged` with reviews and `gh issue list --state all` with assignees, read 2026-12-11 (113 merged PRs, 120 Issues, 12 of them without an assignee).
+
+| | phittayanan | projectnewy |
+|---|---|---|
+| Issues assigned (closed) | 66 (63) | 54 (52) |
+| PRs written and merged (release PRs) | 64 (3: `v1.0`, `v1.1`, `v1.4`) | 49 (6: `v1.2`, `v1.3`, `v1.5`, `v2.0`, `v2.1`, `v3.0`) |
+| PRs of the other student approved | 49 | 64 |
+| PRs of the other student where this student asked for changes | 18 | 20 |
+| Builds | F-01, F-02, F-03, F-06, F-07, F-04, F-11, F-13, F-14, F-16, F-17; Lab 7 entries; test fixes #211, #213 | F-08, F-09, F-10, F-05, F-12, F-15, template kind; fixes #225, #226 |
+| Pipeline and documents | Docker (#49), deploy workflow (#80), Windows CI (#164); Deliverable 2 PDF (#161); this PDF (#209, #215, #238) | CI PR checks (#50); release records and checks (#199, #230); Deliverable 2 Part A (#159) |
 
 ## B.7 AI-use declaration {#b-7}
 
-> To fill: the one brief AI-use declaration of this PDF: tools and models, what the AI did, what the students checked or changed. Other parts refer here. Source: `docs/ai-use.md` (rows before ADR 0109) and every file in `docs/ai-use/` (ADR 0109); the tools and models come from the rows of both, not only from the old "Tools Used" list. Fill: after the final release (covers all work up to the submission).
+Both students worked with AI agents throughout; the AI tasks are recorded with the human check that followed each. Source: `docs/ai-use.md` (132 rows, before ADR 0109) and the per-Issue files in `docs/ai-use/` (ADR 0109), read 2026-12-11.
+
+| Item | Declaration |
+|---|---|
+| Tools and models | Claude Code with Claude Opus 5.5 and Claude Sonnet 5.5 (most work); Codex (gpt-6.1-sol) for Issues #32 and #40; Cursor (Grok 4.7) for Issue #36 |
+| What the AI did | Drafted contracts, ADRs and documents from the students' decisions; wrote failing tests, then code; ran the test suites, builds and post-deployment checks by script; drafted review text, marked "AI-assisted" (ADR 0055); ran an independent check by two fresh subagents before each review request; moved the board cards |
+| What the students did | Made every product and design decision (each in an ADR); approved and merged every PR, each review naming a specific check or finding; typed the passwords and took the database backups; recorded in each row what they read, ran or changed after the AI's work |
+| Limits | An AI draft is not an approval; a row whose human check is still open says so |
