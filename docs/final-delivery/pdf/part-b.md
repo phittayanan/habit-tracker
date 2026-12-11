@@ -70,10 +70,10 @@ Every row below had its new tests committed before the code commit, the red run 
 | F-01, F-02 login and roles (#32, PR #34) | `b99a6ca`, 7 Nov 04:32 (Issue #30) | `e4ce130`, 7 Nov 05:30 (API); `2c5f60d`, 06:52 (browser) | `88ce7eb`, 05:41; `30b0a53`, 06:53 | server exit 1, the two test files could not import the absent modules, 0 passed; browser TC-65 1 of 1 failed (no `/login` page) | on `88ce7eb`: server 15 of 15 |
 | F-03, F-06 templates (#36, PR #37) | `06e536b`, 7 Nov 04:32 (Issue #30) | `a19f025`, 8 Nov 02:34 | `5435e89`, 02:46 | server 30 tests, 8 failed (the new template tests); browser 8 failed, 12 passed | on `5435e89`: server 31 of 31; browser 20 passed |
 | F-07 goals (#40, PR #41) | `db9efae`, 7 Nov 04:00 (Issue #28); revised `f2114c4`, 8 Nov 17:54 (Issue #38) | `35d82b4`, 8 Nov 23:24 | `f22e151`, 23:31 | server 39 tests, 8 failed; the new migration test already passed; browser 6 of 6 goal cases failed (no screens) | on `370066f`: server 41 of 41; browser 26 of 26 |
-| F-08 daily entry (#42, PR #43) | `db9efae`; revised `f2114c4` | `d43f160`, 9 Nov 01:01 | `7d2979b`, 01:04 | the 11 new server tests: 0 passed, 11 failed (rule module and `Entry` model absent); the browser tests have no red commit | server 55 of 55; browser 30 passed, 2 failed (the keyboard goals test, later Issue #62)* |
-| F-09, F-10 progress and privacy (#44, PR #51) | `db9efae` | `af813de`, 10 Nov 00:26 | `df8f61b`, 00:28 | server 10 reported, 6 failed; the 4 that passed are access rules the F-07 and F-08 endpoints already enforced; browser 6 failed | server 70 of 70; browser 36 passed, 2 failed (the keyboard goals test, as in F-08)* |
+| F-08 daily entry (#42, PR #43) | `db9efae`; revised `f2114c4` | `d43f160`, 9 Nov 01:01 | `7d2979b`, 01:04 | the 11 new server tests: 0 passed, 11 failed (rule module and `Entry` model absent); the browser tests have no red commit | server 55 of 55; browser 30 passed, 2 failed (the keyboard goals test, later Issue #62)*. First CI run with these tests, run 43182441826 on `328d931` (12 Nov): server 82 of 82, browser 44 passed, 0 failed |
+| F-09, F-10 progress and privacy (#44, PR #51) | `db9efae` | `af813de`, 10 Nov 00:26 | `df8f61b`, 00:28 | server 10 reported, 6 failed; the 4 that passed are access rules the F-07 and F-08 endpoints already enforced; browser 6 failed | server 70 of 70; browser 36 passed, 2 failed (the keyboard goals test, as in F-08)*. CI run 43182441826 on `328d931` (12 Nov): server 82 of 82, browser 44 passed, 0 failed |
 | F-04 template edit (#53, PR #54) | `06e536b`; updated `14475ba`, 10 Nov 02:00 | `e4fe33d`, 10 Nov 02:03 | `3d1ccbb`, 02:04 | server 9 failed (TC-08, TC-12, TC-13 and its two races, TC-71, TC-72 ×2, TC-18), and 1 new test passed (a foreign `Origin` gets 403, already checked since F-01); browser edit-page tests failed at both widths | on `3d1ccbb`: server 79 of 79; browser 44 passed |
-| Template kind (#168, PR #173) | `9987722`, 27 Nov 17:49 (PR #167) | `70a16af`, 27 Nov 20:29 | `ed1094a`, 20:29 | server 5 of 5 new tests failed; browser 6 failed | server 104 of 104; browser 56 passed* |
+| Template kind (#168, PR #173) | `9987722`, 27 Nov 17:49 (PR #167) | `70a16af`, 27 Nov 20:29 | `ed1094a`, 20:29 | server 5 of 5 new tests failed; browser 6 failed | CI run 46008848157 on `cf93cfa`, the head of PR #173 (27 Nov): server 104 of 104; browser 56 passed |
 | F-14 goal change (#153, PR #176) | `d9f2d25`, 27 Nov 18:38 (PR #171) | `76b4141`, 20:15 | `2db2717`, 20:19 | 8 of 14 new server tests failed; TC-158, TC-159 failed on the old page | on `32316c0`: server 113 of 113; browser 62 passed (PR #176) |
 | F-05 retire (#152, PR #179) | `d9f2d25` | `c37ccb9`, 22:00 | `39a4f38`, 22:03 | server 10 of 10 new tests failed; browser 8 failed (no Retire button) | on `39a4f38`: server 123 of 123; browser 68 passed |
 | F-11 calendar (#155, PR #180) | `9987722` | `91a930e`, 21:58 | `ffc88f0`, 22:03 | server 6 of 6 new tests failed; browser 70 failed, 12 passed, 4 skipped | on `3d31bb1`: server 118 of 118; browser 83 passed, 5 skipped, 2 failed (TC-73 on a non-standard port), then TC-73 2 of 2 on the standard port |
@@ -85,7 +85,7 @@ Every row below had its new tests committed before the code commit, the red run 
 
 </div>
 
-\* The record does not name the tested commit.
+\* The local record does not name the tested commit; the CI run named after it in the same cell does. CI started on 12 Nov (Issue #50), so Sprint 1 PRs before that have no CI run of their own.
 
 Sprint 2 rows are the same evidence as D2 B.2; all those tests pass again in the CI runs of release PRs #189 (head `175bbbc`) and #198 (head `d5f968b`), whose trees are the same as `v2.0` (`f510619`) and `v2.1` (`9b09bfe`).
 
@@ -116,15 +116,15 @@ One chain from Sprint 1 and one from Sprint 2, with the authors swapped, so each
 | Review | phittayanan: changes requested 9 Nov 06:28, approved 10 Nov 00:03 | projectnewy: changes requested 27 Nov 13:33 (review of `a3ea23a`), approved 13:51 (re-check of `d30cf8c`) |
 | What the review found | Two gaps, found by changing the code: moving the input check above the ownership check still passed every test, and the browser date test could not tell the Bangkok date from the browser's local date. The author added a TC-56 case and a fixed browser clock in TC-27; the re-review saw both new tests fail on the changed code, then approved | Blocking: TC-89 ran the Prisma CLI with `execFile`, which fails on Windows, so `npm test` could not pass there. The author ran the CLI through Node (`f8736c9`); the re-check saw server 99 of 99 on Windows and TC-89 still failing on the old code, then approved |
 | Merge into `staging` | `a5a9266`, 10 Nov 00:08, merged by phittayanan | `83ab8a2`, 27 Nov 13:52, merged by projectnewy |
-| Release on `main` | Release PR #61, `64831f7`, tag `v1.0` | Release PR #147, `b8d5acb`, tag `v1.5`; also in `v2.0` |
+| Release on `main` | Release PR #61, merged 10 Nov 13:31, `64831f7`; tag `v1.0`, 10 Nov 13:35 | Release PR #147, merged 27 Nov 15:57, `b8d5acb`; tag `v1.5`, 27 Nov 16:54; also in `v2.0` |
 
 ## B.6 Contribution table {#b-6}
 
-Each student owned about half of the Issues, wrote PRs in every sprint, and approved every PR of the other; no PR merged without the other student's approval. Source: `gh pr list --state merged` with reviews and `gh issue list --state all` with assignees, read 2026-12-11 (113 merged PRs, 120 Issues, 12 of them without an assignee).
+Each student owned about half of the Issues, wrote PRs in every sprint, and approved every PR of the other; no PR merged without the other student's approval. Source: `gh pr list --state merged` with reviews and `gh issue list --state all` with assignees, counted as of tag `v3.0` (11 Dec 2026 22:49, Asia/Bangkok): 113 merged PRs and 118 Issues. Twelve Issues have no assignee, and twelve are assigned to both students (#3 to #12, #15, #17: the shared Deliverable 1 parts, the Sprint 1 build and release, and two team-process Issues), so they count in both columns.
 
 | | phittayanan | projectnewy |
 |---|---|---|
-| Issues assigned (closed) | 66 (63) | 54 (52) |
+| Issues assigned (closed by the tag); 12 shared | 64 (63) | 54 (52) |
 | PRs written and merged (release PRs) | 64 (3: `v1.0`, `v1.1`, `v1.4`) | 49 (6: `v1.2`, `v1.3`, `v1.5`, `v2.0`, `v2.1`, `v3.0`) |
 | PRs of the other student approved | 49 | 64 |
 | PRs of the other student where this student asked for changes | 18 | 20 |
