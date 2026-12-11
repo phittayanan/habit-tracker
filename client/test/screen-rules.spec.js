@@ -19,6 +19,8 @@ test.beforeEach(async () => {
   water = await db.template.create({ data: { name: 'Water', unit: 'glasses', kind: 'COUNT', minValue: 2000, maxValue: 20000, createdBy: manager.id } });
   await db.template.create({ data: { name: 'Sleep', unit: 'minutes', kind: 'TIME', minValue: 0, maxValue: 720, createdBy: manager.id } });
   await db.template.create({ data: { name: 'Steps', unit: 'steps', kind: 'COUNT', minValue: 0, maxValue: 50000, state: 'RETIRED', createdBy: manager.id } });
+  // Longer words, which split at 600 to 690 px with an over-wide actions column (independent check of PR #248).
+  await db.template.create({ data: { name: 'Meditation practice', unit: 'kilometres', kind: 'COUNT', minValue: 10000, maxValue: 100000, createdBy: manager.id } });
 });
 test.afterAll(() => db.$disconnect());
 
@@ -61,7 +63,7 @@ test('TC-182: the Manager template list shows whole words, keeps its table roles
   expect(await brokenWords(page)).toEqual([]);
   expect(await noSideScroll(page)).toBe(true);
   for (const name of ['Name', 'Kind', 'Unit', 'Range', 'State', 'Edit']) await expect(page.getByRole('columnheader', { name, exact: true })).toHaveCount(1);
-  await expect(page.getByRole('row')).toHaveCount(4);
+  await expect(page.getByRole('row')).toHaveCount(5);
   for (const name of ['Water', 'Sleep']) {
     for (const button of ['Edit', 'Retire']) {
       const control = row(page, name).getByRole('button', { name: button, exact: true });
@@ -70,6 +72,20 @@ test('TC-182: the Manager template list shows whole words, keeps its table roles
     }
   }
   await expect(row(page, 'Steps').getByRole('cell', { name: 'Retired', exact: true })).toBeVisible();
+  // A retired row keeps all six cells, the empty Edit cell included.
+  await expect(row(page, 'Steps').getByRole('cell')).toHaveCount(6);
+});
+
+// The widths between the phone card (below 600 px) and the 1280 px project, run once in the 1280 px project.
+test('TC-182 (600, 650 and 700 px): the table keeps whole words and has no sideways scroll', async ({ page }) => {
+  test.skip(test.info().project.name !== '1280px', 'Sets its own widths; runs once.');
+  await logIn(page, 'manager1', /\/templates$/);
+  for (const width of [600, 650, 700]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(row(page, 'Meditation practice')).toBeVisible();
+    expect({ width, broken: await brokenWords(page) }).toEqual({ width, broken: [] });
+    expect(await noSideScroll(page)).toBe(true);
+  }
 });
 
 test('TC-183: each Retire label is one line, on the same line as Edit and inside the table', async ({ page }) => {
@@ -90,7 +106,7 @@ test('TC-183: each Retire label is one line, on the same line as Edit and inside
 const look = control => control.evaluate(element => {
   const probe = value => { const p = document.createElement('div'); p.style.background = value; document.body.append(p); const c = getComputedStyle(p).backgroundColor; p.remove(); return c; };
   const style = getComputedStyle(element);
-  return { background: style.backgroundColor, color: style.color, border: style.borderTopColor, borderWidth: style.borderTopWidth, green: probe('var(--green)'), card: probe('var(--card)') };
+  return { background: style.backgroundColor, color: style.color, border: style.borderTopColor, borderWidth: style.borderTopWidth, green: probe('var(--green)'), card: probe('var(--card)'), ink: (() => { const p = document.createElement('div'); p.style.color = 'var(--ink)'; document.body.append(p); const c = getComputedStyle(p).color; p.remove(); return c; })() };
 });
 async function primary(control) {
   const s = await look(control);
@@ -101,7 +117,7 @@ async function secondary(control) {
   const s = await look(control);
   expect(s.background).not.toBe(s.green);
   expect(s.background).toBe(s.card);
-  expect(s.color).not.toBe('rgb(255, 255, 255)');
+  expect(s.color).toBe(s.ink);
   expect(s.border).not.toBe(s.green);
   expect(s.borderWidth).not.toBe('0px');
 }
