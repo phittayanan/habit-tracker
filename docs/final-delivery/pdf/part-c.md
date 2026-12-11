@@ -2,20 +2,112 @@
 
 <!-- FD §1 (20 points), §3.3, §4.1 Part C, §4.2 (NFR measurements). The full documents are in the appendices (phittayanan's choice, 2026-11-30); this part holds the results and refers to their pages. -->
 
-To fill: one or two summary lines: how many FR, BR and important NFR pass, fail, are skipped or incomplete on `v3.0`. Source: C.1. Fill: after the final release, `from v3.0`.
+On `v3.0` (commit `08c283f`) all 23 FR, all 15 BR and all 9 NFR pass: every planned automated test passed in the release CI, and the four planned checks that are not automated tests (two reviews, the timed clean-clone run and the coverage report) have a recorded result. None fails, is skipped or is incomplete. Two results differ from the SRS wording and are listed in C.3: the NFR-08 coverage report is a local run, not from CI, and the outside user test on `v3.0` is still to come (Issue #234).
 
 ## C.1 Requirement-to-verification results matrix {#c-1}
 
-> To fill: one row per baseline FR, BR and important NFR: feature or responsibility, sprint, AC or verification target, planned test, actual test (ID, file and name) or measurement, result (PASS / FAIL / SKIPPED / INCOMPLETE) and the commit. Source: `docs/traceability.md` results section, updated to `v3.0`; the final test run in D.1, page {{page:d-1}}. Fill: after the final release, `from v3.0`.
+Every FR row below passed on `v3.0`: each planned test ID in the row appears in the title of a test that passed. No requirement was removed since the baseline: the SRS still has FR-01 to FR-23, BR-01 to BR-15 and NFR-01 to NFR-09 (Appendix A, page {{page:app-a}}). The NFR rows are in C.2.
+
+- **Version tested.** Tag `v3.0`, merge commit `08c283f` (release PR #232, author projectnewy, approved and merged by phittayanan), tree `9e50fcd`, the same tree as the release candidate `4d1da63` on `staging`.
+- **Runs.** CI on PR #232: run 48744931098, job `test-and-docker` (Linux): server 168 tests, 168 passed, 0 failed, 0 skipped; browser 137 passed, 0 failed, 7 skipped; Docker build. Run 48744931166, `server-tests-windows`: server 168 of 168. The deploy run 48810579290 on `08c283f` ran the same suites with the same counts. Output: D.1 and D.2, pages {{page:d-1}} and {{page:d-2}}.
+- **Skipped.** The 7 skipped are tests marked for one width (`calendar.spec.js` 6, `day-colours.spec.js` 1), skipped at the other width by `test.skip`; each passed at its own width in the same run.
+- **Check.** The planned test IDs of every row were matched against the passed test titles in the logs of runs 48744931098 and 48810579290 (script run by Claude Code for Issue #238, 2026-12-11). Each one was found, except the two reviews named in the rows.
+- **Accepted in.** The first tag on `main` whose release PR the other student approved.
+
+| FR | BR | Feature | Sprint | AC | Planned tests | Test files | Result at `v3.0` | Accepted in |
+|---|---|---|---|---|---|---|---|---|
+| FR-01 | none | F-01 | 1 | AC-01.1 to AC-01.3, AC-01.9, AC-01.10 | TC-01, TC-02, TC-46, TC-62, TC-64, TC-65, TC-81 | `auth.test.js`, `session.test.js`, `auth.spec.js` | PASS | `v1.0`; TC-81 `v1.4` |
+| FR-02 | none | F-01 | 1 | AC-01.4 | TC-03 | `auth.test.js` | PASS | `v1.0` |
+| FR-03 | none | F-01 | 1 | AC-01.5, AC-01.6 | TC-04, TC-05 | `auth.test.js` | PASS | `v1.0` |
+| FR-04 | none | F-01 | 1 | AC-01.7 | TC-06, TC-63 | `auth.test.js`, `session.test.js` | PASS | `v1.0` |
+| FR-05 | BR-03 | F-03 | 1; kind 2 | AC-03.1 to AC-03.5, AC-03.7; AC-03.8, AC-03.9 | TC-09, TC-10, TC-68, TC-69, TC-70; TC-118, TC-119 | `template.test.js`, `templates.spec.js`, `template-kind.test.js`, `template-kind.spec.js` | PASS | `v1.0`; kind `v2.0` |
+| FR-06 | BR-08 | F-03 | 1 | AC-03.6 | TC-11 | `templates.spec.js` | PASS | `v1.0` |
+| FR-07 | BR-08 | F-04 | 1; kind 2 | AC-04.1 to AC-04.6; AC-04.8 | TC-12, TC-13, TC-71, TC-72, TC-73; TC-129 | `template-edit.test.js`, `templates.spec.js`, `template-kind.test.js` | PASS | `v1.0`; kind `v2.0` |
+| FR-08 | BR-08 | F-05 | 2 | AC-05.1 to AC-05.8 | TC-14, TC-15, TC-19, TC-140 to TC-143 | `template-retire.test.js`, `template-retire.spec.js` | PASS | `v2.0` |
+| FR-09 | BR-09 | F-06 | 1 | AC-06.1, AC-06.2 | TC-16 | `template.test.js`, `templates.spec.js` | PASS | `v1.0` |
+| FR-10 | BR-05, BR-06 | F-07 | 1; Time target 2 | AC-07.1 to AC-07.11; AC-07.12, AC-07.13 | TC-20, TC-21, TC-22, TC-53, TC-54, TC-55, TC-60, TC-74, TC-78; TC-128, TC-131 | `goal.test.js`, `goal-rules.test.js`, `goals.spec.js`, `template-kind.test.js`, `template-kind.spec.js` | PASS | `v1.0`; TC-78 `v1.3`; Time `v2.0` |
+| FR-11 | BR-01, BR-02, BR-03, BR-04, BR-06 | F-08 | 1; Time value 2 | AC-08.1 to AC-08.19; AC-08.20, AC-08.21 | TC-23 to TC-30, TC-56, TC-58, TC-61, TC-82 to TC-86, TC-89, TC-90; TC-127, TC-131 | `entry.test.js`, `entry-rules.test.js`, `entry-migration.test.js`, `entries.spec.js`, `template-kind.test.js`, `template-kind.spec.js` | PASS | `v1.0`; day total `v1.5`; Time `v2.0` |
+| FR-12 | BR-07 | F-09 | 1 | AC-09.1 to AC-09.10 | TC-31, TC-32, TC-59, TC-87, TC-88 | `progress-rules.test.js`, `progress.test.js`, `progress.spec.js` | PASS | `v1.0`; day total `v1.5` |
+| FR-13 | BR-10 | F-10 | 1 | AC-10.1, AC-10.2, AC-10.4 to AC-10.7 | TC-33, TC-34, TC-35, TC-57 | `privacy.test.js`, `progress.spec.js` | PASS | `v1.0` |
+| FR-14 | BR-10 | F-10 | 1 | AC-10.3 | TC-34 | `privacy.test.js` | PASS | `v1.0` |
+| FR-15 | none | F-11 | 2 | AC-11.1 to AC-11.13 | TC-36, TC-110 to TC-117, TC-120, TC-121, TC-130, TC-178, TC-47, TC-48 | `calendar.spec.js`, `day-colours.spec.js`, `calendar.test.js` | PASS | `v2.0`; TC-178 `v3.0` |
+| FR-16 | BR-15 | F-12 | 2 | AC-12.1 to AC-12.6 | TC-37, TC-49, TC-117, TC-122, TC-123, TC-124 | `day-state-rules.test.js`, `calendar.test.js`, `day-colours.spec.js`; TC-49 also a markup review | PASS; TC-49 markup review on `8cf2ee2` (`v2.0`) | `v2.0` |
+| FR-17 | BR-11 | F-13 | 2 | AC-13.1 to AC-13.10 | TC-38, TC-144 to TC-151, TC-177 | `entry-edit.test.js`, `entry-edit.spec.js` | PASS | `v2.0`; TC-177 `v3.0` |
+| FR-18 | BR-12 | F-14 | 2 | AC-14.1 to AC-14.9 | TC-39, TC-152 to TC-159 | `progress-rules.test.js`, `goal-change.test.js`, `goal-target-migration.test.js`, `goal-change.spec.js` | PASS | `v2.0` |
+| FR-19 | none | F-15 | 2 | AC-15.1 to AC-15.6 | TC-40, TC-121, TC-125, TC-126, TC-47, TC-48 | `day-colours.spec.js`, `calendar.test.js`, `time-format.test.js` | PASS | `v2.0` |
+| FR-20 | BR-13 | F-16 | 3 | AC-16.1 to AC-16.9 | TC-41, TC-42, TC-160 to TC-166, TC-176 | `streak-rules.test.js`, `streak.test.js`, `client.test.js`, `streaks.spec.js` | PASS | `v3.0` |
+| FR-21 | BR-14 | F-17 | 3 | AC-17.1 to AC-17.9 | TC-43, TC-167 to TC-175 | `reminder.test.js`, `reminder-rules.test.js`, `reminder.spec.js` | PASS; TC-167 review by projectnewy on `b35e654` (`v2.1`) | `v2.1` |
+| FR-22 | none | F-02 | 1 | AC-02.1 to AC-02.5 | TC-07, TC-08, TC-66, TC-67 | `auth.spec.js`, `auth.test.js` (TC-08 also in every route test file) | PASS | `v1.0` |
+| FR-23 | BR-09 | F-06, F-04, F-05 | 1; retire 2 | AC-06.3, AC-04.7; the retire refusal in F-05 | TC-17, TC-18, TC-19 | `template.test.js`, `template-edit.test.js`, `template-retire.test.js` | PASS | `v1.0`; retire `v2.0` |
+
+Each BR is verified through the FR rows that carry it; BR-01 to BR-07 also have unit tests (NFR-08 in C.2).
+
+| BR | Rule (SRS, short) | Verified in | Result at `v3.0` |
+|---|---|---|---|
+| BR-01 | Entry date today or earlier, inside the goal period | FR-11 | PASS |
+| BR-02 | A day is an Asia/Bangkok date | FR-11 | PASS |
+| BR-03 | Entry value within the template range; minimum below maximum | FR-05, FR-11 | PASS |
+| BR-04 | Several entries per day; the day total not above the template maximum | FR-11 | PASS |
+| BR-05 | At most one active goal per template | FR-10 | PASS |
+| BR-06 | A goal is Active until its end date, then Ended | FR-10, FR-11 | PASS |
+| BR-07 | Progress is days met out of days so far | FR-12 | PASS |
+| BR-08 | Edit only while no goal uses a template; then only retire | FR-06, FR-07, FR-08 | PASS |
+| BR-09 | A Participant cannot create, edit or retire a template | FR-09, FR-23 | PASS |
+| BR-10 | Goals and entries are private | FR-13, FR-14 | PASS |
+| BR-11 | Entry edit or delete inside the goal period; recomputed | FR-17 | PASS |
+| BR-12 | A goal change applies from today; earlier days keep the old target | FR-18 | PASS |
+| BR-13 | Streak of consecutive days met; today does not break it | FR-20 | PASS |
+| BR-14 | Reminder stored and shown; nothing sent | FR-21 | PASS |
+| BR-15 | Day colours green, yellow, red, grey | FR-16 | PASS |
 
 ## C.2 NFR results against their targets {#c-2}
 
-> To fill: each important NFR with its measurable target from the SRS and the actual final measurement or access check (no invented performance measurement the SRS never required). Source: `docs/srs.md` NFR targets; measurements run on `v3.0`. Fill: after the final release, `from v3.0`.
+Every NFR target in the SRS is met on `v3.0`. Seven are measured by automated tests in the release CI; NFR-07 by a timed run and NFR-08 by a local coverage run, both on `v3.0`. No performance target exists in the SRS, so none is measured.
+
+| NFR | Target (SRS) | Verification | Tests | Result on `v3.0` |
+|---|---|---|---|---|
+| NFR-01 | Stored passwords are bcrypt hashes; no plaintext password in code, Git, logs or screens | User table read; repository search for seed values | TC-44, TC-45 (`auth.test.js`) | PASS (CI) |
+| NFR-02 | Every protected endpoint gives 401 without a session and 403 for the wrong role; 100% covered by a test | Route audit: TC-08 finds every `/api` route in the running router and fails if one is unprotected or unlisted | TC-08, TC-66, TC-34 | PASS (CI). 20 API routes at `v3.0`: 3 public (login, health, ready), 17 protected; new since `v2.1`: `GET /api/goals/:id` (F-16) |
+| NFR-03 | 0 reads or writes of another account's goals or entries succeed (two Participants, one Manager) | API tests on every goal and entry endpoint | TC-33, TC-34, TC-57, TC-121, TC-147, TC-155, TC-172 | PASS (CI) |
+| NFR-04 | HTTP-only cookie; a session older than 8 hours refused; logout ends it at once | API and unit tests | TC-03, TC-06, TC-46, TC-63 | PASS (CI) |
+| NFR-05 | No horizontal scroll and every control works at 375 px and 1280 px | Playwright at both widths on every screen | TC-47 (a step in every browser file) | PASS (CI): 137 browser tests passed, 7 skipped at the other width; F-16 screens in TC-166 |
+| NFR-06 | Every action by keyboard alone; colour never the only signal of a day state | Playwright keyboard run; markup review | TC-48, TC-49 | PASS (CI). TC-49 markup review by phittayanan on `8cf2ee2` (`v2.0`); its automated part passed on `v3.0` |
+| NFR-07 | From a clean clone, build, migrate, seed and start in 15 minutes or less | Timed clean-clone run with Docker Compose | TC-50 (manual) | PASS: 48 s on `v3.0`, 2026-12-11, Windows 11, by script for projectnewy (record in D.9, page {{page:d-9}}). Earlier: 27 s on `ad3300a` (Lab 5) |
+| NFR-08 | One unit test per rule BR-01 to BR-07; at least 80% line coverage of the rule code | Coverage report | TC-51 | PASS, local run, not CI (C.3). Unit files only (37 of 37 passed): `entry-rules.js` 81.94%, `goal-rules.js` 86.67%, the other four rule files 100%. Whole server suite (168 of 168): every rule file and `template.js` 100%. Files: `docs/final-delivery/evidence/tc-51-coverage-v3.0-unit.txt` and `tc-51-coverage-v3.0.txt` |
+| NFR-09 | Tests run in CI on every PR, against a real test database, at unit, API and browser level | CI run on a PR | TC-52 | PASS: runs 48744931098 and 48744931166 on PR #232 (C.1); the ruleset `require-ci` requires `test-and-docker` on `staging` and `main`, and `staging-requires-issue-link` also requires `server-tests-windows` on `staging` |
 
 ## C.3 Approved changes and work not complete {#c-3}
 
-> To fill: approved scope changes, and every failed, skipped or incomplete requirement or test with its reason; no requirement silently deleted, no planned check shown as passed. Source: "Approved Changes" and "Coverage Gaps" in `docs/traceability.md`. Fill: after the final release, `from v3.0`.
+Seventeen approved changes before Deliverable 2 and two after it changed contracts or scope; each has its decision and approving review. Nothing failed or was skipped on `v3.0`; the open items below are checks that differ from the plan, each with its reason.
+
+**Approved changes since Deliverable 2** (the full table of all nineteen, with links: Appendix E, page {{page:app-e}}; their reasons: B.3, page {{page:b-3}}):
+
+| Date | Change | Affected IDs | Approved by |
+|---|---|---|---|
+| 2026-12-11 | A refused-entry message goes away when the value changes (UX-04, OBS-1; ADR 0110) | FR-17, F-13, TC-177 | projectnewy proposed, phittayanan agreed in #talk; phittayanan approved PR #227 (review of `437f534`) |
+| 2026-12-11 | The desktop panel does not keep a day of another month (UX-09; ADR 0111) | FR-15, F-11, TC-178 | projectnewy proposed, phittayanan agreed in #talk; phittayanan approved PR #228 (review of `4ac2223`) |
+
+**Open items at `v3.0`:**
+
+| Item | Affected IDs | State | Reason and where it is handled |
+|---|---|---|---|
+| NFR-08 asks for a coverage report from CI; CI produces none | NFR-08, TC-51 | Met by a local run on `v3.0` | CI has no coverage step; it was planned under hardening (Issue #27) and not built. D.11, page {{page:d-11}} |
+| Outside user test on the final release not yet run | all Sprint 2 and Sprint 3 AC | Planned | UAT-01 to UAT-04 re-run with the partner team, Issue #234; D.5, page {{page:d-5}} |
+| Checks not run on the deployed app: keyboard-only use, data after a restart, cross-account writes, concurrency | NFR-03, NFR-06 | Automated suites only | Covered by the CI suites on `v3.0`; D.7 and D.8 |
+| TC-50 was run by a script on a machine with Docker installed | NFR-07, TC-50 | Passed | The 48 s holds no reading or typing time; the 15-minute target leaves the margin (D.9) |
+| TC-49 and TC-167 are reviews made on earlier commits | NFR-06, FR-16, FR-21 | Passed on `v2.0` and `v2.1` | Their automated parts passed on `v3.0`; no review was repeated |
+| TC-75 to TC-77 have no requirement ID; TC-79 and TC-80 are defined nowhere | none | Known, kept | Lab 5 technical checks; TC-80 was renamed TC-75 |
+
+**Closed since Deliverable 2:** F-16 streaks built and released (FR-20, BR-13); OBS-1 fixed (#225); TC-50 repeated on the final release.
 
 ## C.4 Final documents {#c-4}
 
-> To fill: one line per document with its status at `v3.0` and its appendix page: SRS ({{page:app-a}}), feature inventory ({{page:app-b}}), System-Level SDS ({{page:app-c}}), feature contracts with AC and STS ({{page:app-d}}), traceability details ({{page:app-e}}). Each must describe the released behaviour, including approved changes and the final data, access and deployment design. Source: the appendices of this PDF. Fill: after the final release, `from v3.0`.
+The final documents describe the released `v3.0`. The status lines of the SRS, the feature inventory and the SDS were moved to `v3.0` in Issue #238; the contracts hold no version line. The full documents are in the appendix.
+
+| Document | File | Status at `v3.0` | Page |
+|---|---|---|---|
+| SRS (FR, BR, NFR with targets) | `docs/srs.md` | All requirements built; no requirement changed since Deliverable 2 | {{page:app-a}} |
+| Feature inventory | `docs/features.md` | F-01 to F-17 accepted; F-16 in `v3.0` | {{page:app-b}} |
+| System-Level SDS (data, access, deployment) | `docs/system-sds.md` | Everything built; 20 API routes; 8 additive migrations, unchanged since `v2.1` | {{page:app-c}} |
+| Feature contracts with AC and STS | `docs/sprints/` | F-01 to F-17; ADR 0110 and ADR 0111 changes in F-11 and F-13 | {{page:app-d}} |
+| Traceability details | `docs/traceability.md` | BR → FR → AC → test maps, planned tests, coverage gaps, approved changes (the two since Deliverable 2 added in Issue #238). Its results section stays at `v2.1` (Deliverable 2); the results at `v3.0` are C.1 and C.2 | {{page:app-e}} |
