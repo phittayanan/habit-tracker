@@ -152,7 +152,7 @@ test('TC-117: a save turns the sign and the calendar colour from some to all met
   const box = page.locator(phone() ? '.day-box' : '.day-panel');
   await expect(box.locator('.state-chip')).toHaveText('½ Some goals met');
   const sleep = box.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Sleep', exact: true }) });
-  await sleep.getByRole('button', { name: '+ Check in Sleep', exact: true }).click();
+  await sleep.getByRole('button', { name: 'Add an amount to Sleep', exact: true }).click();
   await sleep.getByLabel('Hours', { exact: true }).fill('7');
   await sleep.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(sleep.getByText('7 h / 7 h', { exact: true })).toBeVisible();
@@ -255,9 +255,7 @@ test('ADR 0103: on desktop the panel stays with the List, and a save there updat
   await expect(panel).toBeVisible();
   await expect(dayBlock(page, day(0)).getByText('No entries', { exact: true })).toBeVisible();
   const water = panel.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Water', exact: true }) });
-  await water.getByRole('button', { name: '+ Check in Water', exact: true }).click();
-  await water.getByRole('button', { name: 'One more', exact: true }).click();
-  await water.getByRole('button', { name: 'Done', exact: true }).click();
+  await water.getByRole('button', { name: 'Add 1 glass to Water', exact: true }).click();
   await expect(dayBlock(page, day(0)).getByRole('listitem')).toHaveText(['Water 1 / 8 glasses (1)', 'Sleep 0 min / 7 h']);
   await expect(dayBlock(page, day(0)).getByRole('heading', { level: 3 })).toHaveText(`${shortDate(day(0))} · ✗ none met`);
 });

@@ -127,7 +127,7 @@ test('TC-178 (desktop): the panel does not keep a day of another month', async (
   const panel = box(page, today());
   const prompt = page.getByText('Choose a day.', { exact: true });
   await expect(panel).toBeVisible();
-  await panel.getByRole('button', { name: '+ Check in Water', exact: true }).click();
+  await panel.getByRole('button', { name: 'Other amount', exact: true }).click();
   await panel.getByLabel('Other amount', { exact: true }).fill('2');
   await page.getByRole('button', { name: 'Previous month', exact: true }).click();
   await expect(title(page)).toHaveText(monthTitle(previousMonthOf(today())));
@@ -176,89 +176,68 @@ test('TC-112: a day with no active goal says "No goals on this day."', async ({ 
   await expect(opened.getByText('No goals on this day.', { exact: true })).toBeVisible();
 });
 
-test('TC-113: count − / + stops at +0 and at what fits; Done saves one entry', async ({ page }) => {
+const plus = (scope, name = 'Water', what = 'glass') => scope.getByRole('button', { name: `Add 1 ${what} to ${name}`, exact: true });
+const full = (scope, name = 'Water', what = 'glass') => scope.getByRole('button', { name: `Add 1 ${what} to ${name} (day maximum reached)`, exact: true });
+const other = scope => scope.getByRole('button', { name: 'Other amount', exact: true });
+const addButton = (scope, name) => scope.getByRole('button', { name: `Add an amount to ${name}`, exact: true });
+
+test('TC-113: "+1 glass" saves one entry at once until the day maximum; no − / + or Done; a goal with a large maximum shows "Add"', async ({ page }) => {
+  await makeGoal(a, 'Walking', 'steps', 'COUNT', 1, 20000, 5000, day(-30), day(30));
   await entry(w, day(0), 10);
   await login(page);
   const opened = await openDay(page, day(0));
   const water = card(opened, 'Water');
-  await water.getByRole('button', { name: '+ Check in Water', exact: true }).click();
-  const less = water.getByRole('button', { name: 'One less', exact: true });
-  const more = water.getByRole('button', { name: 'One more', exact: true });
-  const done = water.getByRole('button', { name: 'Done', exact: true });
-  await expect(done).toBeDisabled(); await expect(less).toBeDisabled();
-  await expect(water.getByText('+0', { exact: true })).toBeVisible();
-  await more.click(); await more.click();
-  await expect(more).toBeDisabled();
-  await expect(water.getByText('+2', { exact: true })).toBeVisible();
-  await expect(water.getByText('total 12 / 8', { exact: true })).toBeVisible();
-  await less.click(); await expect(water.getByText('+1', { exact: true })).toBeVisible();
-  await more.click();
-  await done.click();
+  await expect(plus(water)).toHaveText('+1 glass');
+  await plus(water).click();
+  await expect(water.getByText('11 / 8 glasses', { exact: true })).toBeVisible();
+  await plus(water).click();
   await expect(water.getByText('12 / 8 glasses', { exact: true })).toBeVisible();
   await expect(water.getByText('✓ met', { exact: true })).toBeVisible();
-  await expect(water.locator('.entry-value')).toHaveText(['2', '10']);
-  expect(await values(w, day(0))).toEqual([10, 2]);
-  // Nothing fits any more: no Check in, and the card says so.
-  await expect(water.getByRole('button', { name: '+ Check in Water', exact: true })).toHaveCount(0);
-  await expect(water.getByText('Today is full (12 glasses).', { exact: true })).toBeVisible();
-  // The "+ Check in" button is gone, so focus goes to the card's "is full" text, not to the page.
-  await expect(water.getByText('Today is full (12 glasses).', { exact: true })).toBeFocused();
+  await expect(full(water)).toBeDisabled();
+  await expect(other(water)).toBeDisabled();
+  await expect(water.getByRole('button', { name: 'One more' })).toHaveCount(0);
+  await expect(water.getByRole('button', { name: 'Done' })).toHaveCount(0);
+  await expect(water.getByRole('button', { name: /Check in/ })).toHaveCount(0);
+  await expect(water.locator('.entry-value')).toHaveText(['1', '1', '10']);
+  expect(await values(w, day(0))).toEqual([10, 1, 1]);
+  // Steps (0 to 20,000) get "Add", not "+1" (OQ-1).
+  const walking = card(opened, 'Walking');
+  await expect(addButton(walking, 'Walking')).toBeVisible();
+  await expect(walking.getByRole('button', { name: /^Add 1 / })).toHaveCount(0);
+  await expect(other(walking)).toHaveCount(0);
 });
 
-test('TC-114: time bar moves by 15 minutes with the arrow keys, never past what fits; Check in saves whole minutes', async ({ page }) => {
-  await entry(s, day(0), 400);
+test('TC-114: a Time goal has no bar and no "+1"; "Add" opens the hour and minute boxes; 0 h 45 min is stored as 45', async ({ page }) => {
   await login(page);
   const opened = await openDay(page, day(0));
   const sleep = card(opened, 'Sleep');
-  await sleep.getByRole('button', { name: '+ Check in Sleep', exact: true }).click();
-  const bar = sleep.getByRole('slider');
-  const save = sleep.getByRole('button', { name: 'Check in', exact: true });
-  await expect(save).toBeDisabled();
-  await expect(bar).toHaveAttribute('aria-valuetext', '+0 min');
-  await bar.focus();
-  await page.keyboard.press('End');
-  await expect(bar).toHaveAttribute('aria-valuetext', '+5 h 20 min');
-  await page.keyboard.press('ArrowRight');
-  await expect(bar).toHaveAttribute('aria-valuetext', '+5 h 20 min');
-  await page.keyboard.press('Home');
-  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
-  await expect(bar).toHaveAttribute('aria-valuetext', '+45 min');
-  await expect(sleep.getByText('total 7 h 25 min', { exact: true })).toBeVisible();
-  await page.keyboard.press('ArrowLeft');
-  await expect(bar).toHaveAttribute('aria-valuetext', '+30 min');
-  await page.keyboard.press('ArrowRight');
-  await save.click();
-  await expect(sleep.getByText('7 h 25 min / 7 h', { exact: true })).toBeVisible();
-  expect(await values(s, day(0))).toEqual([400, 45]);
+  await expect(sleep.getByRole('slider')).toHaveCount(0);
+  await expect(sleep.getByRole('button', { name: /^Add 1 / })).toHaveCount(0);
+  await addButton(sleep, 'Sleep').click();
+  await expect(sleep.getByLabel('Hours', { exact: true })).toBeFocused();
+  await sleep.getByLabel('Hours', { exact: true }).fill('0');
+  await sleep.getByLabel('Minutes', { exact: true }).fill('45');
+  await sleep.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(sleep.getByText('45 min / 7 h', { exact: true })).toBeVisible();
+  expect(await values(s, day(0))).toEqual([45]);
 });
 
-test('TC-114: a pointer click on the bar sets the amount in 15-minute steps', async ({ page }) => {
-  await login(page);
-  const opened = await openDay(page, day(0));
-  const sleep = card(opened, 'Sleep');
-  await sleep.getByRole('button', { name: '+ Check in Sleep', exact: true }).click();
-  const bar = sleep.getByRole('slider');
-  const size = await bar.boundingBox();
-  // 720 minutes in 48 segments; the middle of segment 4 (index 3) is 1 h.
-  await bar.click({ position: { x: size.width * (3.5 / 48), y: size.height / 2 } });
-  await expect(bar).toHaveAttribute('aria-valuetext', '+1 h');
-});
-
-test('TC-115: the typed row saves an exact amount; a rejected save shows the API message and keeps it', async ({ page }) => {
+test('TC-115: "Other amount" opens the typed field with the range hint and saves an exact amount; a rejected save shows the API message and keeps it', async ({ page }) => {
   await login(page);
   const opened = await openDay(page, day(-1));
   const water = card(opened, 'Water');
-  await water.getByRole('button', { name: '+ Check in Water', exact: true }).click();
+  await other(water).click();
+  await expect(water.getByText('Each entry 1 – 12 glasses · up to 12 glasses in a day', { exact: true })).toBeVisible();
   await water.getByLabel('Other amount', { exact: true }).fill('2.5');
   await water.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(water.getByText('2.5 / 8 glasses', { exact: true })).toBeVisible();
   const sleep = card(opened, 'Sleep');
-  await sleep.getByRole('button', { name: '+ Check in Sleep', exact: true }).click();
+  await addButton(sleep, 'Sleep').click();
   await sleep.getByLabel('Hours', { exact: true }).fill('7');
   await sleep.getByLabel('Minutes', { exact: true }).fill('10');
   await sleep.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(sleep.getByText('7 h 10 min / 7 h', { exact: true })).toBeVisible();
-  await water.getByRole('button', { name: '+ Check in Water', exact: true }).click();
+  await other(water).click();
   await water.getByLabel('Other amount', { exact: true }).fill('20');
   await water.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(water.getByRole('alert')).toHaveText('The value must be between 1 and 12.');
@@ -266,7 +245,7 @@ test('TC-115: the typed row saves an exact amount; a rejected save shows the API
   expect(await values(w, day(-1))).toEqual([2.5]);
   expect(await values(s, day(-1))).toEqual([430]);
   // Minutes outside 0 to 59 are not sent; the typed values stay. Water still holds an unsaved 20, so opening Sleep asks first.
-  await sleep.getByRole('button', { name: '+ Check in Sleep', exact: true }).click();
+  await addButton(sleep, 'Sleep').click();
   await page.getByRole('alertdialog', { name: 'Discard 20 glasses?', exact: true }).getByRole('button', { name: 'Discard', exact: true }).click();
   await sleep.getByLabel('Hours', { exact: true }).fill('1');
   await sleep.getByLabel('Minutes', { exact: true }).fill('75');
@@ -277,21 +256,24 @@ test('TC-115: the typed row saves an exact amount; a rejected save shows the API
   await sleep.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(sleep.getByRole('alert')).toHaveText('Minutes must be 0 to 59.');
   expect(await values(s, day(-1))).toEqual([430]);
+  // Cancel closes the field and brings the buttons back.
+  await sleep.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(addButton(sleep, 'Sleep')).toBeVisible();
 });
 
-test('TC-116: closing with an unsaved amount asks first; with nothing unsaved it closes at once', async ({ page }) => {
+test('TC-116: closing with a typed amount not yet saved asks first; after a one-tap save the box closes at once', async ({ page }) => {
   test.skip(!phone(), 'phone width');
   await login(page);
   let opened = await openDay(page, day(0));
   const water = card(opened, 'Water');
-  await water.getByRole('button', { name: '+ Check in Water', exact: true }).click();
-  for (let i = 0; i < 3; i++) await water.getByRole('button', { name: 'One more', exact: true }).click();
+  await other(water).click();
+  await water.getByLabel('Other amount', { exact: true }).fill('3');
   await page.keyboard.press('Escape');
-  const ask = page.getByRole('alertdialog', { name: 'Discard +3 glasses?', exact: true });
+  const ask = page.getByRole('alertdialog', { name: 'Discard 3 glasses?', exact: true });
   await expect(ask).toBeVisible();
   await ask.getByRole('button', { name: 'Keep editing', exact: true }).click();
   await expect(ask).toHaveCount(0);
-  await expect(water.getByText('+3', { exact: true })).toBeVisible();
+  await expect(water.getByLabel('Other amount', { exact: true })).toHaveValue('3');
   // A tap outside the box.
   await page.mouse.click(5, 5);
   await expect(ask).toBeVisible();
@@ -299,28 +281,62 @@ test('TC-116: closing with an unsaved amount asks first; with nothing unsaved it
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(dayButton(page, day(0))).toBeFocused();
   expect(await values(w, day(0))).toEqual([]);
+  // A one-tap save leaves nothing unsaved.
   opened = await openDay(page, day(0));
+  await plus(card(opened, 'Water')).click();
+  await expect(card(opened, 'Water').getByText('1 / 8 glasses', { exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
   await expect(dayButton(page, day(0))).toBeFocused();
+  expect(await values(w, day(0))).toEqual([1]);
 });
 
-test('TC-116 (desktop): choosing another day with an unsaved amount asks first', async ({ page }) => {
+test('TC-116 (desktop): choosing another day with a typed amount not yet saved asks first', async ({ page }) => {
   test.skip(phone(), 'desktop width');
   await login(page);
   const panel = box(page, day(0));
-  await card(panel, 'Water').getByRole('button', { name: '+ Check in Water', exact: true }).click();
-  await card(panel, 'Water').getByRole('button', { name: 'One more', exact: true }).click();
+  await other(card(panel, 'Water')).click();
+  await card(panel, 'Water').getByLabel('Other amount', { exact: true }).fill('1');
   await goToMonth(page, day(-1));
   await dayButton(page, day(-1)).click();
-  const ask = page.getByRole('alertdialog', { name: 'Discard +1 glasses?', exact: true });
+  const ask = page.getByRole('alertdialog', { name: 'Discard 1 glasses?', exact: true });
   await expect(ask).toBeVisible();
   await ask.getByRole('button', { name: 'Keep editing', exact: true }).click();
   await expect(box(page, day(0))).toBeVisible();
   await dayButton(page, day(-1)).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'Discard', exact: true }).click();
   await expect(box(page, day(-1))).toBeVisible();
+});
+
+test('TC-190: Undo of the latest "+1" stays until the next action; a second "+1" replaces the message', async ({ page }) => {
+  await login(page);
+  const opened = await openDay(page, day(0));
+  const water = card(opened, 'Water');
+  const status = water.getByRole('status');
+  await plus(water).click();
+  await expect(status).toContainText('Added 1 glass to Water');
+  await status.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(status).toHaveText('Removed 1 glass from Water');
+  await expect(water.getByText('0 / 8 glasses', { exact: true })).toBeVisible();
+  expect(await values(w, day(0))).toEqual([]);
+  // Two taps, one Undo: only the latest entry goes.
+  await plus(water).click();
+  await expect(water.getByText('1 / 8 glasses', { exact: true })).toBeVisible();
+  await plus(water).click();
+  await expect(water.getByText('2 / 8 glasses', { exact: true })).toBeVisible();
+  await expect(status).toContainText('Added 1 glass to Water');
+  await status.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(water.getByText('1 / 8 glasses', { exact: true })).toBeVisible();
+  expect(await values(w, day(0))).toEqual([1]);
+  // No timeout: still there after 10 s; another control removes Undo and keeps the entry.
+  await plus(water).click();
+  await expect(status.getByRole('button', { name: 'Undo', exact: true })).toBeVisible();
+  await page.waitForTimeout(10000);
+  await expect(status.getByRole('button', { name: 'Undo', exact: true })).toBeVisible();
+  await other(water).click();
+  await expect(status.getByRole('button', { name: 'Undo', exact: true })).toHaveCount(0);
+  expect(await values(w, day(0))).toEqual([1, 1]);
 });
 
 test('TC-130: menu Calendar, Goals, Templates; Goals opens the Sprint 1 goals page; Manager is refused', async ({ page }) => {
@@ -346,7 +362,7 @@ test('TC-130: menu Calendar, Goals, Templates; Goals opens the Sprint 1 goals pa
   await expect(page.getByText('This page is not available for your role.', { exact: true })).toBeVisible();
 });
 
-test('TC-47/TC-48: no horizontal scroll; open a day, check in by counter and typed row, and close, keyboard only', async ({ page }) => {
+test('TC-47/TC-48: no horizontal scroll; open a day, check in by "+1" and the typed field, and close, keyboard only', async ({ page }) => {
   await login(page);
   expect(await fits(page)).toBe(true);
   const target = dayButton(page, day(0));
@@ -357,27 +373,24 @@ test('TC-47/TC-48: no horizontal scroll; open a day, check in by counter and typ
   await expect(opened).toBeVisible();
   expect(await fits(page)).toBe(true);
   const water = card(opened, 'Water');
-  const open = water.getByRole('button', { name: '+ Check in Water', exact: true });
-  for (let i = 0; i < 20 && !(await open.evaluate(el => el === document.activeElement)); i++) await page.keyboard.press('Tab');
-  await expect(open).toBeFocused();
+  const one = plus(water);
+  for (let i = 0; i < 20 && !(await one.evaluate(el => el === document.activeElement)); i++) await page.keyboard.press('Tab');
+  await expect(one).toBeFocused();
   await page.keyboard.press('Enter');
-  const more = water.getByRole('button', { name: 'One more', exact: true });
-  await expect(more).toBeFocused();
-  await page.keyboard.press('Enter'); await page.keyboard.press('Enter');
-  await page.keyboard.press('Tab');
-  await expect(water.getByRole('button', { name: 'Done', exact: true })).toBeFocused();
+  await expect(water.getByText('1 / 8 glasses', { exact: true })).toBeVisible();
+  await expect(one).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(water.getByText('2 / 8 glasses', { exact: true })).toBeVisible();
-  await expect(open).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(other(water)).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(more).toBeFocused();
-  for (let i = 0; i < 6 && !(await water.getByLabel('Other amount', { exact: true }).evaluate(el => el === document.activeElement)); i++) await page.keyboard.press('Tab');
   await expect(water.getByLabel('Other amount', { exact: true })).toBeFocused();
   await page.keyboard.type('1.5');
   await expect(water.getByLabel('Other amount', { exact: true })).toHaveValue('1.5');
   await page.keyboard.press('Enter');
   await expect(water.getByText('3.5 / 8 glasses', { exact: true })).toBeVisible();
-  expect(await values(w, day(0))).toEqual([2, 1.5]);
+  await expect(one).toBeFocused();
+  expect(await values(w, day(0))).toEqual([1, 1, 1.5]);
   expect(await fits(page)).toBe(true);
   if (phone()) {
     await page.keyboard.press('Escape');
@@ -391,32 +404,24 @@ const tabTo = async (page, locator, max = 30) => {
   await expect(locator).toBeFocused();
 };
 
-test('TC-47/TC-48: time bar, Check in and the Exact row, keyboard only', async ({ page }) => {
+test('TC-47/TC-48: Time "Add" and the hour and minute boxes, keyboard only', async ({ page }) => {
   await login(page);
   await tabTo(page, dayButton(page, day(0)), 80);
   await page.keyboard.press('Enter');
   const opened = box(page, day(0));
   const sleep = card(opened, 'Sleep');
-  const open = sleep.getByRole('button', { name: '+ Check in Sleep', exact: true });
+  const open = addButton(sleep, 'Sleep');
   await tabTo(page, open);
   await page.keyboard.press('Enter');
-  const bar = sleep.getByRole('slider');
-  await expect(bar).toBeFocused();
-  await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
-  await expect(bar).toHaveAttribute('aria-valuetext', '+30 min');
-  await tabTo(page, sleep.getByRole('button', { name: 'Check in', exact: true }), 5);
-  await page.keyboard.press('Enter');
-  await expect(sleep.getByText('30 min / 7 h', { exact: true })).toBeVisible();
-  await expect(open).toBeFocused();
-  await page.keyboard.press('Enter');
-  await tabTo(page, sleep.getByLabel('Hours', { exact: true }), 6);
+  await expect(sleep.getByLabel('Hours', { exact: true })).toBeFocused();
   await page.keyboard.type('6');
   await page.keyboard.press('Tab');
   await expect(sleep.getByLabel('Minutes', { exact: true })).toBeFocused();
   await page.keyboard.type('15');
   await page.keyboard.press('Enter');
-  await expect(sleep.getByText('6 h 45 min / 7 h', { exact: true })).toBeVisible();
-  expect(await values(s, day(0))).toEqual([30, 375]);
+  await expect(sleep.getByText('6 h 15 min / 7 h', { exact: true })).toBeVisible();
+  await expect(open).toBeFocused();
+  expect(await values(s, day(0))).toEqual([375]);
   expect(await fits(page)).toBe(true);
 });
 
@@ -434,17 +439,17 @@ test('TC-47/TC-48 with TC-116: Keep editing and Discard by keyboard; focus stays
   await page.keyboard.press('Tab');
   await expect(close).toBeFocused();
   const water = card(opened, 'Water');
-  await tabTo(page, water.getByRole('button', { name: '+ Check in Water', exact: true }));
+  await tabTo(page, other(water));
   await page.keyboard.press('Enter');
-  const more = water.getByRole('button', { name: 'One more', exact: true });
-  await expect(more).toBeFocused();
-  await page.keyboard.press('Enter'); await page.keyboard.press('Enter');
+  const typed = water.getByLabel('Other amount', { exact: true });
+  await expect(typed).toBeFocused();
+  await page.keyboard.type('2');
   await page.keyboard.press('Escape');
-  const ask = page.getByRole('alertdialog', { name: 'Discard +2 glasses?', exact: true });
+  const ask = page.getByRole('alertdialog', { name: 'Discard 2 glasses?', exact: true });
   await expect(ask.getByRole('button', { name: 'Keep editing', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(ask).toHaveCount(0);
-  await expect(more).toBeFocused();
+  await expect(typed).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(ask).toBeVisible();
   await page.keyboard.press('Tab');
