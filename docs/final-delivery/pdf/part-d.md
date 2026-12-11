@@ -242,8 +242,50 @@ The `v3.1` release (tag on `1a49afc`) changed no setup file since `v3.0`: nothin
 
 ## D.10 Product Definition of Done review {#d-10}
 
-> To fill: each DoD item (required behaviour, tests, review and integration, independent acceptance, deployment, documents, configuration) with met / not met and the page of its evidence. Source: D.1 to D.9 and Parts A to C. Fill: after the final release, `from v3.1`.
+Seven of the eight Definition of Done items are met on `v3.1`; one, independent acceptance, is not met yet because the UAT of Issue #234 has not been run. The items restate the Product Definition of Done of Sprint 1 (`docs/sprints/sprint-1/README.md`, "Product Definition of Done") and add independent acceptance and deployment, as FD §3.4 asks. Each row names the page of its evidence.
+
+| # | DoD item | Verdict | Evidence |
+|---|---|---|---|
+| 1 | The required behaviour is implemented on `main` | **Met** | `v3.1` is `main` at `1a49afc`; the features F-01 to F-17 are in the completion table, A.1, page {{page:a-1}}; approved changes and work not complete, C.3, page {{page:c-3}}; 15 checks on the deployed app, D.7, page {{page:d-7}} |
+| 2 | The planned verification was executed | **Met** for the automated tests; the independent UAT is item 5 | server 168 of 168 and browser 148 passed, 12 skipped, on the final commit, D.1, page {{page:d-1}}; CI runs, D.2, page {{page:d-2}}; results matrix, C.1, page {{page:c-1}} |
+| 3 | The tests are meaningful and pass | **Met** | no failed test and no required test disabled; the 12 skipped are width conditions that run at the other width, D.1; two test excerpts, D.3, page {{page:d-3}}; red before green, B.4, page {{page:b-4}} |
+| 4 | Review and integration are complete | **Met** | each change has its Issue, branch and a PR reviewed by the other student; the release PR #241 has two approvals and `main` is tagged `v3.1`; release and history table, B.1, page {{page:b-1}}; Issue and PR chains, B.2 and B.5, pages {{page:b-2}} and {{page:b-5}} |
+| 5 | Independent acceptance | **Not met yet** | the Lab 6 cases UAT-01 to UAT-04 are to be run on `v3.1` by a tester who is not a developer (Issue #234); D.5, page {{page:d-5}}, has the result when it exists |
+| 6 | Deployment through the pipeline and durable data | **Met** | `deploy.yml` run, revision and 15 checks, D.7, page {{page:d-7}}; data identical before and after the deploy, D.8, page {{page:d-8}} |
+| 7 | Setup, configuration and documents are current | **Met** | clean clone in 40 s, D.9, page {{page:d-9}} and D.4, page {{page:d-4}}; no secret in Git; final documents, C.4, page {{page:c-4}} |
+| 8 | Incomplete work and AI use are declared | **Met** | limitations, debt, open defects and blockers, D.11, page {{page:d-11}}; AI-use declaration, B.7, page {{page:b-7}} |
+
+Two things behind the verdicts: the "Human check" column of some per-Issue AI-use files (`docs/ai-use/`) for the last days of work is still being filled in by the students, and D.5 is empty until the UAT is run.
 
 ## D.11 Known defects, limitations, technical debt and blockers {#d-11}
 
-> To fill: the one known-limitations list of this PDF, plus technical debt (a design or implementation compromise, not an unfinished feature) and open defects, each with impact and next action; unresolved blockers stated plainly. Other parts refer here. Source: D.6, `docs/deliverable-2/readiness-and-plan.md` open items, the `v3.1` release record. Fill: after the final release, `from v3.1`.
+No defect Issue and no blocker is open on `v3.1`. This is the one list of limitations, technical debt, open defects and blockers of this PDF; other parts refer here. Sources: D.6, the usability check in [#27](https://github.com/phittayanan/habit-tracker/issues/27), `docs/deliverable-2/readiness-and-plan.md` (open items), the [v3.1 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.1-release.md) section 8.
+
+**Known limitations** (the product works; these are what it does not do or does less well)
+
+| Limitation | Impact | Next action |
+|---|---|---|
+| Errors on the goal and template forms do not name the field (UX-01, UX-03); a negative range shows as `-5––1` (UX-02) | a person may need a second look to find the wrong field | fix after the final delivery |
+| First use and the streak rules are not explained (UX-05, UX-12); goal details, the check-in panel, date formats, template columns, success messages and the month arrows can be clearer (UX-06, UX-07, UX-10, UX-11, UX-13, UX-14) | slower for a new user; no task is blocked ("None blocks a task" in the check of #27) | fix after the final delivery |
+| Today shows red until the goal is met (UX-08; ADR 0070) | by design, can look like a failure | decide after the final delivery |
+| No dark mode ([ADR 0112](https://github.com/phittayanan/habit-tracker/blob/staging/docs/adr/0112-calm-visual-style.md)) | none for the requirements | not planned |
+| The behaviour changes of the UI proposal are not built: a today summary card, quick check-in buttons, a goals page of cards | none for the requirements | separate Issue after the final delivery, if wanted |
+| On a phone the Manager's template list is a card per template without Kind, Unit and Range labels; its table roles were checked in Chromium only ([ADR 0113](https://github.com/phittayanan/habit-tracker/blob/staging/docs/adr/0113-button-roles-and-whole-words.md)) | a screen reader in another browser may read it differently | check with another browser and a screen reader |
+| A template or a goal cannot be deleted in the app | the test templates and goals made by the checks stay in the demo accounts (for example `PD-v30 Count`, `PD-v31 Count`) | say so in the demo; remove them only by a tested SQL run by a human (ADR 0059) |
+| Failed-login limiting is excluded (OP-01.11) | repeated password guesses are not slowed down | not planned for this course project |
+
+**Not checked on the deployed app:** keyboard-only use; the reminder on `v3.1` (checked on `v2.1`); concurrent requests; a restart of the service or of the database; a restore from the backup; some cross-account API requests; the Manager's template list of Issue #247 (checked in CI and in a screen review, not by the deployed script).
+
+**Technical debt** (a design or test compromise, not an unfinished feature)
+
+| Debt | Impact | Next action |
+|---|---|---|
+| A rollback does not undo a migration | going back to an older tag keeps newer tables | fix forward; take a backup before each release (done for `v3.1`: `before-v3.1-release`) |
+| `server-tests-windows` is a required check on `staging` only; on `main` only `test-and-docker` is required | a Windows failure alone would not block a release PR | read its result on each release PR (`success` on #241) |
+| CI does not produce the NFR-08 coverage report | the 80% line-coverage target of the rule code has no CI number | add the report after the final delivery |
+| Some date tests depend on the clock; TC-158 and TC-159 failed once across midnight (#242, fixed in #243) | a flaky run near 00:00 Asia/Bangkok | the opt-in test clock of ADR 0108 is the way to pin a date |
+| The release step "sync `main` into `staging`" was skipped once and the release PR could not merge (v3.1 record section 2) | a few minutes lost | keep step 6.2.2 of `deployment.md` as the first release step |
+
+**Open defects:** none as a GitHub Issue (D.6, page {{page:d-6}}). The Deliverable 2 register names three items without an Issue: CR-16, CR-17 and CR-18, with their state, in D.6.
+
+**Blockers:** none. Work not yet done when this PDF was written, and not a blocker of the product: the independent UAT of Issue #234 (D.5) and the demonstration video (Part E).
