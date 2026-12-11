@@ -82,6 +82,7 @@ const focusContrast = page => page.evaluate(() => {
 test('TC-179 (phone): the Participant menu is at the bottom; the day box is a bottom sheet over it; the Manager menu stays at the top; no page scrolls sideways', async ({ page }) => {
   test.skip(!phone(), 'TC-179 is the phone layout');
   for (const name of ['Steps', 'Fruit', 'Reading', 'Stretch', 'Tea', 'Walks']) await makeGoal(a, name, 'times', 'COUNT', 0, 50, 5, day(-5), day(5));
+  await entry(w, day(0), 3);
   await login(page);
   const height = await viewportHeight(page);
   await expect(menu(page).getByRole('link')).toHaveText(['Calendar', 'Goals', 'Templates']);
@@ -97,6 +98,15 @@ test('TC-179 (phone): the Participant menu is at the bottom; the day box is a bo
   expect(Math.abs(shape.y + shape.height - height)).toBeLessThanOrEqual(1);
   expect(shape.height).toBeLessThanOrEqual(height * 0.85 + 1);
   await expect(close).toBeInViewport();
+  // W's entry row: one line inside the box, its Edit and Delete inside the box's width.
+  const row = sheet.locator('li.entry-row').first();
+  await expect(row.getByRole('button', { name: /^Edit / })).toBeVisible();
+  const rowBox = await row.boundingBox(); const edges = await sheet.boundingBox();
+  for (const name of [/^Edit /, /^Delete /]) {
+    const b = await row.getByRole('button', { name }).boundingBox();
+    expect(b.x + b.width).toBeLessThanOrEqual(edges.x + edges.width);
+    expect(Math.abs(b.y - rowBox.y)).toBeLessThan(rowBox.height);
+  }
   // The sheet covers the menu: the point in the middle of the menu belongs to the sheet's layer, not the menu.
   const covered = await page.evaluate(({ x, y }) => !document.querySelector('nav[aria-label="Role menu"]').contains(document.elementFromPoint(x, y)), { x: bar.x + bar.width / 2, y: bar.y + bar.height / 2 });
   expect(covered).toBe(true);
@@ -112,6 +122,16 @@ test('TC-179 (phone): the Participant menu is at the bottom; the day box is a bo
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     expect(await fits(page)).toBe(true);
   }
+
+  // At exactly 600 px the app is in its desktop layout: menu at the top, not fixed; the day opens in the side panel.
+  await page.setViewportSize({ width: 600, height: 800 });
+  await menu(page).getByRole('link', { name: 'Calendar', exact: true }).click();
+  await expect(page).toHaveURL(/\/calendar$/);
+  await dayButton(page, day(0)).click();
+  await expect(page.getByRole('region', { name: heading(day(0)), exact: true })).toBeVisible();
+  expect(await menu(page).evaluate(el => getComputedStyle(el).position)).not.toBe('fixed');
+  expect((await menu(page).boundingBox()).y).toBeLessThan(400);
+  await page.setViewportSize({ width: 375, height });
 
   await page.getByRole('button', { name: 'Log out', exact: true }).click();
   await login(page, 'manager1', /\/templates$/);
