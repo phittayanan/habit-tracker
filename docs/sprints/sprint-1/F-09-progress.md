@@ -73,6 +73,11 @@ Progress is part of the goal list (SDS 4.4), so there is no new path.
 ```
 `daysMet` and `daysSoFar` are integers, with `daysMet <= daysSoFar`. Errors: 401, 403.
 
+**v3.2 (AC-09.13, ADR 0114, Issue #260).** Each item of `GET /api/goals` also has three read-only fields, computed from the stored entries and target versions (no schema change):
+- `todayTotal`: the sum of today's entries (Asia/Bangkok), a number (0 when none).
+- `history`: 12 objects, oldest first, today last (today and the 11 days before): `{ "date": "2026-12-12", "total": 5, "met": true }`. `met` is whether the day total reached that day's target version; `null` for a day before the start date or after the end date. Totals add as whole hundredths, as AC-09.9.
+- `bestStreak`: as F-16 section 7 (also in the list from `v3.2`).
+
 ## 8. Data
 
 No new table and no migration. Progress is computed from `Goal` and `Entry` (F-07, F-08).
@@ -97,6 +102,7 @@ No new table and no migration. Progress is computed from `Goal` and `Entry` (F-0
 | AC-09.8 | An anonymous caller gets 401 `UNAUTHENTICATED` and a Manager gets 403 `FORBIDDEN` on `GET /api/goals` |
 | AC-09.9 | Several entries on one day are added before the comparison: two entries each below the target meet the day when their total reaches it, the day counts once, and the sum is exact (0.7 + 0.1 meets a target of 0.8; added as binary floating point it would give 0.7999999999999999 and miss it) |
 | AC-09.10 | On the goals page, saving a first partial entry leaves the day not met; saving a second entry that brings the total to the target makes it met, also after the app restarts |
+| AC-09.13 | (v3.2) `GET /api/goals` gives, per goal, today's total (`todayTotal`), the 12-day history (`history`: today and the 11 days before, each `{date, total, met}`, `met` `null` outside the goal period) and `bestStreak`, read-only and computed from the stored entries and targets, with no schema change; `v3.1` lacks all three. Owner-only as AC-10.1; anonymous 401, Manager 403 |
 
 ## 10. Test specification
 
@@ -109,6 +115,7 @@ Dates in tests (decided on PR #29, OP-07.9): `D` is today in Asia/Bangkok. Brows
 | TC-59 | AC-09.6, AC-09.7, AC-09.8 | Browser and API | Seeded Manager, Participants A and B; no template named "Sleep"; A has no goal | Journey: the Manager logs in and creates the template "Sleep" through the UI; A logs in and creates a goal starting `D` on it; A reads the goals page ("0 of 1 days met"); A records a value that meets the target for `D`; A reads the page again ("1 of 1 days met"); restart the app; read again. Also call `GET /api/goals` as Manager and with no session | The page shows "0 of 1", then "1 of 1", and "1 of 1" after the restart; Manager gets `403 FORBIDDEN`; anonymous gets `401 UNAUTHENTICATED` |
 | TC-87 | AC-09.9 | Unit | `today` = 2026-11-10; goal from 2026-11-01, target 30, entries 11-01: 10 and 20; 11-02: 10 and 19.99; 11-03: 30 and 5. Second goal, target 0.8, entries 11-01: 0.7 and 0.1 | Compute progress | First goal `daysMet` 2 of 10 (11-01 and 11-03); second goal `daysMet` 1 |
 | TC-88 | AC-09.10 | Browser and API | A logged in; goal starting `D` with target 30 | Record 10 for `D`, read the page; record 20, read it; restart the app; read again | "0 of 1 days met", then "1 of 1 days met", and "1 of 1" after the restart |
+| TC-189 | AC-09.13 | API | A with goals that have entries on several of the last 12 days, a goal not yet started on some of those days, a target change, an ended goal; B; a Manager | Read `GET /api/goals` as A, B, the Manager and anonymous; read `GET /api/goals/:id` as A | `todayTotal`, `history` (12 items oldest first, today last, `{date, total, met}`, `met` `null` outside the period, each day against its own target) and `bestStreak` agree with the entries and with the detail; B sees only B's goals; 403; 401 (`server/test/goal-overview.test.js`) |
 
 ## 11. Definition of done
 
@@ -137,6 +144,7 @@ Dates in tests (decided on PR #29, OP-07.9): `D` is today in Asia/Bangkok. Brows
 | 2026-11-27 | Lab 7, Issue #139: a day is met by its day total (BR-07; AC-09.1, AC-09.2, AC-09.6 revised, AC-09.9 and AC-09.10 added; TC-87, TC-88; ADR 0061). TC-31, TC-32 and TC-59 keep their expected results | projectnewy (author); agreed by phittayanan in the [review of 6f27fac](https://github.com/phittayanan/habit-tracker/pull/143#pullrequestreview-6079956119) |
 | 2026-11-27 | Review of PR #143: the exactness example in AC-09.9 and TC-87 is now 0.7 + 0.1 against 0.8, because the old one could not fail; OP-09.4 | projectnewy (author); re-checked by phittayanan in the [re-check of eda4c6b](https://github.com/phittayanan/habit-tracker/pull/143#pullrequestreview-6083813777) |
 | 2026-11-27 | Issue #150: days met uses the target of each day (section 3) | pending (reviewer phittayanan) |
+| 2026-12-12 | v3.2, Issue #260 (B1): AC-09.13 and TC-189 copied from `docs/features.md` with the field names `todayTotal`, `history` and `bestStreak` (section 7); the field names other than `bestStreak` are an open question in `docs/ai-use/260.md` | pending (reviewer projectnewy) |
 
 ## 14. Implementation evidence — Issue #44
 

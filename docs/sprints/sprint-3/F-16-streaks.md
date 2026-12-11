@@ -73,7 +73,8 @@ Boundaries: the first day of a goal; the last day, today; the day after the end 
 Errors use the ADR 0025 body.
 
 - **`GET /api/goals`** (F-07, F-09): each goal also has `"currentStreak": 3`, or `null` for an ended goal.
-- **`GET /api/goals/:id`** (Participant): 200 `{ "goal": { ...the GET /api/goals item, "bestStreak": 5 } }`.
+- **`GET /api/goals/:id`** (Participant): 200 `{ "goal": { ...the GET /api/goals item, "bestStreak": 5 } }`. From `v3.2` the detail leaves out the list-only fields `todayTotal` and `history` (below).
+- **v3.2 (AC-09.13, TC-189, ADR 0114, Issue #260).** Each `GET /api/goals` item also has `"bestStreak": 5` (the same number as the detail), `todayTotal` and `history` (12 days oldest first, today last, each `{ "date", "total", "met" }`, `met` `null` outside the goal period; F-09 section 7).
 - **`GET /api/calendar`** (F-11): in the item of today only, each goal also has `currentStreak`, counted from all of the goal's entries, also those before the requested month. Items of other days leave the field out (no `null`: `null` means an ended goal). A month without today has no `currentStreak` anywhere.
 
 ## 8. Data
@@ -134,3 +135,4 @@ No new table, column or migration.
 | 2026-11-27 | First draft (Issue #157) | phittayanan approved PR #174 ([review of 4010b68](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089586014)) |
 | 2026-11-27 | [Review of 95c47f8](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089036219) of PR #174: phittayanan agreed to the decisions and drafted points | phittayanan approved PR #174 ([review of 4010b68](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089586014)) |
 | 2026-11-30 | OP-16.4 edge cases (Issue #205): sections 2, 4, 6, 7, 9 (AC-16.7, AC-16.8), 10 (TC-161, TC-163, TC-164, new TC-176), 12 | phittayanan (chat, 2026-11-30); projectnewy reviews in the PR |
+| 2026-12-12 | v3.2, Issue #260 (B1): section 7 gains `bestStreak`, `todayTotal` and `history` in the list (AC-09.13, TC-189); TC-163 compares the detail with the list item less `todayTotal` and `history` | pending (reviewer projectnewy) |
