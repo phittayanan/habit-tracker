@@ -134,7 +134,7 @@ Goal implementation evidence: [Issue #40](goal-implementation-evidence.md). AC-0
 
 ## Planned tests
 
-Names from the "Tested by" and "Verification" columns of the SRS. Auth implementation and API/unit/browser results are linked above; other tests are still planned.
+Names from the "Tested by" and "Verification" columns of the SRS. At `v3.0` (2026-12-11, Issue #238) every test below is written: 144 of the 148 pass by name in the release CI, and the other four are a timed run (TC-50), a coverage run (TC-51), the CI run itself (TC-52) and a review (TC-167); results in the Final Delivery PDF, Part C.
 
 | Test ID | Planned test | Level |
 |---|---|---|
