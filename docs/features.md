@@ -26,11 +26,11 @@ Part B of Deliverable 1 (Issue #5). Each feature groups SRS requirements (`docs/
 
 Every FR-01 to FR-23 appears in exactly one feature. Every BR-01 to BR-15 appears in at least one; BR-03, BR-06 and BR-08 are shared by the rows shown.
 
-## Status at `v2.1`
+## Status at `v3.0`
 
-Issue #161, read 2026-11-28. States: **planned** (contract only), **in progress** (code Issue started, not merged), **implemented** (merged into `staging`), **tested** (its planned tests pass on the version named), **accepted** (in a tag on `main` whose release PR the other student approved). Test results per requirement: `docs/traceability.md`, "Results at `v2.1`". Sprint 2 and Sprint 3 detail: `docs/deliverable-2/status.md`.
+Issue #238, read 2026-12-11 (Issue #161 wrote the table at `v2.1`). States: **planned** (contract only), **in progress** (code Issue started, not merged), **implemented** (merged into `staging`), **tested** (its planned tests pass on the version named), **accepted** (in a tag on `main` whose release PR the other student approved). Test results per requirement at `v3.0`: Final Delivery PDF Part C. Sprint 2 and Sprint 3 detail: `docs/deliverable-2/status.md`.
 
-| Feature | Sprint | Contract | Build Issue and PR | State at `v2.1` | Accepted in |
+| Feature | Sprint | Contract | Build Issue and PR | State at `v3.0` | Accepted in |
 |---|---|---|---|---|---|
 | F-01 Login, logout and session | 1 | `sprints/sprint-1/` (#30) | #32, PR #34 | accepted | `v1.0`; NUL-username fix `v1.4` |
 | F-02 Role layout and endpoint protection | 1 | `sprints/sprint-1/` (#30) | #32, PR #34 | accepted | `v1.0` |
@@ -42,15 +42,15 @@ Issue #161, read 2026-11-28. States: **planned** (contract only), **in progress*
 | F-08 Daily entry recording | 1; Time value 2 | `sprints/sprint-1/` (#28); kind #151 | #42, PR #43; several per day #140, PR #146; kind #168, PR #173 | accepted | `v1.0`; several per day `v1.5`; Time value `v2.0` |
 | F-09 Progress (days met) | 1 | `sprints/sprint-1/` (#28) | #44, PR #51 | accepted | `v1.0` |
 | F-10 Participant data privacy | 1 | `sprints/sprint-1/` (#28) | #44, PR #51 | accepted | `v1.0` |
-| F-11 Month calendar and side panel | 2 | `sprints/sprint-2/F-11-month-calendar.md` (#151) | #155, PR #180 | accepted | `v2.0` |
+| F-11 Month calendar and side panel | 2 | `sprints/sprint-2/F-11-month-calendar.md` (#151) | #155, PR #180; panel month #226, PR #228 | accepted | `v2.0`; panel month `v3.0` |
 | F-12 Calendar day colours | 2 | `sprints/sprint-2/F-12-day-colours.md` (#151) | #156, PR #185 | accepted | `v2.0` |
-| F-13 Entry edit and delete | 2 | `sprints/sprint-2/F-13-entry-edit-delete.md` (#150) | #154, PR #184 | accepted | `v2.0` |
+| F-13 Entry edit and delete | 2 | `sprints/sprint-2/F-13-entry-edit-delete.md` (#150) | #154, PR #184; message cleared #225, PR #227 | accepted | `v2.0`; message cleared `v3.0` |
 | F-14 Goal change | 2 | `sprints/sprint-2/F-14-goal-change.md` (#150) | #153, PR #176 | accepted | `v2.0` |
 | F-15 Calendar and List history | 2 | `sprints/sprint-2/F-15-calendar-list.md` (#151) | #156, PR #185 | accepted | `v2.0` |
-| F-16 Streaks | 3 | `sprints/sprint-3/F-16-streaks.md` (#157, OP-16.4 in #205) | #205, PR pending | **built, in review** | not released |
+| F-16 Streaks | 3 | `sprints/sprint-3/F-16-streaks.md` (#157, OP-16.4 in #205) | #205, PR #206 | accepted | `v3.0` |
 | F-17 Stored reminder | 3 | `sprints/sprint-3/F-17-stored-reminder.md` (#157) | #158, PR #183 | accepted | `v2.1` |
 
-"Accepted" here is the team's release acceptance. No outside user test has run on `v2.0` or `v2.1`.
+"Accepted" here is the team's release acceptance. No outside user test has run on `v2.0`, `v2.1` or `v3.0` yet (UAT re-run on the final release: Issue #234).
 
 ## Cross-cutting requirements
 
@@ -70,7 +70,7 @@ These NFRs apply to many features or to the system as a whole. Each links to the
 
 ## Acceptance Criteria
 
-Acceptance criteria (AC) are not written here; each feature's AC are in its contract, with stable AC IDs and planned test IDs: Sprint 1 in `docs/sprints/sprint-1/`, Sprint 2 in `docs/sprints/sprint-2/`, Sprint 3 in `docs/sprints/sprint-3/`. Every feature F-01 to F-17 has a contract at `v2.1`. The AC column of `docs/traceability.md` lists them.
+Acceptance criteria (AC) are not written here; each feature's AC are in its contract, with stable AC IDs and planned test IDs: Sprint 1 in `docs/sprints/sprint-1/`, Sprint 2 in `docs/sprints/sprint-2/`, Sprint 3 in `docs/sprints/sprint-3/`. Every feature F-01 to F-17 has a contract at `v3.0`. The AC column of `docs/traceability.md` lists them.
 
 ## Open points for the students
 

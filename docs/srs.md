@@ -2,7 +2,7 @@
 
 Part A of Deliverable 1 (Issue #4). Every requirement cites the ADR it comes from. Where no ADR settles a point, it is listed in section 6.3 as an open point for the students. Nothing here is decided beyond the ADRs.
 
-**Status at `v2.1`** (commit `9b09bfe`, 2026-11-28; Deliverable 2 Part D, Issue #161): FR-01 to FR-19 and FR-21 to FR-23 are built, and their planned tests pass in the release CI. FR-20 (streaks, Sprint 3) is not built; its tests are not written. Every NFR has a result at `v2.1` except NFR-07 (the timed clean-clone run, not repeated since Lab 5); NFR-08's coverage is a local run, not CI. Per-requirement results: `docs/traceability.md`, "Results at `v2.1`".
+**Status at `v3.0`** (commit `08c283f`, 2026-12-11; Final Delivery Part C, Issue #238): FR-01 to FR-23 are built, and every planned automated test passes in the CI runs of the release. Every NFR has a result at `v3.0`; NFR-08's coverage is a local run, not CI. Per-requirement results: Final Delivery PDF Part C. The status at `v2.1` (Deliverable 2) is in the history of this file.
 
 ## 1. Introduction
 
@@ -195,3 +195,4 @@ The team cannot settle these. They are open points in the handouts (`docs/design
 | 2026-11-27 | Issue #157: A-10 decided | phittayanan, [review of 4010b68](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089586014) of PR #174 |
 | 2026-11-28 | Issue #161: status line at `v2.1`; Sprint 1 due date with its LEB2 source (1.2); ADR range (6.2). No requirement changed | projectnewy approved PR #202 ([review of 544723b](https://github.com/phittayanan/habit-tracker/pull/202#pullrequestreview-6098179475)) |
 | 2026-11-29 | Issue #203: BR-04 and A-11 say the Sprint 1 limit on editing entries ended in `v2.0`. No requirement changed. Row added in Issue #219 | phittayanan, [review of 567018d](https://github.com/phittayanan/habit-tracker/pull/204#pullrequestreview-6102331298) of PR #204 |
+| 2026-12-11 | Issue #238: status line at `v3.0`. No requirement changed | in review |
