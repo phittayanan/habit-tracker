@@ -2,7 +2,7 @@
 
 Part C of Deliverable 1 (Issue #6). The design is built from the ADRs (`docs/adr/`) and the requirements in `docs/srs.md`. Each section cites its source. Where no ADR or SRS line settles a point, the design gives a **proposal** and lists it in section 8.2. On PR #23 phittayanan answered the open points S-1 to S-14; those answers are recorded in 8.2 as decided, and S-15 to S-17 are new and still open. Nothing here changes a requirement or an ADR. Per-feature detail (exact request and response shapes, acceptance criteria) belongs to the Sprint 1 contracts (Part E).
 
-**Status at `v3.0`** (commit `08c283f`, 2026-12-11; Final Delivery Part C, Issue #238): everything in this document is built; `v3.0` added the Sprint 3 streaks (F-16): the goal detail page `/goals/:id`, `GET /api/goals/:id` and the streak values. Sections 3.1, 3.2, 3.5, 4.1 and 4.4 mark what is built. Schema at `v3.0`: 8 Prisma migrations, all additive (3.6), the same as at `v2.1`.
+**Status at `v3.1`** (commit `1a49afc`, 2026-12-12; Final Delivery Part C, Issue #238): everything in this document is built; `v3.0` added the Sprint 3 streaks (F-16): the goal detail page `/goals/:id`, `GET /api/goals/:id` and the streak values. `v3.1` changed only the look of the screens (ADR 0112, ADR 0113); `server/` is the same as at `v3.0`. Sections 3.1, 3.2, 3.5, 4.1 and 4.4 mark what is built. Schema at `v3.1`: 8 Prisma migrations, all additive (3.6), the same as at `v2.1`.
 
 ## 1. Overview
 
@@ -433,4 +433,4 @@ The SRS and `docs/features.md` need a one-line change for each of these two; bot
 | 2026-11-27 | Issue #158: `GoalReminder` table, deleted with its goal (3.5); decision list (8.1). ADR 0099 | projectnewy, [review of 3714141](https://github.com/phittayanan/habit-tracker/pull/183#pullrequestreview-6096383972) of PR #183 |
 | 2026-11-28 | Issue #161: status line at `v2.1`; GoalTarget and GoalReminder fields from the migrations and the entity diagram (3.1, 3.2); built marks (3.5, 4.1, 4.4). No design changed | projectnewy approved PR #202 ([review of 544723b](https://github.com/phittayanan/habit-tracker/pull/202#pullrequestreview-6098179475)) |
 | 2026-11-29 | Issue #203: `daily_target` is also above the template's `min_value` (data model and SRS A-4 note; ADR 0054); required checks per branch in the CI row. Row added in Issue #219 | phittayanan, [review of 567018d](https://github.com/phittayanan/habit-tracker/pull/204#pullrequestreview-6102331298) of PR #204 |
-| 2026-12-11 | Issue #238: status line, 3.1, 3.5, 4.1 and 4.4 at `v3.0` (F-16 released). No design changed | in review |
+| 2026-12-11 | Issue #238: status line, 3.1, 3.5, 4.1 and 4.4 at `v3.0` (F-16 released); status line at `v3.1` (2026-12-12). No design changed | in review |

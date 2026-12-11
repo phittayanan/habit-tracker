@@ -4,13 +4,13 @@
 
 ## Appendix A. Software Requirements Specification {#app-a}
 
-The final SRS as released in `v3.0`: FR-01 to FR-23, BR-01 to BR-15 and NFR-01 to NFR-09 with their targets. Source: `docs/srs.md`.
+The final SRS as released in `v3.1`: FR-01 to FR-23, BR-01 to BR-15 and NFR-01 to NFR-09 with their targets. Source: `docs/srs.md`.
 
 <!-- include: docs/srs.md -->
 
 ## Appendix B. Feature inventory {#app-b}
 
-Features F-01 to F-17 with their state at `v3.0`. Source: `docs/features.md`.
+Features F-01 to F-17 with their state at `v3.1`. Source: `docs/features.md`.
 
 <!-- include: docs/features.md -->
 
@@ -22,7 +22,7 @@ The final data, access and deployment design. The two diagrams are drawn from th
 
 ## Appendix D. Feature contracts with AC and STS {#app-d}
 
-Each contract is included as it is on `v3.0`. Issue #238 changed no contract; of the files in this appendix it changed only the state line of the Sprint 1 README. Sprint 1 also has the system checks AC-SYS.1 to AC-SYS.5 for the NFR (Sprint 1 README).
+Each contract is included as it is on `v3.1`. Issue #238 changed no contract; of the files in this appendix it changed only the state line of the Sprint 1 README. Sprint 1 also has the system checks AC-SYS.1 to AC-SYS.5 for the NFR (Sprint 1 README).
 
 ### Sprint 1 contracts and system checks {#d-s1}
 
@@ -98,7 +98,7 @@ Each contract is included as it is on `v3.0`. Issue #238 changed no contract; of
 
 ## Appendix E. Traceability details {#app-e}
 
-The maps from requirement to test, the planned tests, the coverage notes and every approved change. The results at `v3.0` are in Part C, page {{page:c-1}}; the results section of the file (at `v2.1`, Deliverable 2) is left out. Source: `docs/traceability.md`.
+The maps from requirement to test, the planned tests, the coverage notes and every approved change. The results at `v3.1` are in Part C, page {{page:c-1}}; the results section of the file (at `v2.1`, Deliverable 2) is left out. Source: `docs/traceability.md`.
 
 ### BR to FR
 
@@ -126,7 +126,7 @@ The maps from requirement to test, the planned tests, the coverage notes and eve
 
 ## Appendix F. Decision records {#app-f}
 
-All 110 decision records, `0001` to `0111`; number `0096` is not used (two ADRs were renumbered before merging, ADR 0098). Each file is `docs/adr/NNNN-short-name.md` with its status, the decision and the options weighed. Source: `docs/adr/`, read 2026-12-11.
+All 112 decision records, `0001` to `0113`; number `0096` is not used (two ADRs were renumbered before merging, ADR 0098). Each file is `docs/adr/NNNN-short-name.md` with its status, the decision and the options weighed. Source: `docs/adr/`, read 2026-12-12.
 
 | ADR | Title |
 |---|---|
@@ -240,7 +240,9 @@ All 110 decision records, `0001` to `0111`; number `0096` is not used (two ADRs 
 | 0109 | One AI-use file per Issue |
 | 0110 | A rejection message goes away when the value changes |
 | 0111 | The desktop panel does not show a day outside the shown month |
+| 0112 | Calm visual style for all screens |
+| 0113 | Button roles and no broken words in tables |
 
 ## Appendix G. Long logs and records {#app-g}
 
-> To fill: long outputs referred to from Part D (full test and CI logs, the `v3.0` release record of PR #235), only where a part's excerpt needs the full text. Source: CI runs and the `v3.0` release record. Fill: with Part D.
+> To fill: long outputs referred to from Part D (full test and CI logs, the `v3.1` release record of PR #251), only where a part's excerpt needs the full text. Source: CI runs and the `v3.1` release record. Fill: with Part D.

@@ -2,11 +2,11 @@
 
 <!-- FD §1 (15 points), §3.2, §4.1 Part B, §4.2 "Tests and history". -->
 
-Nine releases reached `main`, the last `v3.0`, through 113 merged PRs; the other student approved every one of them before it merged. Both students wrote, built and reviewed in every sprint: phittayanan wrote 64 of the PRs and projectnewy 49, and each approved the other's (B.6). Source: B.1 and B.6.
+Ten releases reached `main`, the last `v3.1`, through 119 merged PRs; the other student approved every one of them before it merged. Both students wrote, built and reviewed in every sprint: phittayanan wrote 67 of the PRs and projectnewy 52, and each approved the other's (B.6). Source: B.1 and B.6.
 
 ## B.1 Release and history table {#b-1}
 
-Nine releases reached `main`, each through a release PR from `staging` that the other student approved; each tag is on the merge commit of its PR. Source: `git tag`, `gh pr list --base main --state merged` (read 2026-12-10; `v3.0` read 2026-12-11). Times are Asia/Bangkok.
+Ten releases reached `main`, each through a release PR from `staging` that the other student approved; each tag is on the merge commit of its PR. Source: `git tag`, `gh pr list --base main --state merged` (read 2026-12-10; `v3.0` read 2026-12-11; `v3.1` read 2026-12-12). Times are Asia/Bangkok.
 
 | Tag | Merged into `main` | Release PR (author / approver) | Commit | Sprint or lab | Main content |
 |---|---|---|---|---|---|
@@ -18,7 +18,8 @@ Nine releases reached `main`, each through a release PR from `staging` that the 
 | `v1.5` | 27 Nov 15:57 | #147 (projectnewy / phittayanan) | `b8d5acb` | Lab 7 | Several entries per day with a day-total maximum (#141) |
 | `v2.0` | 28 Nov 01:59 | #189 (projectnewy / phittayanan) | `f510619` | Sprint 2 | Template retire, goal change, entry edit and delete, month calendar with day colours and List, template kind |
 | `v2.1` | 28 Nov 15:15 | #198 (projectnewy / phittayanan) | `9b09bfe` | Sprint 3 candidate | Stored reminder (F-17) on the Sprint 2 release |
-| `v3.0` | 11 Dec 22:10 | #232 (projectnewy / phittayanan) | `08c283f` | Sprint 3, final | Streaks (F-16); a refused-entry message goes on a change (#225); the panel follows the shown month (#226); browser test date fixes (#211, #213) |
+| `v3.0` | 11 Dec 22:10 | #232 (projectnewy / phittayanan) | `08c283f` | Sprint 3 | Streaks (F-16); a refused-entry message goes on a change (#225); the panel follows the shown month (#226); browser test date fixes (#211, #213) |
+| `v3.1` | 12 Dec 03:13 | #241 (phittayanan / projectnewy) | `1a49afc` | Sprint 3, final (submitted) | Calm visual style for all screens (#233); whole words in the Manager's template list, one-line Retire and button roles (#247); TC-158 and TC-159 on one Bangkok day across midnight (#242) |
 
 ## B.2 Engineering chain over three sprints {#b-2}
 
@@ -45,11 +46,15 @@ In all three sprints the contract PR merged before the build's first test, each 
 | 3 | TC-150 date fix and test clock (ADR 0108, in the same PR) | #213 → `fix/213-tc150-month-helper` → PR #214 | phittayanan / projectnewy | PR #232, `v3.0` |
 | 3 | Hardening (#27), UX-04: ADR 0110, `f4ada0e` in the same PR | #225 → `fix/225-clear-rejected-message` → PR #227 | projectnewy / phittayanan | PR #232, `v3.0` |
 | 3 | Hardening (#27), UX-09: ADR 0111, `e48fc2e` in the same PR | #226 → `fix/226-panel-follows-month` → PR #228 | projectnewy / phittayanan | PR #232, `v3.0` |
-| 3 | Final release: sync of `main` into `staging` | #229 → `chore/229-sync-main` → PR #231 | projectnewy / phittayanan | PR #232, `v3.0` |
+| 3 | `v3.0` release: sync of `main` into `staging` | #229 → `chore/229-sync-main` → PR #231 | projectnewy / phittayanan | PR #232, `v3.0` |
+| 3 | Calm visual style (ADR 0112, `6a00f22` in the same PR) | #233 → `feat/233-calm-visual-style` → PR #237 | phittayanan / projectnewy | PR #241, `v3.1` |
+| 3 | TC-158 and TC-159 across midnight (tests only) | #242 → `fix/242-goal-change-midnight` → PR #243 | projectnewy / phittayanan | PR #241, `v3.1` |
+| 3 | Screen review of the `v3.1` candidate: ADR 0113, `4822066` in the same PR | #247 → `fix/247-ui-blockers` → PR #248 | phittayanan / projectnewy | PR #241, `v3.1` |
+| 3 | Final release: sync of `main` into `staging` | #244 → `chore/244-sync-main` → PR #245 | projectnewy / phittayanan | PR #241, `v3.1` |
 
 ## B.3 Justified contract changes {#b-3}
 
-Nineteen contract and scope changes were approved after the baseline, each approved by the other student in a review or in #talk; none removed a requirement. The full list with every approving review is in Appendix E, page {{page:app-e}}; this table groups them by reason. Source: "Approved Changes" in `docs/traceability.md` and the ADRs named.
+Twenty-one contract and scope changes were approved after the baseline, each approved by the other student in a review or in #talk; none removed a requirement. The full list with every approving review is in Appendix E, page {{page:app-e}}; this table groups them by reason. Source: "Approved Changes" in `docs/traceability.md` and the ADRs named.
 
 | Reason | Changes | Example | Approved in |
 |---|---|---|---|
@@ -58,6 +63,7 @@ Nineteen contract and scope changes were approved after the baseline, each appro
 | A lab task changed a rule | 1 | Lab 7: several entries per day with a day-total maximum; progress judges the day total (BR-04, BR-07, ADR 0061) | review of PR #143 |
 | Detail decided while writing the Sprint 2 and Sprint 3 contracts or building them | 8 (27 Nov) | Template kind Count or Time (ADR 0064); goal versions in a new table (ADR 0075); one removable reminder per goal (ADR 0086); ask before discarding an unsaved edit (ADR 0101) | reviews of PR #167, #171, #174, #176, #180, #183, #184, #185 |
 | Usability check on `v2.0` (Issue #27) | 2 (11 Dec) | A refused-entry message goes away on a change (UX-04, ADR 0110); the desktop panel follows the shown month (UX-09, ADR 0111) | agreed in #talk; reviews of PR #227, #228 |
+| Look and screen review before `v3.1` | 2 (11 and 12 Dec) | A calm visual style for all screens (ADR 0112); whole words in the template list, one-line Retire, Save as the main button and Cancel as a secondary one (ADR 0113) | ADR 0112 agreed by projectnewy in #talk, review of PR #237; ADR 0113 chosen by both in #talk, review of PR #248 |
 
 ## B.4 TDD red and green evidence {#b-4}
 
@@ -89,7 +95,7 @@ Every row below had its new tests committed before the code commit, the red run 
 
 Sprint 2 rows are the same evidence as D2 B.2; all those tests pass again in the CI runs of release PRs #189 (head `175bbbc`) and #198 (head `d5f968b`), whose trees are the same as `v2.0` (`f510619`) and `v2.1` (`9b09bfe`).
 
-After D2 four fixes were built. The two test fixes have the failing test or the failing run before the fix. The two app fixes (#225, #226) put the new test and the code in one commit. Their red run was re-done for this PDF on 12 Dec: the fix commit's test file on the fix's parent commit fails, and the same test passes on the fix commit (command and output: `docs/final-delivery/evidence/tdd-red-green-225-226.txt`). Times are Asia/Bangkok. Source: PR commit lists and PR descriptions.
+After D2 four fixes and two screen changes were built. The two test fixes have the failing test or the failing run before the fix. The two app fixes (#225, #226) put the new test and the code in one commit. Their red run was re-done for this PDF on 12 Dec: the fix commit's test file on the fix's parent commit fails, and the same test passes on the fix commit (command and output: `docs/final-delivery/evidence/tdd-red-green-225-226.txt`). Times are Asia/Bangkok. The two screen changes (#233, #247) committed the spec, then the failing tests, then the code. Source: PR commit lists and PR descriptions.
 
 <div class="tdd">
 
@@ -99,10 +105,12 @@ After D2 four fixes were built. The two test fixes have the failing test or the 
 | TC-150 on the 2nd of a month (#213, PR #214) | `55cca16`, 9 Dec 01:09 | the fix is in the test itself | `0b655a9`, 01:14 | `staging`'s TC-150 with the test clock on 2 Jan 2027 (ADR 0108): 1 failed, time-out | same command: 2 passed; on `611f4d9`: server 168 of 168, browser 134 passed, 6 skipped |
 | UX-04 message stays (#225, PR #227) | ADR 0110 `f4ada0e`, 11 Dec 02:49 | TC-177, in the fix commit `b611bae` | `b611bae`, 02:49 | on `f4ada0e` with the test of `b611bae`: TC-177 2 failed at both widths (`Expected: 0`, `Received: 1`, the message still shown after the value changed; re-run 12 Dec) | on `b611bae`: TC-177 2 passed (12 Dec); browser 136 passed, 6 skipped (PR #227) |
 | UX-09 panel keeps the day (#226, PR #228) | ADR 0111 `e48fc2e`, 11 Dec 02:54 | TC-178, in the fix commit `f13a47e` | `f13a47e`, 02:54 | on `e48fc2e` with the test of `f13a47e`: TC-178 1 failed at 1280 px (`Expected: 0`, `Received: 1`, the panel of 12 December still shown in another month; re-run 12 Dec); skipped at 375 px, a desktop-only test | on `f13a47e`: TC-178 1 passed (12 Dec); browser 135 passed, 7 skipped (PR #228) |
+| Calm visual style (#233, PR #237) | ADR 0112 and AC-11.14 to AC-11.16 `6a00f22`, 11 Dec 22:20 | `061f600`, 22:28 | `67b15fa`, 22:51 | on `061f600`: TC-179 failed at 375 px (menu 748 px above the bottom), TC-180 at 1280 px (progress not a ring), TC-181 at 375 px (no slide-up); after the review a failing TC-179 step at 600 px, `42d6b0c`, before the fix `5534565` | CI run 48830645866 on `bebab18`: server 168 of 168; browser 141 passed, 11 skipped |
+| Whole words, one-line Retire, button roles (#247, PR #248) | ADR 0113 and AC-03.10, AC-03.11, AC-04.9, AC-05.9, AC-07.14 `4822066`, 12 Dec 02:17 | `a56a590`, 02:18 | `33dcc93`, 02:19 | on `a56a590`: TC-182 to TC-184 6 failed at both widths (words broken, Retire on two lines, Save not green); after the independent check `2df66b3`: TC-182 2 failed (a word broken at 600 to 700 px, five cells on a retired row), before the fix `a889a46` | CI run 48859067610 on `5c2459e`: server 168 of 168; browser 148 passed, 12 skipped |
 
 </div>
 
-**`v3.0` re-run:** every test in the two tables passes again in the CI of release PR #232 (head `4d1da63`, the same tree as `v3.0`): server 168 of 168 on Linux and on Windows, browser 137 passed, 7 skipped at the other width (runs 48744931098 and 48744931166; C.1, page {{page:c-1}}).
+**`v3.1` re-run:** every test in the two tables passes again in the CI of release PR #241 (head `1151a6b`, the same tree as `v3.1`): server 168 of 168 on Linux and on Windows, browser 148 passed, 12 skipped at the other width (runs 48863474825 and 48863474830; C.1, page {{page:c-1}}).
 
 ## B.5 Two Issue and PR chains from different sprints {#b-5}
 
@@ -120,16 +128,16 @@ One chain from Sprint 1 and one from Sprint 2, with the authors swapped, so each
 
 ## B.6 Contribution table {#b-6}
 
-Each student owned about half of the Issues, wrote PRs in every sprint, and approved every PR of the other; no PR merged without the other student's approval. Source: `gh pr list --state merged` with reviews and `gh issue list --state all` with assignees, counted as of tag `v3.0` (11 Dec 2026 22:49, Asia/Bangkok): 113 merged PRs and 118 Issues. Twelve Issues have no assignee, and twelve are assigned to both students (the Deliverable 1 work #3 to #8, #11, #12; the Sprint 1 build and release #9, #10; and two team-process Issues #15, #17), so they count in both columns.
+Each student owned about half of the Issues, wrote PRs in every sprint, and approved every PR of the other; no PR merged without the other student's approval. Source: `gh pr list --state merged` with reviews and `gh issue list --state all` with assignees, counted as of tag `v3.1` (12 Dec 2026 03:41, Asia/Bangkok): 119 merged PRs and 126 Issues. Twelve Issues have no assignee, and twelve are assigned to both students (the Deliverable 1 work #3 to #8, #11, #12; the Sprint 1 build and release #9, #10; and two team-process Issues #15, #17), so they count in both columns.
 
 | | phittayanan | projectnewy |
 |---|---|---|
-| Issues assigned (closed by the tag); 12 shared | 64 (63) | 54 (52) |
-| PRs written and merged (release PRs) | 64 (3: `v1.0`, `v1.1`, `v1.4`) | 49 (6: `v1.2`, `v1.3`, `v1.5`, `v2.0`, `v2.1`, `v3.0`) |
-| PRs of the other student approved | 49 | 64 |
+| Issues assigned (closed by the tag); 12 shared | 68 (65) | 58 (55) |
+| PRs written and merged (release PRs) | 67 (4: `v1.0`, `v1.1`, `v1.4`, `v3.1`) | 52 (6: `v1.2`, `v1.3`, `v1.5`, `v2.0`, `v2.1`, `v3.0`) |
+| PRs of the other student approved | 52 | 67 |
 | PRs of the other student where this student asked for changes | 18 | 20 |
-| Builds | F-01, F-02, F-03, F-06, F-07, F-04, F-11, F-13, F-14, F-16, F-17; Lab 7 entries; test fixes #211, #213 | F-08, F-09, F-10, F-05, F-12, F-15, template kind; fixes #225, #226 |
-| Pipeline and documents | Docker (#49), deploy workflow (#80), Windows CI (#164); Deliverable 2 PDF (#161); this PDF (#209, #215, #238) | CI PR checks (#50); release records and checks (#199, #230); Deliverable 2 Part A (#159) |
+| Builds | F-01, F-02, F-03, F-06, F-07, F-04, F-11, F-13, F-14, F-16, F-17; Lab 7 entries; test fixes #211, #213; calm style #233; screen fixes #247 | F-08, F-09, F-10, F-05, F-12, F-15, template kind; fixes #225, #226; test fix #242 |
+| Pipeline and documents | Docker (#49), deploy workflow (#80), Windows CI (#164); Deliverable 2 PDF (#161); this PDF (#209, #215, #238) | CI PR checks (#50); release records and checks (#199, #230, #250); Deliverable 2 Part A (#159) |
 
 ## B.7 AI-use declaration {#b-7}
 

@@ -134,7 +134,7 @@ Goal implementation evidence: [Issue #40](goal-implementation-evidence.md). AC-0
 
 ## Planned tests
 
-Names from the "Tested by" and "Verification" columns of the SRS. At `v3.0` (2026-12-11, Issue #238) every test below is written: 144 of the 148 pass by name in the release CI, and the other four are a timed run (TC-50), a coverage run (TC-51), the CI run itself (TC-52) and a review (TC-167); results in the Final Delivery PDF, Part C.
+Names from the "Tested by" and "Verification" columns of the SRS. At `v3.1` (2026-12-12, Issue #238) every test below is written: 151 of the 155 pass by name in the release CI (runs 48863474825 and 48866541635), and the other four are a timed run (TC-50), a coverage run (TC-51), the CI run itself (TC-52) and a review (TC-167); results in the Final Delivery PDF, Part C.
 
 | Test ID | Planned test | Level |
 |---|---|---|
@@ -297,7 +297,7 @@ Names from the "Tested by" and "Verification" columns of the SRS. At `v3.0` (202
 
 ## Coverage Gaps
 
-The notes below were written while each Issue was built and keep their history; some describe states that later changed. The state at `v2.1` is in "Results at `v2.1`" above; the state at `v3.0` is in the Final Delivery PDF, Part C.
+The notes below were written while each Issue was built and keep their history; some describe states that later changed. The state at `v2.1` is in "Results at `v2.1`" above; the state at `v3.1` is in the Final Delivery PDF, Part C.
 
 - Every BR-01 to BR-15, FR-01 to FR-23 and NFR-01 to NFR-09 maps to a feature (or a named system responsibility for NFR-07 and NFR-09) and to at least one planned test. No requirement is uncovered.
 - AC exist for every Sprint 1 feature: F-07 to F-10 (Issue #28) and F-01 to F-04, F-06 (draft contracts, Issue #30). The five system checks for NFR-05 to NFR-09 (TC-47, TC-48, TC-50, TC-51, TC-52) have AC-SYS.1 to AC-SYS.5 in `docs/sprints/sprint-1/README.md` (Issue #8). Sprint 2 and 3 rows have none by design.
@@ -335,3 +335,5 @@ The notes below were written while each Issue was built and keep their history; 
 | 2026-11-27 | Issue #156: "+ New goal" also above the calendar (ADR 0102); the desktop panel stays with the List (ADR 0103); a List day with no entry shows only "No entries" (ADR 0104); the chosen day is marked by a thick border (ADR 0105) | FR-16, FR-19, FR-10; F-12, F-15; AC-12.4, AC-15.1 to AC-15.3 | projectnewy (Issue #156); phittayanan agreed in the [review of 8cf2ee2](https://github.com/phittayanan/habit-tracker/pull/185#pullrequestreview-6091551110) of PR #185 |
 | 2026-12-11 | Issue #225: a refused-entry message on a calendar card goes away when the value changes or the draft is discarded (ADR 0110; UX-04, OBS-1). Added to this table in Issue #238 | FR-17, F-13, F-11, TC-177 | projectnewy proposed, phittayanan agreed in #talk (ADR 0110); phittayanan approved PR #227 ([review of 437f534](https://github.com/phittayanan/habit-tracker/pull/227#pullrequestreview-6294421745)) |
 | 2026-12-11 | Issue #226: the desktop panel does not keep a day of another month; going back to that month shows the day again (ADR 0111; UX-09). Added to this table in Issue #238 | FR-15, F-11, TC-178 | projectnewy proposed, phittayanan agreed in #talk (ADR 0111); phittayanan approved PR #228 ([review of 4ac2223](https://github.com/phittayanan/habit-tracker/pull/228#pullrequestreview-6294865264)) |
+| 2026-12-11 | Issue #233: a calm visual style for all screens; on a phone the role menu is at the bottom and the day box is a bottom sheet; the calendar card shows a progress ring (ADR 0112; look only). Added to this table in Issue #238 | FR-15, F-11, AC-11.14 to AC-11.16, TC-179 to TC-181 | phittayanan chose (ADR 0112); projectnewy agreed in #talk and approved PR #237 (review of `7d1acf9`) |
+| 2026-12-12 | Issue #247: whole words in the Manager's template list, Retire on one line, Save as the main button and Cancel as a secondary one (ADR 0113; CSS only). Added to this table in Issue #238 | FR-05 to FR-08, FR-10, NFR-05; F-03, F-04, F-05, F-07; AC-03.10, AC-03.11, AC-04.9, AC-05.9, AC-07.14; TC-182 to TC-184 | phittayanan and projectnewy chose in #talk (ADR 0113); projectnewy approved PR #248 (review of `bea0ed8`) |

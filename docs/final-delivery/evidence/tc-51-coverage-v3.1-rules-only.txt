@@ -1,0 +1,66 @@
+TC-51 (AC-SYS.4, NFR-08) unit-only coverage of the six rule files on v3.1, commit 1a49afc9808e94eac36d91a4d0fd54db2bde09fa
+Run by Claude Code for Issue #238 on 2026-12-12, macOS, Node v26.8.1, detached checkout of tag v3.1 with npm ci. No database is needed. server/ is unchanged from v3.0 (git diff v3.0 v3.1 -- server/ is empty).
+Command (in server/): node --experimental-test-coverage '--test-coverage-include=src/services/*-rules.js' --test --test-concurrency=1 test/*-rules.test.js
+Same tests as tc-51-coverage-v3.1-unit.txt; the include filter leaves out calendar.js, the month calendar assembly that day-state-rules.test.js loads.
+
+✔ TC-37: one counted goal, total equal to the target -> ALL_MET (0.38375ms)
+✔ TC-37: one counted goal, total 0.01 below the target -> NONE_MET (0.039708ms)
+✔ TC-37: two counted goals, one met, the other with no entry -> SOME_MET (0.025208ms)
+✔ TC-37: two counted goals, one below target, the other with no entry -> NONE_MET (0.019541ms)
+✔ TC-37: counted goals, no entries -> NOTHING (0.018833ms)
+✔ TC-37: no counted goal -> null (0.027791ms)
+✔ TC-37: a day after today, with counted goals -> null (0.018959ms)
+✔ TC-37: today, all counted goals met so far -> ALL_MET (0.017208ms)
+✔ TC-37: two counted goals, one met and one recorded below target -> SOME_MET (0.034583ms)
+✔ TC-37: an entry of 0 counts as recorded, so the day is NONE_MET, not NOTHING (OP-12.2) (0.030167ms)
+✔ TC-37: sums are exact to 2 decimal places (0.7 + 0.1 meets 0.8) (0.025125ms)
+✔ TC-123 (unit): each day is judged against the target valid that day (F-14, BR-12) (0.713125ms)
+✔ TC-27: today is the Asia/Bangkok date, whatever the process time zone (17.351416ms)
+✔ TC-24 / TC-25 / TC-26: future wins over outside-goal; goal ends are inclusive (0.174417ms)
+✔ TC-28: value limits are inclusive (0.111208ms)
+✔ TC-56: parse accepts only a real date and a number within Decimal(10, 2) (1.618084ms)
+✔ TC-82 (unit): the day total may reach the maximum but not pass it; the message says what is left (0.22075ms)
+✔ TC-83 (unit): the day total is exact to 2 decimal places (0.1 + 0.2 fits a maximum of 0.3) (0.096292ms)
+✔ TC-85 (unit): the day-total rule is checked after the date and range rules (0.117916ms)
+✔ TC-90 (unit): with negative values only the upper limit is checked on the day total (0.108459ms)
+✔ Goal unit rules: positive exact decimals, real dates and end-date order (2.092458ms)
+✔ TC-78 unit: the target must be above the template minimum (Issue #74, ADR 0054) (0.048291ms)
+✔ Goal unit BR-05/BR-06 and target maximum: ended, future, exact boundary (6.334084ms)
+✔ TC-31: met, missed and empty days; today counts even without an entry (0.698334ms)
+✔ TC-31: a goal that has not started is 0 of 0; the first day counts on its start date (0.065833ms)
+✔ TC-31: an Ended goal counts start to end and does not grow after that (0.052875ms)
+✔ TC-31: only entries inside the counted days are used; a decimal target is compared exactly (0.043333ms)
+✔ TC-87: several entries on one day are added exactly before the comparison, and the day counts once (0.066833ms)
+✔ TC-39: days before a change keep the old target; the change day and later use the new one (0.111708ms)
+✔ TC-39: with no version on or before a day, the day uses dailyTarget (ADR 0075 point 4) (0.074084ms)
+✔ TC-170 (unit): times outside HH:MM 00:00 to 23:59 are refused with the time message (1.080166ms)
+✔ TC-170 (unit): weekday lists that are empty, not lists, unknown or repeated are refused with the weekday message (0.085042ms)
+✔ TC-170 (unit): the time message wins when both are wrong; weekdays come back Monday first; other fields are dropped (0.064375ms)
+✔ TC-41: current and best streak with today not met, below target and met; a miss yesterday (0.7185ms)
+✔ TC-160: a goal not started is 0 and 0; an ended goal has no current streak and keeps its best; a one-day goal (0.082375ms)
+✔ TC-160: the end date is today, so the goal still has a current streak; several entries of one day add exactly (0.052833ms)
+✔ TC-161: each day is judged against its own target after a target change (0.057208ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 292.921625
+ℹ start of coverage report
+ℹ ---------------------------------------------------------------------
+ℹ file                 | line % | branch % | funcs % | uncovered lines
+ℹ ---------------------------------------------------------------------
+ℹ src                  |        |          |         | 
+ℹ  services            |        |          |         | 
+ℹ   day-state-rules.js | 100.00 |   100.00 |  100.00 | 
+ℹ   entry-rules.js     |  81.94 |   100.00 |   75.00 | 32-35 64-72
+ℹ   goal-rules.js      |  86.67 |   100.00 |   75.00 | 30-31 34-37
+ℹ   progress-rules.js  | 100.00 |   100.00 |  100.00 | 
+ℹ   reminder-rules.js  | 100.00 |   100.00 |   80.00 | 
+ℹ   streak-rules.js    | 100.00 |   100.00 |  100.00 | 
+ℹ ---------------------------------------------------------------------
+ℹ all files            |  90.69 |   100.00 |   85.00 | 
+ℹ ---------------------------------------------------------------------
+ℹ end of coverage report

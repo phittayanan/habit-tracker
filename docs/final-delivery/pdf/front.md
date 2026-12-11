@@ -1,5 +1,5 @@
 <!-- Final Project Delivery PDF source (Issue #209: outline and placeholders only). The handout is `project_final_delivery_v1.pdf` (FD). Writing rules: ../style-guide.md.
-Each "To fill" line names the evidence, its source and when it can be filled: now / after F-16 / after the final release / after the video. `from v3.0` marks evidence that must come from the final release (FD §2); an older run may explain history but never replaces it.
+Each "To fill" line names the evidence, its source and when it can be filled: now / after F-16 / after the final release / after the video. `from v3.1` marks evidence that must come from the final release (FD §2); an older run may explain history but never replaces it.
 Build: npm ci, npx playwright install chromium, npm run build. Output: dist/FD_sec31_EN-010_P8.pdf (not committed). build.mjs fills the page numbers (the "page" and "pages" placeholders in double braces) and the contents.
 Student IDs are never written in these files: for the submission build, set FD_IDENTITY to a JSON file outside the repository that maps each full name in the student table to that ID (a PDF built this way is never committed). The LEB2 Submit click is the students'. -->
 
@@ -43,11 +43,11 @@ Student IDs are never written in these files: for the submission build, set FD_I
 
 **Submission deadline:** 13 Dec 2026 23:59 (FD §4; LEB2 per Issue #209; re-read on LEB2 before submitting)
 
-**Submitted release:** tag `v3.0` (annotated, 11 Dec 2026 22:49), on merge commit `08c283f` of release PR #232 from `staging` into `main` (author projectnewy, approved and merged by phittayanan). The submitted tag is never moved; later commits do not replace it (FD §4.2) <!-- v3.1: tag, commit, date and release PR change if v3.1 is submitted -->
+**Submitted release:** tag `v3.1` (annotated, 12 Dec 2026 03:41), on merge commit `1a49afc` of release PR #241 from `staging` into `main` (author phittayanan, approved and merged by projectnewy). The submitted tag is never moved; later commits do not replace it (FD §4.2). The team chose `v3.1` as the final version; `v3.0` stays as the release before it (B.1)
 
-**Deployed URL and version:** https://habit-tracker-rfi4eg2u4q-as.a.run.app, page label `build 08c283f`, Cloud Run revision `habit-tracker-00011-7wz` serving 100% (deploy run 48810579290). The label and `/api/health` 200 were read live on 12 Dec 2026 00:06; the revision is from the deploy run log <!-- v3.1: label, revision and run change if v3.1 is submitted -->
+**Deployed URL and version:** https://habit-tracker-rfi4eg2u4q-as.a.run.app, page label `build 1a49afc`, Cloud Run revision `habit-tracker-00012-94q` serving 100% (deploy run 48866541635). The label in the served page script and `/api/health` 200 were read live on 12 Dec 2026 04:50; the revision is from the deploy run log
 
-**Demonstration video:** To fill: YouTube link (anyone with the link can view) and its title; details in Part E, page {{page:e-1}}. Source: YouTube. Fill: after the video, `from v3.0`
+**Demonstration video:** To fill: YouTube link (anyone with the link can view) and its title; details in Part E, page {{page:e-1}}. Source: YouTube. Fill: after the video, `from v3.1`
 
 </div>
 
@@ -57,13 +57,13 @@ One row per rubric part (FD §1). Page numbers refer to this PDF. Each "IDs cove
 
 | Part | Points | Pages | IDs covered | Status | Main sources |
 |---|---|---|---|---|---|
-| A. Final working product | 35 | {{pages:part-a}} | F-01 to F-17 with their status on `v3.0` (A.1). Journeys, figures and AC IDs shown: to fill in A.2 to A.6 | A.1 done; A.2 to A.6 to fill | `docs/features.md`; release record of the submitted tag |
-| B. Engineering process and team evidence | 15 | {{pages:part-b}} | Tags `v1.0` to `v3.0` (B.1); F-01 to F-17 builds with their Issues and PRs (B.2); TDD rows for F-01 to F-17, template kind, Lab 7 and fixes #211, #213, #225, #226 (B.4); chains #42 → PR #43 and #153 → PR #176 (B.5); contribution table and AI use (B.6, B.7) | Done | git tags and release PRs; PR reviews; `docs/ai-use.md` and `docs/ai-use/` |
-| C. Final requirements and verification traceability | 20 | {{pages:part-c}} | BR-01 to BR-15, FR-01 to FR-23 (C.1); NFR-01 to NFR-09 (C.2); F-01 to F-17; TC-01 to TC-178, of which 29 numbers are unused (C.3); approved changes ADR 0110, ADR 0111 and open items (C.3) | Done | `docs/traceability.md`; Appendices A to E |
+| A. Final working product | 35 | {{pages:part-a}} | F-01 to F-17 with their status on `v3.1` (A.1); checks J-1 to J-7, R-10, F16-1 to F16-4, OBS-1, UX-09, M-375 on the deployed `v3.1` with their AC IDs (A.2 to A.6) | Done, except the figures of A.2 (to fill) | `docs/features.md`; release record of the submitted tag |
+| B. Engineering process and team evidence | 15 | {{pages:part-b}} | Tags `v1.0` to `v3.1` (B.1); F-01 to F-17 builds with their Issues and PRs (B.2); TDD rows for F-01 to F-17, template kind, Lab 7 and fixes #211, #213, #225, #226, #247 (B.4); chains #42 → PR #43 and #153 → PR #176 (B.5); contribution table and AI use (B.6, B.7) | Done | git tags and release PRs; PR reviews; `docs/ai-use.md` and `docs/ai-use/` |
+| C. Final requirements and verification traceability | 20 | {{pages:part-c}} | BR-01 to BR-15, FR-01 to FR-23 (C.1); NFR-01 to NFR-09 (C.2); F-01 to F-17; TC-01 to TC-184, of which 29 numbers are unused (C.3); approved changes ADR 0110 to ADR 0113 and open items (C.3) | Done | `docs/traceability.md`; Appendices A to E |
 | D. Final QA and Product Definition of Done | 20 | {{pages:part-d}} | To fill: final test and CI runs; UAT-01 to UAT-04 re-test (Issue #234); defect and debt IDs; DoD items | To fill | CI runs on the submitted tag; `docs/labs/lab-06/`; deploy run |
 | E. Demonstration video | 10 | {{pages:part-e}} | To fill: video title, link, release, timestamps | To fill | YouTube |
 | Total | 100 | | | | |
-| Appendices | | {{pages:appendix}} | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADR 0001 to ADR 0111, long logs (App. A to G) | A to F done; G to fill | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
+| Appendices | | {{pages:appendix}} | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADR 0001 to ADR 0113, long logs (App. A to G) | A to F done; G to fill | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
 
 ### Criteria and their sections {#criteria}
 
