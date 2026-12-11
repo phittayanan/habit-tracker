@@ -284,6 +284,7 @@ Names from the "Tested by" and "Verification" columns of the SRS. Auth implement
 | TC-173 | Set, change and remove a reminder on the goals page | Browser |
 | TC-174 | An ended goal's reminder | Browser |
 | TC-175 | Reminder by keyboard at both widths | Browser |
+| TC-177 | Rejection message goes on a change or discard | Browser |
 | none | Lab 5 technical checks (Issue #80, no feature ID): `deploy/tests/test_release_stub.sh`, `deploy/tests/test_smoke.py`, `deploy/tests/test_deploy_workflow.py` (release script, smoke test and `deploy.yml` structure, offline) | Offline script and unit |
 
 ## Coverage Gaps
