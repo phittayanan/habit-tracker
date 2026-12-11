@@ -12,7 +12,7 @@ The app worked but looked like a wireframe. In the style interview phittayanan n
 2. Phone (below 600 px), Participant only: the role menu ("Calendar", "Goals", "Templates") is shown as a bar fixed at the bottom of the screen. The Manager's menu (one item) stays at the top. Log out and the build label stay in the top bar (F-01).
 3. Phone day box: a sheet from the bottom of the screen instead of a box in the centre, at most 85 % of the screen high, scrolling inside, with ✕ always visible at its top. It still closes by ✕, a tap outside or Escape, and it covers the bottom bar.
 4. The calendar goal card shows progress as a ring instead of a bar. It keeps `role="progressbar"` and the same values; the ring is full at the target and the value is the real day total. The goals page keeps its bar, restyled.
-5. Day colours keep their meaning and signs (F-12); their shades change to fit the style and stay distinct from one another.
+5. Day colours keep their meaning and signs (F-12); their shades change to fit the style and stay distinct: any two differ by a colour difference (CIE76 ΔE) of at least 10.
 6. With "reduce motion" set on the device, nothing moves; otherwise the sheet slides up briefly.
 
 ## Not changed
