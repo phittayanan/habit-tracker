@@ -89,7 +89,7 @@ Every row below had its new tests committed before the code commit, the red run 
 
 Sprint 2 rows are the same evidence as D2 B.2; all those tests pass again in the CI runs of release PRs #189 (head `175bbbc`) and #198 (head `d5f968b`), whose trees are the same as `v2.0` (`f510619`) and `v2.1` (`9b09bfe`).
 
-After D2 four fixes were built. The two test fixes have the failing test or the failing run before the fix. The two app fixes (#225, #226) put the new test and the code in one commit: their red run is reported in the PR text only, so it cannot be repeated from the history. Times are Asia/Bangkok. Source: PR commit lists and PR descriptions.
+After D2 four fixes were built. The two test fixes have the failing test or the failing run before the fix. The two app fixes (#225, #226) put the new test and the code in one commit. Their red run was re-done for this PDF on 12 Dec: the fix commit's test file on the fix's parent commit fails, and the same test passes on the fix commit (command and output: `docs/final-delivery/evidence/tdd-red-green-225-226.txt`). Times are Asia/Bangkok. Source: PR commit lists and PR descriptions.
 
 <div class="tdd">
 
@@ -97,8 +97,8 @@ After D2 four fixes were built. The two test fixes have the failing test or the 
 |---|---|---|---|---|---|
 | TC-36 on days 2 to 5 of a month (#211, PR #212) | `926b280`, 9 Dec 00:04 | `9ca5072`, 00:05 | `9babf64`, 00:07 | on `9ca5072`: TC-36 1 failed at 1280 px (`August 2026` shown, `December 2026` expected) | on `9babf64`: browser 134 passed, 6 skipped |
 | TC-150 on the 2nd of a month (#213, PR #214) | `55cca16`, 9 Dec 01:09 | the fix is in the test itself | `0b655a9`, 01:14 | `staging`'s TC-150 with the test clock on 2 Jan 2027 (ADR 0108): 1 failed, time-out | same command: 2 passed; on `611f4d9`: server 168 of 168, browser 134 passed, 6 skipped |
-| UX-04 message stays (#225, PR #227) | ADR 0110 `f4ada0e`, 11 Dec 02:49 | TC-177, in the fix commit | `b611bae`, 02:49 | TC-177 failed at both widths (PR text) | browser 136 passed, 6 skipped |
-| UX-09 panel keeps the day (#226, PR #228) | ADR 0111 `e48fc2e`, 11 Dec 02:54 | TC-178, in the fix commit | `f13a47e`, 02:54 | TC-178 failed at 1280 px (PR text) | browser 135 passed, 7 skipped |
+| UX-04 message stays (#225, PR #227) | ADR 0110 `f4ada0e`, 11 Dec 02:49 | TC-177, in the fix commit `b611bae` | `b611bae`, 02:49 | on `f4ada0e` with the test of `b611bae`: TC-177 2 failed at both widths (`Expected: 0`, `Received: 1`, the message still shown after the value changed; re-run 12 Dec) | on `b611bae`: TC-177 2 passed (12 Dec); browser 136 passed, 6 skipped (PR #227) |
+| UX-09 panel keeps the day (#226, PR #228) | ADR 0111 `e48fc2e`, 11 Dec 02:54 | TC-178, in the fix commit `f13a47e` | `f13a47e`, 02:54 | on `e48fc2e` with the test of `f13a47e`: TC-178 1 failed at 1280 px (`Expected: 0`, `Received: 1`, the panel of 12 December still shown in another month; re-run 12 Dec); skipped at 375 px, a desktop-only test | on `f13a47e`: TC-178 1 passed (12 Dec); browser 135 passed, 7 skipped (PR #228) |
 
 </div>
 
