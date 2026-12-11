@@ -5,7 +5,7 @@ For both students' Claude sessions. One Issue, one session, one branch, one PR (
 ## 1. Before any loop
 
 - The spec PR (one ADR plus `srs.md`, `features.md`, AC and test IDs for every changed behaviour) is merged into `staging`. No code Issue starts before it.
-- The look-only Issue (CSS, Inter, layout, motion) merges first, because every other Issue touches `client/src/style.css`. The others branch from `staging` after it.
+- Branching (agreed 2026-12-12, section 7): Issue A (look, check-in, goal page) branches from `staging`; Issue B branches from Issue A's branch and takes A's commits by `git merge`, never a rebase or a force push. A merges first, then B after Update branch.
 - Each Issue body lists: the AC and TC IDs it owns, the files it may change, the reference pages in `docs/v32/design/pages/` it uses.
 
 ## 2. Brief for a new session (copy, fill the brackets)
@@ -76,7 +76,7 @@ Agreed: each student runs the loop for their own work on their own machine; two 
 | Test port | 33132 | 33150 |
 
 Before sleep, both:
-1. The spec PR is approved by the teammate (merged if possible). Both Issues are open with owner, task list, AC/TC IDs, allowed files and design pages. Decide together what happens to the UAT appointment if `v3.2` is not deployed by then.
+1. The spec PR is approved by the teammate (merged if possible). Both Issues are open with owner, task list, AC/TC IDs, allowed files and design pages. The UAT is settled: a backup UAT on `v3.1` (prefix `UAT-v31-<nickname>`) if testers can be booked, and the UAT on `v3.2` (prefix `UAT-v32-<nickname>`) after it is deployed (ADR 0114).
 2. Each machine: Claude Code open, one worktree for its branch, own `TEST_DATABASE_URL`, `TEST_SERVER_PORT`, `PLAYWRIGHT_OUTPUT_DIR`; a permission mode that does not stop for prompts on tests and pushes of the own branch; the deny rules for `main`, `staging`, force push, approve and merge stay.
 
 Overnight, per task: brief (section 2) → failing test → code → touched tests → commit → push own branch → wait for CI green. A stop rule (section 3) parks the task with its reason; the loop moves on. projectnewy's loop takes phittayanan's newest green commits with `git merge origin/feat/<A>-...` (a merge, never a rebase or force push) before each client task.

@@ -2,7 +2,7 @@
 
 Status: chosen by phittayanan on 2026-12-11 from a phone prototype (https://claude.ai/artifact/29BMWWyMxjmDjp2Bp1275j) after a style interview; Part A (look only) agreed by projectnewy in #talk on 2026-12-11 21:48. Built in [Issue #233](https://github.com/phittayanan/habit-tracker/issues/233). Implementation owner phittayanan, reviewer projectnewy. Replaces items 1 and 2 of ADR 0063.
 
-Superseded in part by [ADR 0114](0114-v32-ui.md) (`v3.2`): item 1's "no web font" (Inter is served from the app) and the Part B line of "Options considered" (built as `v3.2`).
+Superseded in part by [ADR 0114](0114-v32-ui.md) (`v3.2`): item 1's "no web font" (Inter is served from the app), and the Part B line of "Options considered": Part B is built in `v3.2` in the form of ADR 0114 (a phone Today list, one-tap "+1" check-in, goals page cards), except the "+15 min" buttons, the ⋯ menu for Edit and Delete (Delete moves inside Edit entry), the floating "+ New goal", the greeting and the avatar.
 
 ## Context
 

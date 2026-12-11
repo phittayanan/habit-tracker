@@ -133,12 +133,13 @@ Issue #256. One row per test that `v3.2` adds or changes, for the AC in `docs/fe
 | TC-179 | AC-11.14, AC-13.9 | changed | As TC-179; W's entry row in the box has the value and "Edit" only, no "Delete" | Browser (phone) | Planned (v3.2) | #256 spec; build in A |
 | TC-149 | AC-13.8 | changed | On the goal page: Edit, change to 20 (rejected), then 4; Edit, "Delete entry", "Keep entry"; Edit, "Delete entry", confirm; reload | Browser | Planned (v3.2) | #256 spec; build in A |
 | TC-150 | AC-13.9 | changed | As TC-150 in the day box and panel, Delete reached through Edit | Browser | Planned (v3.2) | #256 spec; build in A |
-| TC-151 | AC-13.10 | changed | As TC-151 with the Edit entry dialog and its Delete question, keyboard only | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-151 | AC-13.10 (text unchanged), AC-13.8, AC-13.9 | changed | As TC-151 with the Edit entry dialog and its Delete question, keyboard only | Browser | Planned (v3.2) | #256 spec; build in A |
 | TC-158, TC-159 | AC-14.9 | changed | The change-target steps start from the goal page's "Daily target" row and run on `/goals/:id/target` (OQ-3) | Browser | Planned (v3.2) | #256 spec; build in A |
 | TC-173 to TC-175 | AC-17.8 | changed | The reminder steps start from the goal page's "Reminder" row and run on `/goals/:id/reminder`; "Remove reminder" steps become "Off" and Save (OQ-3) | Browser | Planned (v3.2) | #256 spec; build in A |
 | TC-42 | AC-16.7 | changed | Goals page: the running goal's card shows "1 day" with the flame and "Best 3"; the ended goal no current streak; its card opens the goal page with the streak card | Browser | Planned (v3.2) | #256 spec; build in B |
 | TC-49 | AC-12.6 | changed | As TC-49; today's box has no sign and its name says "today" and "x of y met" | Browser and markup review | Planned (v3.2) | #256 spec; build in B |
 | TC-180 | AC-11.15, AC-11.21 | changed | As TC-180, with "+1 glass" and "Other amount" in place of the + button and the amount box; the day shades are unchanged | Browser | Planned (v3.2) | #256 spec; build in A |
+| TC-164 | AC-16.7 | kept | As TC-164: another user's goal and `/goals/abc` show "Goal not found."; a reload keeps the goal page; the Manager sees "This page is not available for your role." | Browser | Planned (v3.2) | #256 spec; build in A |
 | TC-124 | AC-12.6 | kept | The API's live state for today, unchanged (OQ-5: only the screen is neutral) | API | Planned (v3.2) | #256 spec; build in B |
 | TC-185 | AC-01.11 | new | Type a password, press "Show", read the box type and `aria-pressed`, press "Hide", log in | Browser | Planned (v3.2) | #256 spec; build in B |
 | TC-186 | AC-07.15 | new | Browser: W ("Water") shows the glass-water icon and a goal on "Yoga" shows "Y" on the goals page, goal page, day card and Today list; each icon is hidden from screen readers | Browser | Planned (v3.2) | #256 spec; build in B |

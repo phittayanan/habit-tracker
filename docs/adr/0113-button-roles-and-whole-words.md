@@ -2,6 +2,8 @@
 
 Status: chosen by phittayanan and projectnewy in #talk on 2026-12-12 02:04, which changes the 2026-12-11 00:21 "no design system" agreement for these rules only. Implemented in Issue #247 (AC-03.10, AC-03.11, AC-04.9, AC-05.9, AC-07.14; TC-182 to TC-184).
 
+Superseded in part by [ADR 0114](0114-v32-ui.md) (`v3.2`): item 3's "no new CSS variables beyond ADR 0112" (the `v3.2` design tokens are new CSS variables).
+
 ## Context
 
 The screen review of the v3.1 release candidate found Cancel styled as the main button and Save as the secondary one on every form (a global `a.button` rule from #233), the Manager templates table breaking words mid-word on a phone, and "Retire" wrapping to two lines on desktop.

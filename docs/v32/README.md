@@ -32,4 +32,4 @@ Paths in the kit are written as `<kit>` or `[kit]`: the folder that holds the ki
 
 ## Licence of the font
 
-Inter is Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) and is used under the SIL Open Font License, Version 1.1 (https://openfontlicense.org). The two `.woff2` files are the Latin subset files the prototype used.
+Inter is Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter) and is used under the SIL Open Font License, Version 1.1 (https://openfontlicense.org); the full licence is in `design/OFL-Inter.txt`. The two `.woff2` files are the Latin subset files the prototype used.
