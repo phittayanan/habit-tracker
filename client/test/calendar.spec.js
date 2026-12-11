@@ -127,6 +127,8 @@ test('TC-178 (desktop): the panel does not keep a day of another month', async (
   const panel = box(page, today());
   const prompt = page.getByText('Choose a day.', { exact: true });
   await expect(panel).toBeVisible();
+  await panel.getByRole('button', { name: '+ Check in Water', exact: true }).click();
+  await panel.getByLabel('Other amount', { exact: true }).fill('2');
   await page.getByRole('button', { name: 'Previous month', exact: true }).click();
   await expect(title(page)).toHaveText(monthTitle(previousMonthOf(today())));
   await expect(panel).toHaveCount(0);
@@ -135,9 +137,12 @@ test('TC-178 (desktop): the panel does not keep a day of another month', async (
   await page.getByRole('button', { name: 'List', exact: true }).click();
   await expect(prompt).toBeVisible();
   await page.getByRole('button', { name: 'Calendar', exact: true }).click();
+  await dayButton(page, previousMonthOf(today())).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Keep editing', exact: true }).click();
   await page.getByRole('button', { name: 'Next month', exact: true }).click();
   await expect(panel).toBeVisible();
   await expect(prompt).toHaveCount(0);
+  await expect(panel.getByLabel('Other amount', { exact: true })).toHaveValue('2');
 });
 
 test('TC-111: a future day cannot be opened; today and yesterday open the box', async ({ page }) => {
