@@ -56,7 +56,7 @@ function assertPosix(text) {
   if (bad.length) throw new Error(`Backslash in a link or image path: ${bad.join(', ')}`);
   return text;
 }
-const source = ['front.md', 'part-a.md', 'part-b.md', 'part-c.md', 'part-d.md', 'part-e.md', 'references.md', 'appendix.md']
+const source = ['front.md', 'part-a.md', 'part-b.md', 'part-c.md', 'part-d.md', 'part-e.md', 'references.md', 'appendix.md', 'appendix-tdd.md']
   .map(f => readFileSync(join(here, f), 'utf8')).join('\n\n').replace(/\r\n/g, '\n')
   .replace(/^<!-- include: (\S+?) -->$/gm, (_, spec) => assertPosix(include(spec.replace(/_/g, ' '))));
 let filled = source;
