@@ -4,35 +4,35 @@
 
 All 17 features F-01 to F-17 are complete on the submitted release `v3.1`, and every automated test of each passes in the release CI (C.1, page {{page:c-1}}); none is partial or left out. On the deployed `v3.1` the post-deployment run of 12 Dec passed 15 of 15 checks: a Manager's template, a Participant's goal on it, entries with progress and streak, refused entries, data after a new sign-in, and refusals across roles and accounts (A.2 to A.6).
 
-The brief (Theme 8, GWS §6.8) asks for users to define activity goals, record progress and review history, with valid daily entries, progress calculations, goal changes and reminders, and private Participant histories. The team chose a general programme with no named organisation (ADR 0003, Appendix F, page {{page:app-f}}): a Program Manager defines activity templates, and each Participant sets daily goals on them, records entries and sees progress, day colours, streaks and reminders, with their data private to them.
-
 Each check row gives: feature and AC IDs, role, starting conditions, brief steps, expected result, actual result and tested version (FD §4.2). A UI screenshot alone does not prove persistence or backend protection, so A.3 and A.6 also name the API request and its answer.
 
-**Source of A.2 to A.6.** The post-deployment run on the deployed `v3.1` (`build 1a49afc`, revision `habit-tracker-00012-94q`), 12 Dec 2026 at about 03:39, recorded in the `v3.1` release record, section 4 (`docs/final-delivery/v3.1-release.md`, Issue #250). Synthetic accounts and data only: projectnewy typed every password; Claude Code clicked by script (Playwright) in a separate Chrome window. Check IDs are the record's. The PNG captures and `results.json` of that run are kept outside Git by projectnewy (release record section 4). A.6 adds requests made without a session by Claude Code on the same deployment.
+**Source of A.2 to A.6:** the post-deployment run on the deployed `v3.1` (`build 1a49afc`), 12 Dec 2026 at about 03:39, synthetic accounts; full record: `v3.1` release record, section 4 (`docs/final-delivery/v3.1-release.md`).
 
 ## A.1 Product completion table {#a-1}
 
-Every feature is built, released and verified on `v3.1`: "verified" means every automated test of the feature passed in the release CI (runs 48863474825 and 48863474830 on `1151a6b`, the tree of `v3.1`); the requirements of each feature and their results are in C.1, page {{page:c-1}}. No feature is partial or not done. Source: `docs/features.md`, status at `v3.1` (Appendix B, page {{page:app-b}}), read 2026-12-12.
+Every feature below is complete and verified on `v3.1`: every automated test of the feature passed in the release CI, runs 48863474825 and 48863474830. They ran on `1151a6b`, the head of release PR #241, whose files are the same as `v3.1` (`1a49afc` is its merge commit; D.2, page {{page:d-2}}). Each feature's requirements and results: C.1, page {{page:c-1}}. Source: `docs/features.md`, status at `v3.1` (Appendix B, page {{page:app-b}}), read 2026-12-12.
 
-| Feature | Sprint | Contract (Issue) | Build Issue and PR | Released in | On `v3.1` |
-|---|---|---|---|---|---|
-| F-01 Login, logout and session | 1 | App. D, p. {{page:d-f01}} (#30) | #32, PR #34 | `v1.0`; NUL-username fix `v1.4` | complete, verified |
-| F-02 Role layout and endpoint protection | 1 | App. D, p. {{page:d-f02}} (#30) | #32, PR #34 | `v1.0` | complete, verified |
-| F-03 Template creation and Manager list | 1; kind 2 | App. D, p. {{page:d-f03}} (#30; kind #151) | #36, PR #37; kind #168, PR #173; whole words and button roles #247, PR #248 | `v1.0`; kind `v2.0`; #247 `v3.1` | complete, verified |
-| F-04 Template edit | 1; kind 2 | App. D, p. {{page:d-f04}} (#30; kind #151) | #53, PR #54; kind #168, PR #173; button roles #247, PR #248 | `v1.0`; kind `v2.0`; #247 `v3.1` | complete, verified |
-| F-05 Template retire | 2 | App. D, p. {{page:d-f05}} (#150) | #152, PR #179; one-line Retire #247, PR #248 | `v2.0`; #247 `v3.1` | complete, verified |
-| F-06 Participant template view and write refusal | 1 | App. D, p. {{page:d-f06}} (#30) | #36, PR #37 | `v1.0` | complete, verified |
-| F-07 Goal creation | 1; Time target 2 | App. D, p. {{page:d-f07}} (#28; kind #151) | #40, PR #41; kind #168, PR #173; button roles #247, PR #248 | `v1.0`; TC-78 rule `v1.3`; Time target `v2.0`; #247 `v3.1` | complete, verified |
-| F-08 Daily entry recording | 1; Time value 2 | App. D, p. {{page:d-f08}} (#28; kind #151) | #42, PR #43; several per day #140, PR #146; kind #168, PR #173 | `v1.0`; several per day `v1.5`; Time value `v2.0` | complete, verified |
-| F-09 Progress (days met) | 1 | App. D, p. {{page:d-f09}} (#28) | #44, PR #51 | `v1.0` | complete, verified |
-| F-10 Participant data privacy | 1 | App. D, p. {{page:d-f10}} (#28) | #44, PR #51 | `v1.0` | complete, verified |
-| F-11 Month calendar and side panel | 2 | App. D, p. {{page:d-f11}} (#151) | #155, PR #180; panel month #226, PR #228; calm style #233, PR #237 | `v2.0`; panel month `v3.0`; calm style `v3.1` | complete, verified |
-| F-12 Calendar day colours | 2 | App. D, p. {{page:d-f12}} (#151) | #156, PR #185 | `v2.0` | complete, verified |
-| F-13 Entry edit and delete | 2 | App. D, p. {{page:d-f13}} (#150) | #154, PR #184; message cleared #225, PR #227 | `v2.0`; message cleared `v3.0` | complete, verified |
-| F-14 Goal change | 2 | App. D, p. {{page:d-f14}} (#150) | #153, PR #176 | `v2.0` | complete, verified |
-| F-15 Calendar and List history | 2 | App. D, p. {{page:d-f15}} (#151) | #156, PR #185 | `v2.0` | complete, verified |
-| F-16 Streaks | 3 | App. D, p. {{page:d-f16}} (#157; OP-16.4 in #205) | #205, PR #206 | `v3.0` | complete, verified |
-| F-17 Stored reminder | 3 | App. D, p. {{page:d-f17}} (#157) | #158, PR #183 | `v2.1` | complete, verified |
+| Feature | Sprint | Contract (Issue) | Build Issue and PR | First release |
+|---|---|---|---|---|
+| F-01 Login, logout and session | 1 | App. D, p. {{page:d-f01}} (#30) | #32, PR #34 | `v1.0` |
+| F-02 Role layout and endpoint protection | 1 | App. D, p. {{page:d-f02}} (#30) | #32, PR #34 | `v1.0` |
+| F-03 Template creation and Manager list | 1 | App. D, p. {{page:d-f03}} (#30; kind #151) | #36, PR #37 | `v1.0` |
+| F-04 Template edit | 1 | App. D, p. {{page:d-f04}} (#30; kind #151) | #53, PR #54 | `v1.0` |
+| F-05 Template retire | 2 | App. D, p. {{page:d-f05}} (#150) | #152, PR #179 | `v2.0` |
+| F-06 Participant template view and write refusal | 1 | App. D, p. {{page:d-f06}} (#30) | #36, PR #37 | `v1.0` |
+| F-07 Goal creation | 1 | App. D, p. {{page:d-f07}} (#28; kind #151) | #40, PR #41 | `v1.0` |
+| F-08 Daily entry recording | 1 | App. D, p. {{page:d-f08}} (#28; kind #151) | #42, PR #43 | `v1.0` |
+| F-09 Progress (days met) | 1 | App. D, p. {{page:d-f09}} (#28) | #44, PR #51 | `v1.0` |
+| F-10 Participant data privacy | 1 | App. D, p. {{page:d-f10}} (#28) | #44, PR #51 | `v1.0` |
+| F-11 Month calendar and side panel | 2 | App. D, p. {{page:d-f11}} (#151) | #155, PR #180 | `v2.0` |
+| F-12 Calendar day colours | 2 | App. D, p. {{page:d-f12}} (#151) | #156, PR #185 | `v2.0` |
+| F-13 Entry edit and delete | 2 | App. D, p. {{page:d-f13}} (#150) | #154, PR #184 | `v2.0` |
+| F-14 Goal change | 2 | App. D, p. {{page:d-f14}} (#150) | #153, PR #176 | `v2.0` |
+| F-15 Calendar and List history | 2 | App. D, p. {{page:d-f15}} (#151) | #156, PR #185 | `v2.0` |
+| F-16 Streaks | 3 | App. D, p. {{page:d-f16}} (#157; OP-16.4 in #205) | #205, PR #206 | `v3.0` |
+| F-17 Stored reminder | 3 | App. D, p. {{page:d-f17}} (#157) | #158, PR #183 | `v2.1` |
+
+Later changes to these features have their own Issue, PR and release in B.1 and B.2, pages {{page:b-1}} and {{page:b-2}}: template kind with Time targets and values (`v2.0`), several entries per day (`v1.5`), the NUL-username fix (`v1.4`), the goal-target rule of TC-78 (`v1.3`), the panel month and the cleared message (`v3.0`), and the screen fixes of #247 (`v3.1`).
 
 Every screen of F-01 to F-17 also has the calm visual style of #233 (PR #237, ADR 0112), released in `v3.1`: a look-only change, with three phone and contrast checks (TC-179 to TC-181) on F-11.
 
@@ -43,13 +43,12 @@ One journey on the deployed `v3.1` crosses all three sprints: a Manager's templa
 | Check | Feature and AC | Steps | Expected | Actual |
 |---|---|---|---|---|
 | J-1 | F-03: AC-03.1 (part), AC-03.6 (part) | Manager creates template `PD-v31 Count` with a unit and a range | Saved, then listed | Pass |
-| J-2 | F-07: AC-07.1 (part) | Participant selects it and creates a running goal | Goal saved and listed | Pass |
+| J-2 | F-07: AC-07.1 (part) | Participant selects it and creates a goal on it | Goal saved and listed | Pass |
 | F16-1 | F-16: AC-16.7 | Goals page before any entry today | Current streak 0 days | Pass |
 | J-3 | F-08: AC-08.1, AC-08.17; F-09: AC-09.1 | Records an entry | Entry listed; progress counts from the day total | Pass |
 | F16-2 | F-16: AC-16.4, AC-16.7 | The day total reaches the target | Streak 1 day on the goals page | Pass |
-| F16-3 | F-16: AC-16.7 | Opens the goal's details, then reloads | Current and best streak shown, read-only, the same after the reload | Pass |
 | F16-4 | F-16: AC-16.8 | Opens the calendar | Today's card shows the current streak | Pass |
-| UX-09 | F-11: AC-11.5 (ADR 0111) | Desktop: another month, then back | `Choose a day.` in the other month; the day again on return | Pass |
+| UX-09 | F-11: AC-11.5 (ADR 0111) | Desktop: another month, then back | The other month shows `Choose a day.`; on return the chosen day is shown again | Pass |
 | M-375 | F-11: AC-11.12 (part); NFR-05 | Calendar and goals at 375 px | No horizontal scroll | Pass |
 
 ![Figure A-1. J-1, release `v3.1` (page label `build 1a49afc`). Role Manager (`manager1`). Steps: create the template `PD-v31 Count` (Count, reps, 0 to 12) and save. Expected: saved, then listed. Actual: `PD-v31 Count`, Count, reps, 0–12, Active, is in the template list.](img/a2-templates-j1.png)
@@ -58,29 +57,34 @@ One journey on the deployed `v3.1` crosses all three sprints: a Manager's templa
 
 ![Figure A-3. F16-4, release `v3.1`. Role Participant (`participant1`). Steps: open the calendar on today, Saturday 12 December. Expected: today's card shows the current streak. Actual: `PD-v31 Count` "8 / 8 reps", "met", "Current streak: 1 day"; the day shows ½ (some goals met) because the other two goals of the day have no entries yet.](img/a2-calendar-f16-4.png)
 
-The three captures were taken by projectnewy on the deployed `v3.1` on 12 December 2026 and shared on PR #246. Each capture shows the result; the account names (`manager1`, `participant1`), the start and the steps in the captions are from the `v3.1` release record, section 4.
+Captures: projectnewy, deployed `v3.1`, 12 December 2026; account names, start and steps in the captions are from the release record, section 4.
 
 ## A.3 Persistence: saved data retrieved {#a-3}
+
+Data saved in A.2 was still there after a new sign-in and a reload, and the `v3.1` deploy kept every account's data.
 
 | Check | Feature and AC | Steps | Expected | Actual |
 |---|---|---|---|---|
 | J-5 | F-07: AC-07.1 (part); F-08: AC-08.1 | `participant1` signs in again | The goal and its entries made in A.2 are still there | Pass |
-| F16-3 | F-16: AC-16.7 | Reload of the goal's details page | The same streaks after the reload | Pass |
+| F16-3 | F-16: AC-16.7 | Opens the goal's details from A.2, then reloads | Current and best streak shown, read-only, the same after the reload | Pass |
 
 The deploy itself kept the data: the templates, goals and entries of all three accounts, read through the API and the screens before the deploy (`build 08c283f`, 00:58) and after it (`build 1a49afc`, 03:38), are identical (`manager1` 13 templates; `participant1` 8 goals, 20 entries; `participant2` 4 goals, 6 entries; release record section 5). Restart and redeploy durability: D.8, page {{page:d-8}}.
 
 ## A.4 Business rule rejection and boundary cases {#a-4}
+
+All three rule violations were refused with a message on `v3.1`; boundary cases pass in the automated suites. The role refusal R-10 is in A.6.
 
 | Check | Rule, feature and AC | Steps | Expected | Actual |
 |---|---|---|---|---|
 | J-4 | BR-03, F-08: AC-08.6 | Entry value outside the template range | Refused, message shown | Pass |
 | J-4 | BR-01, F-08: AC-08.2 | Entry dated tomorrow (Asia/Bangkok) | Refused, message shown | Pass |
 | J-4 | BR-04, F-08: AC-08.13 | Entry that takes the day total above the template maximum | Refused, message shown | Pass |
-| R-10 | F-10: AC-10.3 | The Manager requests goals | Refused with 403 | Pass |
 
 Boundary and invalid-transition cases (a total equal to the maximum accepted, an entry after a goal ended, a target change on an ended goal, a streak across a target change) are in the automated suites, not this run: AC-08.13, AC-08.11, AC-14.1 to AC-14.9 and AC-16.3, all passing in the release CI (C.1, page {{page:c-1}}).
 
 ## A.5 Validation, error feedback and recovery {#a-5}
+
+On `v3.1` a refused value shows the API message, which goes when the value changes, and after logout a protected page or request needs a new sign-in.
 
 | Check | Feature and AC | Steps | Expected | Actual |
 |---|---|---|---|---|

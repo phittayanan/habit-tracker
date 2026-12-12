@@ -9,9 +9,8 @@ On `v3.1` (commit `1a49afc`) all 23 FR, all 15 BR and all 9 NFR pass: every plan
 Every FR row below passed on `v3.1`: each planned test ID in the row appears in the title of a test that passed. No requirement was removed since the baseline: the SRS still has FR-01 to FR-23, BR-01 to BR-15 and NFR-01 to NFR-09 (Appendix A, page {{page:app-a}}). The NFR rows are in C.2.
 
 - **Version tested.** Tag `v3.1`, merge commit `1a49afc` (release PR #241, author phittayanan, approved and merged by projectnewy), tree `b71b6c4`, the same tree as the release candidate `1151a6b` on `staging`.
-- **Runs.** CI on PR #241: run 48863474825, job `test-and-docker` (Linux): server 168 tests, 168 passed, 0 failed, 0 skipped; browser 148 passed, 0 failed, 12 skipped; Docker build. Run 48863474830, `server-tests-windows`: server 168 of 168. The deploy run 48866541635 on `1a49afc` ran the same suites with the same counts. Output: D.1 and D.2, pages {{page:d-1}} and {{page:d-2}}.
-- **Skipped.** The 12 skipped are tests marked for one width (`calendar.spec.js` 6, `calm-style.spec.js` 4, `day-colours.spec.js` 1, `screen-rules.spec.js` 1), skipped at the other width by `test.skip`; each passed at its own width in the same run.
-- **Check.** The planned test IDs of every row were matched against the passed test titles in the logs of runs 48863474825 and 48866541635 (script run by Claude Code for Issue #238, 2026-12-12). Each one was found, except the two reviews named in the rows.
+- **Runs.** The release CI: server 168 of 168 passed (Linux and Windows); browser 148 passed, 0 failed, 12 skipped at the other width. Runs, output and the 12 skips: D.1 and D.2, pages {{page:d-1}} and {{page:d-2}}.
+- **Check.** The planned test IDs of every row were matched against the passed test titles in the logs of the PR run and the deploy run of D.2 (script run by Claude Code for Issue #238, 2026-12-12). Each one was found, except the two reviews named in the rows.
 - **Accepted in.** The first tag on `main` whose release PR the other student approved.
 
 | FR | BR | Feature | Sprint | AC | Planned tests | Test files | Result at `v3.1` | Accepted in |
@@ -73,42 +72,31 @@ Every NFR target in the SRS is met on `v3.1`. Seven are measured by automated te
 | NFR-05 | No horizontal scroll and every control works at 375 px and 1280 px | Screens of F-03 to F-17 | set up 1; verified 1; later screens in 2 and 3 | Playwright at both widths on every screen | TC-47 (a step in every browser file) | PASS (CI): 148 browser tests passed, 12 skipped at the other width; F-16 screens in TC-166; the Manager's template list keeps whole words at 375 px, 600 to 700 px and 1280 px (TC-182) |
 | NFR-06 | Every action by keyboard alone; colour never the only signal of a day state | Same screens; calendar markup of F-12 | set up 1; verified 1; later screens in 2 and 3 | Playwright keyboard run; markup review | TC-48, TC-49 | PASS (CI). TC-49 markup review by phittayanan on `8cf2ee2` (`v2.0`), repeated on `1a49afc` in [#246](https://github.com/phittayanan/habit-tracker/pull/246#issuecomment-7645628363); its automated part passed on `v3.1` |
 | NFR-07 | From a clean clone, build, migrate, seed and start in 15 minutes or less | System: setup commands and docs | set up 1; verified 1; timed in Lab 5 | Timed clean-clone run with Docker Compose | TC-50 (manual) | PASS: 40 s on `v3.1`, 2026-12-12, Windows 11, Docker 29.8.1, by script for projectnewy (`v3.1` release record, section 6). Earlier: 48 s on `v3.0` (record in D.9, page {{page:d-9}}); 27 s on `ad3300a` (Lab 5) |
-| NFR-08 | One unit test per rule BR-01 to BR-07; at least 80% line coverage of the rule code | F-07, F-08, F-09 (rule code) | set up 1; verified 1; hardening in 3 | Coverage report | TC-51 | PASS, local run, not CI (C.3). Rule files alone, unit tests only (37 of 37 passed): 90.69% of lines; `entry-rules.js` 81.94%, `goal-rules.js` 86.67%, the other four 100%. Whole server suite (168 of 168): every rule file and `template.js` 100%. Commands and tables below |
-| NFR-09 | Tests run in CI on every PR, against a real test database, at unit, API and browser level | System: CI | set up 1 (local); verified CI from Lab 5 | CI run on a PR | TC-52 | PASS: runs 48863474825 and 48863474830 on PR #241 (C.1); the ruleset `require-ci` requires `test-and-docker` on `staging` and `main`, and `staging-requires-issue-link` also requires `server-tests-windows` on `staging` |
+| NFR-08 | One unit test per rule BR-01 to BR-07; at least 80% line coverage of the rule code | F-07, F-08, F-09 (rule code) | set up 1; verified 1; hardening in 3 | Coverage report | TC-51 | PASS, local run, not CI (C.3). Rule files alone, unit tests only (37 of 37 passed): 90.69% of lines; `entry-rules.js` 81.94%, `goal-rules.js` 86.67%, the other four 100%. Whole server suite (168 of 168): every rule file and `template.js` 100%. Commands below |
+| NFR-09 | Tests run in CI on every PR, against a real test database, at unit, API and browser level | System: CI | set up 1 (local); verified CI from Lab 5 | CI run on a PR | TC-52 | PASS: runs 48863474825 and 48863474830 on PR #241 (D.2, page {{page:d-2}}); the ruleset `require-ci` requires `test-and-docker` on `staging` and `main`, and `staging-requires-issue-link` also requires `server-tests-windows` on `staging` |
 
 **NFR-08 coverage on `v3.1`** (commit `1a49afc`, run locally by Claude Code for Issue #238 on 12 Dec, macOS, Node 26; CI has no coverage step, C.3). `server/` is unchanged since `v3.0`, and every figure is the same as on `v3.0`. Each run's full output is in `docs/final-delivery/evidence/`.
 
-| Run (in `server/`) | Tests | Rule files: line % | Total line % and what it holds |
-|---|---|---|---|
-| Unit, rule files only: `node --experimental-test-coverage '--test-coverage-include=src/services/*-rules.js' --test --test-concurrency=1 test/*-rules.test.js` | 37 of 37 | day-state 100, entry 81.94, goal 86.67, progress 100, reminder 100, streak 100 | **90.69%**: the six rule files only (`tc-51-coverage-v3.1-rules-only.txt`) |
-| Unit, no filter: the same command without `--test-coverage-include` | 37 of 37 | as above | **79.12%**: the six rule files plus `calendar.js` at 53.76%: the month calendar assembly, which `day-state-rules.test.js` loads; it calls the rule files but holds none of BR-01 to BR-07 itself (`tc-51-coverage-v3.1-unit.txt`) |
-| Whole server suite: `node --experimental-test-coverage --test --test-concurrency=1 test/*.test.js` | 168 of 168 | all six 100; `template.js` (BR-03) 100 | **99.25%** over the files it loads (`tc-51-coverage-v3.1.txt`) |
-
-The 80% target holds for the rule files in both the unit-only run (90.69%) and the whole suite (100%). With unit tests alone, two rule files are below 100%, `entry-rules.js` (81.94%) and `goal-rules.js` (86.67%), and both are still above 80%.
+| Run (in `server/`) | Tests | Total line % and what it holds |
+|---|---|---|
+| Unit, rule files only: `node --experimental-test-coverage '--test-coverage-include=src/services/*-rules.js' --test --test-concurrency=1 test/*-rules.test.js` | 37 of 37 | **90.69%**: the six rule files only (`tc-51-coverage-v3.1-rules-only.txt`) |
+| Unit, no filter: the same command without `--test-coverage-include` | 37 of 37 | **79.12%**: the six rule files plus `calendar.js` at 53.76%: the month calendar assembly, which `day-state-rules.test.js` loads; it calls the rule files but holds none of BR-01 to BR-07 itself (`tc-51-coverage-v3.1-unit.txt`) |
+| Whole server suite: `node --experimental-test-coverage --test --test-concurrency=1 test/*.test.js` | 168 of 168 | **99.25%** over the files it loads; the six rule files and `template.js` (BR-03) 100% (`tc-51-coverage-v3.1.txt`) |
 
 ## C.3 Approved changes and work not complete {#c-3}
 
-Seventeen approved changes before Deliverable 2 and four after it changed contracts or scope; each has its decision and approving review. Nothing failed or was skipped on `v3.1`; the open items below are checks that differ from the plan, each with its reason.
-
-**Approved changes since Deliverable 2** (the full table of all twenty-one, with links: Appendix E, page {{page:app-e}}; their reasons: B.3, page {{page:b-3}}):
-
-| Date | Change | Affected IDs | Approved by |
-|---|---|---|---|
-| 2026-12-11 | A refused-entry message goes away when the value changes (UX-04, OBS-1; ADR 0110) | FR-17, F-13, TC-177 | projectnewy proposed, phittayanan agreed in #talk; phittayanan approved PR #227 (review of `437f534`) |
-| 2026-12-11 | The desktop panel does not keep a day of another month (UX-09; ADR 0111) | FR-15, F-11, TC-178 | projectnewy proposed, phittayanan agreed in #talk; phittayanan approved PR #228 (review of `4ac2223`) |
-| 2026-12-11 | A calm visual style for all screens: phone menu at the bottom, the day box as a bottom sheet, a progress ring (ADR 0112; look only) | FR-15, F-11, AC-11.14 to AC-11.16, TC-179 to TC-181 | phittayanan chose; projectnewy agreed in #talk and approved PR #237 (review of `7d1acf9`) |
-| 2026-12-12 | Whole words in the Manager's template list, one-line Retire, Save as the main button and Cancel as a secondary one (ADR 0113; CSS only) | FR-05 to FR-08, FR-10, NFR-05; F-03, F-04, F-05, F-07; TC-182 to TC-184 | chosen by both in #talk; projectnewy approved PR #248 (review of `bea0ed8`) |
+Seventeen approved changes before Deliverable 2 and four after it (ADR 0110 to ADR 0113) changed contracts or scope; none removed a requirement, and each has its decision and approving review. The full table of all twenty-one, with affected IDs and links, is in Appendix E, page {{page:app-e}}; their reasons are in B.3, page {{page:b-3}}. Nothing failed on `v3.1`; the 12 skipped browser tests run at their own width (D.1, page {{page:d-1}}). The open items below are checks that differ from the plan, each with its reason.
 
 **Open items at `v3.1`:**
 
 | Item | Affected IDs | State | Reason and where it is handled |
 |---|---|---|---|
-| NFR-08 asks for a coverage report from CI; CI produces none | NFR-08, TC-51 | Met by a local run on `v3.1` | CI has no coverage step; it was planned under hardening (Issue #27) and not built. D.11, page {{page:d-11}} |
 | The outside user test covers four cases, not every AC | all Sprint 2 and Sprint 3 AC | UAT-01 to UAT-04 passed on `v3.1` (2026-12-12) | Run by a tester of another group with an AI agent driving the browser (Issue #234); the other AC are shown by the automated suites (C.1); D.5, page {{page:d-5}} |
-| Checks not run on the deployed app: keyboard-only use, data after a restart, cross-account writes, concurrency | NFR-03, NFR-06 | Automated suites only | Covered by the CI suites on `v3.1`; D.7 and D.8 |
 | TC-50 was run by a script on a machine with Docker installed | NFR-07, TC-50 | Passed | The 40 s holds no reading or typing time; the 15-minute target leaves the margin (`v3.1` release record, section 6) |
 | TC-49 and TC-167 are reviews made on earlier commits | NFR-06, FR-16, FR-21 | Passed on `v2.0` and `v2.1` | Both reviews were repeated on `1a49afc` (`v3.1`) in [#246](https://github.com/phittayanan/habit-tracker/pull/246#issuecomment-7645628363), AI-assisted: Pass; their automated parts passed on `v3.1` |
 | TC-75 to TC-77 have no requirement ID. 29 numbers in the TC range are not used: TC-79, TC-80, TC-91 to TC-109 and TC-132 to TC-139 | none | Known, kept | TC-75 to TC-77 are Lab 5 technical checks; TC-80 was renamed TC-75; TC-132 to TC-139 are the unused end of the block TC-110 to TC-139 reserved in ADR 0072. No test, contract or requirement uses any of the 29 (`git grep -w`, 12 Dec) |
+
+**Also open, listed in D.11, page {{page:d-11}}:** NFR-08 coverage (TC-51) comes from a local run, as CI has no coverage step (planned under hardening, Issue #27, not built); keyboard-only use, data after a restart, cross-account writes and concurrency (NFR-03, NFR-06) were checked by the CI suites only, not on the deployed app.
 
 **Closed since Deliverable 2:** F-16 streaks built and released (FR-20, BR-13); OBS-1 fixed (#225); the two blockers of the screen review of the `v3.1` candidate fixed (#247); TC-50 repeated on the final release.
 

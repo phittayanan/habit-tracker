@@ -2,7 +2,7 @@
 
 Writing rules for the Final Project Delivery (FD) PDF built from `docs/final-delivery/pdf/` (Issue #209). They apply to every part, the front page and the appendices.
 
-1. **One section answers one rubric item.** Each level-2 heading answers one item of FD §3, §4.1 or §4.2; do not mix two items in one section. A big criterion may span several short sections, and the "Criteria and their sections" table on the front page lists all of them.
+1. **One section answers one rubric item.** Each level-2 heading answers one item of FD §3, §4.1 or §4.2; do not mix two items in one section. A big criterion may span several short sections, and the "Criteria (FD) and sections" column of the navigation table on the front page lists all of them.
 2. **Bottom line first.** Start each part and each section with one or two summary lines (the result and what it means), then the table or the evidence.
 3. **Use a table wherever items can be compared.** Features, requirements, tests, releases, defects, DoD items and timestamps go in tables, one row per item, not in running text.
 4. **Every piece of evidence names its source and version.** Each figure, test output, measurement or record states where it comes from (file, test ID, run, PR or review) and the release or commit it was taken on. Results for the final assessment come from `v3.0` (FD §2); an older run may explain history but is labelled with its own version.

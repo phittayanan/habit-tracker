@@ -6,7 +6,7 @@ On the submitted release `v3.1` (`1a49afc`): server tests 168 of 168 and browser
 
 ## D.1 Final build and test run {#d-1}
 
-On the `v3.1` commit `1a49afc` the build passed, the server suite ran 168 tests (168 passed, 0 failed, 0 skipped) and the browser suite ran 160 tests (148 passed, 12 skipped, 0 failed). Each of the 12 skipped is a test that belongs to the other screen width and runs there (table below); no test is disabled. Source: the job `test / test-and-docker` of the [deploy run 48866541635](https://github.com/phittayanan/habit-tracker/actions/runs/48866541635), which repeats the CI steps before it deploys.
+On the `v3.1` commit `1a49afc` the build, the server suite (168 of 168 passed) and the browser suite (160 tests: 148 passed, 12 skipped, 0 failed) passed. The 12 skipped are explained below the table; no test is disabled. Source: the job `test / test-and-docker` of the [deploy run 48866541635](https://github.com/phittayanan/habit-tracker/actions/runs/48866541635), which repeats the CI steps before it deploys.
 
 | Step | Command | Folder | Result in the run |
 |---|---|---|---|
@@ -24,22 +24,22 @@ browser  12 skipped
 
 The browser suite also ran on the machine of projectnewy on the head of PR #248, `bea0ed8`, whose `client/` is the same as in `v3.1`: 148 passed, 12 skipped (as written in the review of #248). The server suite ran again on Windows in CI (D.2, page {{page:d-2}}).
 
-**The 12 skipped tests.** Every browser test runs at two widths; 12 tests are written for one width, and each has a `test.skip(...)` for the other (12 conditions in 4 files of `client/test/`). The same test runs at its own width and passes there. No server test is skipped, and no test uses `.only`.
+**The 12 skipped tests.** Every browser test runs at two widths; 12 tests are written for one width, and each has a `test.skip(...)` for the other (12 conditions in 4 files of `client/test/`). Each runs and passes at the other width. No server test is skipped, and no test uses `.only`.
 
-| Skipped at | Test | Reason in the test file | Runs at |
-|---|---|---|---|
-| 375 px | TC-36 calendar first after login | the phone box is TC-111 | 1280 px |
-| 375 px | TC-178 (desktop) panel does not keep another month's day | the phone box is a pop-up, the arrows are behind it | 1280 px |
-| 375 px | TC-116 (desktop) choosing another day with an unsaved amount | desktop width | 1280 px |
-| 375 px | TC-180 goal card ring, contrast, day shades | reads the desktop panel; colours are the same at both widths | 1280 px |
-| 375 px | ADR 0103 panel stays with the List | desktop width | 1280 px |
-| 375 px | TC-182 (600, 650, 700 px) whole words | sets its own widths, runs once | 1280 px |
-| 1280 px | TC-111 future day cannot be opened | phone width | 375 px |
-| 1280 px | TC-116 closing with an unsaved amount asks first | phone width | 375 px |
-| 1280 px | TC-47/TC-48 with TC-116, by keyboard | phone width | 375 px |
-| 1280 px | TC-179 (phone) bottom menu and sheet | the phone layout | 375 px |
-| 1280 px | TC-180 (phone) focus outlines | the desktop part is another test | 375 px |
-| 1280 px | TC-181 (phone) day box slides up | the phone box | 375 px |
+| Skipped at | Test | Reason in the test file |
+|---|---|---|
+| 375 px | TC-36 calendar first after login | the phone box is TC-111 |
+| 375 px | TC-178 (desktop) panel does not keep another month's day | the phone box is a pop-up over the arrows |
+| 375 px | TC-116 (desktop) choosing another day with an unsaved amount | desktop width |
+| 375 px | TC-180 goal card ring, contrast, day shades | reads the desktop panel; same colours at both widths |
+| 375 px | ADR 0103 panel stays with the List | desktop width |
+| 375 px | TC-182 (600, 650, 700 px) whole words | sets its own widths, runs once |
+| 1280 px | TC-111 future day cannot be opened | phone width |
+| 1280 px | TC-116 closing with an unsaved amount asks first | phone width |
+| 1280 px | TC-47/TC-48 with TC-116, by keyboard | phone width |
+| 1280 px | TC-179 (phone) bottom menu and sheet | the phone layout |
+| 1280 px | TC-180 (phone) focus outlines | the desktop part is another test |
+| 1280 px | TC-181 (phone) day box slides up | the phone box |
 
 ## D.2 CI output for the final commit {#d-2}
 
@@ -56,7 +56,7 @@ Three CI runs passed on the release: the two PR workflows on the release candida
 
 ## D.3 Two test excerpts {#d-3}
 
-One domain rule and one access restriction passed on the `v3.1` commit `1a49afc`, where the server suite ran 168 tests with 168 passed, 0 failed and 0 skipped ([deploy run 48866541635](https://github.com/phittayanan/habit-tracker/actions/runs/48866541635)). Both test files are the same at `v3.0` and `v3.1`. The excerpts are word for word, with their line ranges.
+One domain rule and one access restriction passed on the `v3.1` commit `1a49afc` (D.1, page {{page:d-1}}). Both test files are the same at `v3.0` and `v3.1`. The excerpts are word for word, with their line ranges.
 
 **Domain rule: current and best streak (F-16, BR-13).** Source: `server/test/streak-rules.test.js` lines 10 to 24, TC-41. The test sets the zone to UTC and calls `computeStreaks` with a goal of 30 per day.
 
@@ -106,18 +106,16 @@ test('TC-34: Manager 403 and anonymous 401 on every goal and entry endpoint, not
 
 ## D.4 Integration and system checks {#d-4}
 
-The integrated `v3.1` product was checked by the checks below, all passed: the Docker image builds, the browser suite drives the real server against a real database, a fresh clone starts with Docker Compose in 40 s, and the deployed service passed the smoke test and 15 signed-in checks. Source: [deploy run 48866541635](https://github.com/phittayanan/habit-tracker/actions/runs/48866541635), the [v3.1 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.1-release.md) sections 3, 4 and 6.
+The integrated `v3.1` product was checked by the checks below, all passed: the Docker image builds, the browser suite drives the real server against a real database, a fresh clone starts with Docker Compose in 40 s, and the deployed service passed the smoke test and 15 signed-in checks. Source: [deploy run 48866541635](https://github.com/phittayanan/habit-tracker/actions/runs/48866541635), the [v3.1 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.1-release.md) sections 3, 4 and 6. "v3.1 record" in this part is the release record of `v3.1`, `docs/final-delivery/v3.1-release.md`; "team QA record" is `docs/final-delivery/qa-v3.1.md`.
 
 | Level | Check | What it proves | Result | Where |
 |---|---|---|---|---|
 | Docker build | `docker build -t habit-tracker:ci .` | the production Dockerfile still builds | success | D.1, page {{page:d-1}} |
-| Browser tests on a running app | Playwright starts `node test/serve.js` (the real server and a test database, port 33132) and drives it in Chromium at 375 and 1280 px | the screens, routes, API and database work together | 148 passed, 12 skipped | D.1, page {{page:d-1}} |
+| Browser tests on a running app | Playwright starts `node test/serve.js` (the real server and a test database, port 33132) and drives it in Chromium at 375 and 1280 px | the screens, routes, API and database work together | passed | D.1, page {{page:d-1}} |
 | Clean clone (TC-50, NFR-07) | `git clone --branch v3.1`, then `docker compose up` with generated seed passwords | a new machine reaches a working sign-in; `migrate` exits 0 | **40 s** to sign-in; health and ready 200; three accounts sign in | v3.1 record section 6 |
 | Smoke test after deploy | `python3 deploy/smoke_test.py SERVICE_URL COMMIT_SHA`, no sign-in, each check retried up to 5 times | `/api/health` is ok, `/api/ready` proves the database answers, `/` carries the build label of the commit | `PASS /api/health`, `PASS /api/ready`, `PASS /` | deploy run, step `Smoke test public URL` |
 | Signed-in checks on the deployed app | 15 checks by script, projectnewy typing every password | journeys, streaks, refusals, privacy, phone width, sign-out | 15 passed | D.7, page {{page:d-7}} |
-| Team regression and exploratory pass on a local `v3.1` build (team with AI agents) | server and browser suites from the code of the tag, then 28 scripted cases on the production server with its own test database | the release passes its tests away from CI, and business rules, role and ownership checks hold end to end | server 168 passed; browser 148 passed, 12 skipped; 28 of 28 cases passed | [team QA record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/qa-v3.1.md), sections 2 and 3 |
-
-**Every required test stays enabled.** No test is skipped on the server (0 of 168) and none uses `.only`. The 12 skipped browser tests are width conditions, each run at the other width; they are listed one by one in D.1, page {{page:d-1}}.
+| Team regression and exploratory pass on a local `v3.1` build (team with AI agents) | server and browser suites from the code of the tag, then 28 scripted cases on the production server with its own test database | the release passes its tests away from CI, and business rules, role and ownership checks hold end to end | both suites passed with the counts of D.1; 28 of 28 cases passed | [team QA record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/qa-v3.1.md), sections 2 and 3 |
 
 ## D.5 Independent UAT and re-tests {#d-5}
 
@@ -132,7 +130,7 @@ The four Lab 6 UAT cases were run again on the deployed `v3.1` (build label `1a4
 
 **How it was run, and its limits.** As the tester declares: an AI agent (Claude Code) drove the browser, ran the steps and the console checks and drafted the result file; the tester typed every password and judged PASS or FAIL. One browser tab was used instead of a private window, steps were grouped by account, and from UAT-02 on the form fields were filled by a page script. One entry was first saved on the wrong date by the agent's date input; the agent deleted its own entry and redid the step. The name, team and signature fields of the result file were left blank; the tester gave the name, the permission to be named and the confirmation of the judgement afterwards, by message to projectnewy.
 
-**Journeys affected by later changes** (re-tested by the automated tests and the team's checks on the deployed app, not by the independent tester):
+**Journeys affected by later changes** (re-tested by the automated tests and the team's checks on the deployed app, not by the independent tester; the deployed checks such as OBS-1 are listed in D.7, page {{page:d-7}}):
 
 | Change | Re-test on `v3.1` | Result |
 |---|---|---|
@@ -145,26 +143,32 @@ The team also ran 28 cases (QA-01 to QA-28) on a local `v3.1` build, all passed;
 
 ## D.6 Defect register {#d-6}
 
-Twelve defects found in the product or its tests are fixed and released; no defect Issue is open. Three older items of the Deliverable 2 register (CR-16, CR-17 and CR-18) have no Issue and are listed below the table with their state. Read on 2026-12-12 from GitHub Issues and the Lab 6 records. The UAT re-run of D.5 reported no defect, so it adds no row. Severity is shown only where it was recorded at triage; "test" in the first column marks a defect in a test, not in the product.
+Twelve defects found in the product or its tests are fixed and released; no defect Issue is open. Three older items of the Deliverable 2 register (CR-16, CR-17 and CR-18) have no Issue and are in the second table with their state. Read on 2026-12-12 from GitHub Issues and the Lab 6 records. The UAT re-run of D.5 reported no defect, so it adds no row. Severity was recorded at triage only for #126 and #127 (minor). "test" in the first column marks a defect in a test, not in the product; UX- IDs are points of the usability check (#27, D.11).
 
-| ID | Severity | Affected behaviour | Status | Fix (PR) | Fix version | Re-test (version, result) |
-|---|---|---|---|---|---|---|
-| [#62](https://github.com/phittayanan/habit-tracker/issues/62) (test) | not recorded | TC-47 and TC-48 (goals keyboard test) failed on Windows (NFR-05, NFR-06) | Fixed | [PR #72](https://github.com/phittayanan/habit-tracker/pull/72) | `v1.1` | TC-47 and TC-48 in the `v3.1` browser run, passed |
-| [#74](https://github.com/phittayanan/habit-tracker/issues/74) | not recorded | Goal daily target could be below the template minimum (F-07) | Fixed | [PR #95](https://github.com/phittayanan/habit-tracker/pull/95) | `v1.3` | TC-78 in the `v3.1` server run, passed |
-| [#79](https://github.com/phittayanan/habit-tracker/issues/79) | not recorded | Each deploy overwrote edited demo templates (seed) | Fixed | [PR #92](https://github.com/phittayanan/habit-tracker/pull/92) | `v1.3` | TC-76 in the `v3.1` server run, passed |
-| [#126](https://github.com/phittayanan/habit-tracker/issues/126) | minor | NUL character in the login username returned 500 (F-01) | Fixed in [#128](https://github.com/phittayanan/habit-tracker/issues/128) | [PR #129](https://github.com/phittayanan/habit-tracker/pull/129) | `v1.4` | partner tester on `v1.4`, PASS (2026-11-26) |
-| [#127](https://github.com/phittayanan/habit-tracker/issues/127) | minor | NUL character in a template name or unit returned 500 (F-03, F-04) | Fixed in [#131](https://github.com/phittayanan/habit-tracker/issues/131) | [PR #132](https://github.com/phittayanan/habit-tracker/pull/132) | `v1.4` | partner tester on `v1.4`, PASS (2026-11-26) |
-| [#192](https://github.com/phittayanan/habit-tracker/issues/192) (test) | not recorded | TC-07 could log in before the logout finished | Fixed | [PR #193](https://github.com/phittayanan/habit-tracker/pull/193) | `v2.1` | TC-07 in the `v3.1` browser run, passed |
-| [#211](https://github.com/phittayanan/habit-tracker/issues/211) (test) | not recorded | TC-36 failed on days 2 to 5 of a month | Fixed | [PR #212](https://github.com/phittayanan/habit-tracker/pull/212) | `v3.0` | TC-36 in the `v3.1` browser run, passed |
-| [#213](https://github.com/phittayanan/habit-tracker/issues/213) (test) | not recorded | TC-150 failed on the 2nd of a month | Fixed | [PR #214](https://github.com/phittayanan/habit-tracker/pull/214) | `v3.0` | TC-150 in the `v3.1` browser run, passed |
-| [#225](https://github.com/phittayanan/habit-tracker/issues/225) (OBS-1, UX-04) | not recorded | A refused-entry message stayed after the value was fixed (F-11, F-13) | Fixed | [PR #227](https://github.com/phittayanan/habit-tracker/pull/227) | `v3.0` | TC-177 in the `v3.1` browser run, passed; deployed check J-4 on `v3.0` passed |
-| [#226](https://github.com/phittayanan/habit-tracker/issues/226) (UX-09) | not recorded | The side panel kept a day of another month (F-11) | Fixed | [PR #228](https://github.com/phittayanan/habit-tracker/pull/228) | `v3.0` | TC-178 in the `v3.1` browser run, passed; deployed check UX-09 on `v3.0` passed |
-| [#242](https://github.com/phittayanan/habit-tracker/issues/242) (test) | not recorded | TC-158 and TC-159 (goal change) failed when a run crossed 00:00 Asia/Bangkok, because the fixture dates were set before midnight | Fixed | [PR #243](https://github.com/phittayanan/habit-tracker/pull/243) | `v3.1` | seen once in [run 48830645866](https://github.com/phittayanan/habit-tracker/actions/runs/48830645866) (the second attempt passed); after the fix both tests pass with the clock set to 16:59:58Z and 16:59:45Z ([PR #243](https://github.com/phittayanan/habit-tracker/pull/243)) |
-| [#247](https://github.com/phittayanan/habit-tracker/issues/247) | not recorded | Template table broke words on a phone, "Retire" wrapped on a desktop, and Cancel looked like the main button (F-03, F-04, UI) | Fixed | [PR #248](https://github.com/phittayanan/habit-tracker/pull/248) | `v3.1` | TC-182 to TC-184 passed in the `v3.1` run 48866541635 |
+| ID | Affected behaviour | Status | Fix: PR, version | Re-test (version, result) |
+|---|---|---|---|---|
+| [#62](https://github.com/phittayanan/habit-tracker/issues/62) (test) | TC-47 and TC-48 (goals keyboard test) failed on Windows (NFR-05, NFR-06) | Fixed | [PR #72](https://github.com/phittayanan/habit-tracker/pull/72), `v1.1` | TC-47 and TC-48 in the `v3.1` browser run, passed |
+| [#74](https://github.com/phittayanan/habit-tracker/issues/74) | Goal daily target could be below the template minimum (F-07) | Fixed | [PR #95](https://github.com/phittayanan/habit-tracker/pull/95), `v1.3` | TC-78 in the `v3.1` server run, passed |
+| [#79](https://github.com/phittayanan/habit-tracker/issues/79) | Each deploy overwrote edited demo templates (seed) | Fixed | [PR #92](https://github.com/phittayanan/habit-tracker/pull/92), `v1.3` | TC-76 in the `v3.1` server run, passed |
+| [#126](https://github.com/phittayanan/habit-tracker/issues/126) | NUL character in the login username returned 500 (F-01) | Fixed in [#128](https://github.com/phittayanan/habit-tracker/issues/128) | [PR #129](https://github.com/phittayanan/habit-tracker/pull/129), `v1.4` | partner tester on `v1.4`, PASS (2026-11-26) |
+| [#127](https://github.com/phittayanan/habit-tracker/issues/127) | NUL character in a template name or unit returned 500 (F-03, F-04) | Fixed in [#131](https://github.com/phittayanan/habit-tracker/issues/131) | [PR #132](https://github.com/phittayanan/habit-tracker/pull/132), `v1.4` | partner tester on `v1.4`, PASS (2026-11-26) |
+| [#192](https://github.com/phittayanan/habit-tracker/issues/192) (test) | TC-07 could log in before the logout finished | Fixed | [PR #193](https://github.com/phittayanan/habit-tracker/pull/193), `v2.1` | TC-07 in the `v3.1` browser run, passed |
+| [#211](https://github.com/phittayanan/habit-tracker/issues/211) (test) | TC-36 failed on days 2 to 5 of a month | Fixed | [PR #212](https://github.com/phittayanan/habit-tracker/pull/212), `v3.0` | TC-36 in the `v3.1` browser run, passed |
+| [#213](https://github.com/phittayanan/habit-tracker/issues/213) (test) | TC-150 failed on the 2nd of a month | Fixed | [PR #214](https://github.com/phittayanan/habit-tracker/pull/214), `v3.0` | TC-150 in the `v3.1` browser run, passed |
+| [#225](https://github.com/phittayanan/habit-tracker/issues/225) (OBS-1, UX-04) | A refused-entry message stayed after the value was fixed (F-11, F-13) | Fixed | [PR #227](https://github.com/phittayanan/habit-tracker/pull/227), `v3.0` | TC-177 in the `v3.1` browser run, passed; deployed check J-4 on `v3.0` passed |
+| [#226](https://github.com/phittayanan/habit-tracker/issues/226) (UX-09) | The side panel kept a day of another month (F-11) | Fixed | [PR #228](https://github.com/phittayanan/habit-tracker/pull/228), `v3.0` | TC-178 in the `v3.1` browser run, passed; deployed check UX-09 on `v3.0` passed |
+| [#242](https://github.com/phittayanan/habit-tracker/issues/242) (test) | TC-158 and TC-159 (goal change) failed when a run crossed 00:00 Asia/Bangkok, because the fixture dates were set before midnight | Fixed | [PR #243](https://github.com/phittayanan/habit-tracker/pull/243), `v3.1` | seen once in [run 48830645866](https://github.com/phittayanan/habit-tracker/actions/runs/48830645866) (the second attempt passed); after the fix both tests pass with the clock set to 16:59:58Z and 16:59:45Z ([PR #243](https://github.com/phittayanan/habit-tracker/pull/243)) |
+| [#247](https://github.com/phittayanan/habit-tracker/issues/247) | Template table broke words on a phone, "Retire" wrapped on a desktop, and Cancel looked like the main button (F-03, F-04, UI) | Fixed | [PR #248](https://github.com/phittayanan/habit-tracker/pull/248), `v3.1` | TC-182 to TC-184 passed in the `v3.1` run 48866541635 |
 
-**Items without an Issue (Deliverable 2 register, `docs/deliverable-2/part-a-continuity.md`):** CR-16, a login timeout at 375 px seen once in each of two early CI runs: open, cause not known, both runs passed on the next try. CR-17, TC-44 and TC-45 fail when the seed passwords are in `server/.env`, which is where the README tells you to put them (with the passwords in the shell instead, the suite passed in Deliverable 1, and CI does it that way): no fix; reproduced on `v3.1` in the team QA ([team QA record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/qa-v3.1.md), section 2), where all 168 server tests passed with `.env` set aside. CR-18, TC-47 and TC-48 failed in 3 of 10 runs on macOS: not investigated; whether the fix of #62 covers it is not known. The `v3.1` CI run passed every server and browser test, but CI does not set up the three conditions, so it does not close them.
+**Items without an Issue** (Deliverable 2 register, `docs/deliverable-2/part-a-continuity.md`). The `v3.1` CI run passed every server and browser test, but CI does not set up these three conditions, so it does not close them.
 
-No blocker is open. Usability points that are not requirement failures are listed with the known limitations in D.11. Findings that this team reported about the partner's product are not defects of this product and are not listed. The deployed check for OBS-1 passed on `v3.1` (D.7, page {{page:d-7}}); at `v3.0` the script had stopped on a wrong expectation of its own ([v3.0 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.0-release.md), section 4).
+| ID | What | State |
+|---|---|---|
+| CR-16 | A login timeout at 375 px, seen once in each of two early CI runs; both runs passed on the next try | open, cause not known |
+| CR-17 | TC-44 and TC-45 fail when the seed passwords are in `server/.env`, where the README puts them, because Prisma Client loads `server/.env` for missing variables. With the passwords in the shell they pass: in Deliverable 1, and in CI, which exports them for the seed step and has no `.env` file | no fix; reproduced on `v3.1` in the team QA (team QA record, section 2), where all 168 server tests passed with `.env` set aside |
+| CR-18 | TC-47 and TC-48 failed in 3 of 10 runs on macOS | not investigated; whether the fix of #62 covers it is not known |
+
+No blocker is open. Usability points that are not requirement failures are listed with the known limitations in D.11. Findings that this team reported about the partner's product are not defects of this product and are not listed. The deployed check for OBS-1 passed on `v3.1` (D.7, page {{page:d-7}}).
 
 ## D.7 Deployment through the pipeline {#d-7}
 
@@ -182,7 +186,7 @@ No blocker is open. Usability points that are not requirement failures are liste
 | Smoke test | passed: health, readiness, build label `1a49afc` |
 | Database backup before | on-demand `before-v3.1-release`, 00:46:16, taken by projectnewy |
 
-**Post-deployment checks** on <https://habit-tracker-643777156336.asia-southeast1.run.app> (`build 1a49afc`), about 03:39, synthetic data. projectnewy typed every password; the script drove the browser. All 15 passed.
+**Post-deployment checks** on <https://habit-tracker-rfi4eg2u4q-as.a.run.app> (`build 1a49afc`), about 03:39, synthetic data. projectnewy typed every password; the script drove the browser. All 15 passed.
 
 | Group | Checks | Result |
 |---|---|---|
@@ -192,7 +196,7 @@ No blocker is open. Usability points that are not requirement failures are liste
 | Fixes of this release | OBS-1 refusal message goes on a change, UX-09 panel says "Choose a day." in another month | Pass |
 | Phone | M-375 calendar and goals, no horizontal scroll at 375 px | Pass |
 
-At `v3.0` three of these (J-3, F16-2, OBS-1) stopped on wrong expectations in the script, not in the app ([v3.0 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.0-release.md) section 4); the script was corrected and all 15 ran again on `v3.1`. Not checked on the deployed app: keyboard-only use, the reminder (checked on `v2.1`), and the Manager's template list of Issue #247 (checked in CI and in a screen review).
+At `v3.0` three of these (J-3, F16-2, OBS-1) stopped on wrong expectations in the script, not in the app ([v3.0 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.0-release.md) section 4); the script was corrected and all 15 ran again on `v3.1`. What was not checked on the deployed app is listed in D.11, page {{page:d-11}}.
 
 ## D.8 Durable data after restart or redeploy {#d-8}
 
@@ -243,7 +247,7 @@ curl --fail http://localhost:3000/api/ready
 
 Open `http://localhost:5173` (nginx) or `http://localhost:3000`. `docker compose down` stops the stack and keeps the data.
 
-The `v3.1` release (tag on `1a49afc`) changed no setup file since `v3.0`: nothing in `server/prisma`, `deploy/`, the workflows, the Dockerfiles, `docker-compose.yml`, `.env.example` or a `package.json` differs, and the README differs in one line (the release number). TC-50 was run on `v3.1` itself (40 s) and, before, on `v3.0` (48 s); the `v3.1` run is in the [v3.1 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.1-release.md), section 6.
+The `v3.1` release (tag on `1a49afc`) changed no setup file since `v3.0`: nothing in `server/prisma`, `deploy/`, the workflows, the Dockerfiles, `docker-compose.yml`, `.env.example` or a `package.json` differs, and the README differs in one line (the release number). The TC-50 run on `v3.1` is in the [v3.1 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.1-release.md), section 6.
 
 **Native build, run and test**:
 
@@ -257,7 +261,7 @@ The `v3.1` release (tag on `1a49afc`) changed no setup file since `v3.0`: nothin
 | Server tests | `npm test` (needs `TEST_DATABASE_URL`, a migrated test database and the built client) | `server/` |
 | Browser tests | `npx playwright install chromium`, then `TEST_DATABASE_URL=<URL of the test database> npm test` (the client does not read `.env`) | `client/`, after the server tests |
 
-**One known trap (CR-17, D.6).** The README puts the seed passwords in `server/.env`. With them there, TC-44 and TC-45 of the server suite failed in Deliverable 1 and again on `v3.1` in the team QA, because Prisma Client loads `server/.env` for missing variables; CI passes because it exports the passwords in the shell for the seed step and has no `.env` file. If those two tests fail on your machine, this is the cause: move the two `SEED_*` lines out of `server/.env` for the test run.
+**One known trap (CR-17, D.6, page {{page:d-6}}).** If TC-44 and TC-45 fail on your machine, move the two `SEED_*` lines out of `server/.env` for the test run.
 
 **Deployment**: a release PR from `staging` into `main`, approved by the other student, starts `.github/workflows/deploy.yml` when it is merged: it runs the CI job again, builds and pushes the image, runs the migration job, updates the Cloud Run service and runs a smoke test. The commit is tagged only after the run and the running revision are checked. Rollback is the same workflow run by hand with an earlier image tag; it does not undo a migration. Source: `README.md`, `server/.env.example`, `docker-compose.yml`, `docs/labs/lab-05/deployment.md` sections 3, 6 and 7, [v3.0 record](https://github.com/phittayanan/habit-tracker/blob/staging/docs/final-delivery/v3.0-release.md) section 5.
 
@@ -268,8 +272,8 @@ Seven of the eight Definition of Done items are met on `v3.1`; one is met in par
 | # | DoD item | Verdict | Evidence |
 |---|---|---|---|
 | 1 | The required behaviour is implemented on `main` | **Met** | `v3.1` is `main` at `1a49afc`; the features F-01 to F-17 are in the completion table, A.1, page {{page:a-1}}; approved changes and work not complete, C.3, page {{page:c-3}}; 15 checks on the deployed app, D.7, page {{page:d-7}} |
-| 2 | The planned verification was executed | **Met**: the automated tests passed and TC-51 (NFR-08 coverage) was run on `v3.1`, locally and not in CI: rule files 90.69% of lines with unit tests alone (C.2, page {{page:c-2}}); the independent UAT is item 5 and passed | server 168 of 168 and browser 148 passed, 12 skipped, on the final commit, D.1, page {{page:d-1}}; CI runs, D.2, page {{page:d-2}}; results matrix, C.1, page {{page:c-1}} |
-| 3 | The tests are meaningful and pass | **Met** | no failed test and no required test disabled; the 12 skipped are width conditions that run at the other width, D.1; two test excerpts, D.3, page {{page:d-3}}; red before green, B.4, page {{page:b-4}} |
+| 2 | The planned verification was executed | **Met**: the automated tests passed and TC-51 (NFR-08 coverage) was run on `v3.1`, locally and not in CI: rule files 90.69% of lines with unit tests alone (C.2, page {{page:c-2}}); the independent UAT is item 5 and passed | final build and test run, D.1, page {{page:d-1}}; CI runs, D.2, page {{page:d-2}}; results matrix, C.1, page {{page:c-1}} |
+| 3 | The tests are meaningful and pass | **Met** | no failed test and no required test disabled; the 12 skipped run at the other width, D.1; two test excerpts, D.3, page {{page:d-3}}; red before green, B.4, page {{page:b-4}} |
 | 4 | Review and integration are complete | **Met** | each change has its Issue, branch and a PR reviewed by the other student; the release PR #241 was approved by projectnewy on `ca7ccb4` and again on the final head `1151a6b`, and `main` is tagged `v3.1`; release and history table, B.1, page {{page:b-1}}; Issue and PR chains, B.2 and B.5, pages {{page:b-2}} and {{page:b-5}} |
 | 5 | Independent acceptance | **Met** | UAT-01 to UAT-04 passed on `v3.1`, run by a tester of another group with an AI agent driving the browser; D.5, page {{page:d-5}}, with its limits |
 | 6 | Deployment through the pipeline and durable data | **Met** | `deploy.yml` run, revision and 15 checks, D.7, page {{page:d-7}}; data identical before and after the deploy, D.8, page {{page:d-8}} |
