@@ -81,10 +81,10 @@ No new table or column. The state is computed on each read and never stored, so 
 |---|---|
 | AC-12.1 | The state function returns the state of section 3 for every case of section 4 |
 | AC-12.2 | Every coloured day shows its sign and has its state in words in its accessible name; the legend is shown (NFR-06) |
-| AC-12.3 | Saving an entry changes the day's colour and sign when the state changes (cross-feature with F-08 and F-11) |
+| AC-12.3 | (v3.2) Saving an entry on a past day changes that day's colour and sign when the state changes; on today it changes "x of y met" and no colour |
 | AC-12.4 | Editing or deleting an entry (F-13) changes the day's state when the total crosses the target |
 | AC-12.5 | A past day is judged against the target valid on that day after a goal change (F-14) |
-| AC-12.6 | Today's state is live: it changes from `NOTHING` to `SOME_MET` or `ALL_MET` as entries are saved today |
+| AC-12.6 | (v3.2) Today's day box and today's List row show no colour and no sign while the day runs; the accessible name says "today" and "x of y met". The next day the date shows its state as for any past day. The API still returns today's live state; only the screen is neutral (OQ-5) |
 
 ## 10. Test specification
 
@@ -93,11 +93,12 @@ Fixtures as F-11 section 10 (goals W, count target 8; S, time target 420).
 | Test | AC | Level | Precondition / input | Action | Expected result |
 |---|---|---|---|---|---|
 | TC-37 | AC-12.1 | Unit | The state function | Run every case of section 4 | Each returns its listed state |
-| TC-49 | AC-12.2 | Browser and markup review | A with days in each state in the shown month | Read each day cell and its accessible name; read the legend | Every coloured day has ✓, ½, ✗ or – and the words; a `null` day has no sign; the legend is present. The reviewer records the markup check in the PR |
-| TC-117 | AC-12.3, AC-12.6 | Browser | See F-11 | See F-11 | See F-11 (½ turns ✓ without a reload) |
+| TC-49 | AC-12.2, AC-12.6 | Browser and markup review | A with days in each state in the shown month, today included | Read each day cell and its accessible name; read the legend | Every coloured day has ✓, ½, ✗ or – and the words; a `null` day has no sign; the legend is present. Today's box has no colour and no sign, keeps its outline, and its name says "today" and "x of y met". The reviewer records the markup check in the PR |
+| TC-117 | AC-12.3, AC-12.6 | Browser | See F-11 | See F-11 | See F-11 (`D-1` turns ½ to ✓ without a reload; on `D` only "x of y met" changes) |
 | TC-122 | AC-12.4 | API | W has 8 on `D-1` (`ALL_MET` with S met as well); F-13 merged | Edit the W entry to 5; read `GET /api/calendar`; delete it; read again | `SOME_MET`, then `SOME_MET` with W not recorded (S still met). Runs once F-13 (#154) is merged |
 | TC-123 | AC-12.5 | Unit and API | W's target was 8 until `D-1` and 6 from `D` (F-14); 7 on `D-2`, 7 on `D` | Read the states of `D-2` and `D` with S met on both | `D-2` `SOME_MET` (7 < 8); `D` `ALL_MET` (7 ≥ 6). Runs once F-14 (#153) is merged |
-| TC-124 | AC-12.6 | API | A; nothing on `D`; S has 420 on `D` later | Read `D`'s state; save 420 on S; read again; save 8 on W; read again | `NOTHING`, then `SOME_MET`, then `ALL_MET` |
+| TC-124 | AC-12.6 | API | A; nothing on `D`; S has 420 on `D` later | Read `D`'s state; save 420 on S; read again; save 8 on W; read again | `NOTHING`, then `SOME_MET`, then `ALL_MET` (kept in v3.2: the API still returns today's live state, only the screen is neutral, OQ-5) |
+| TC-195 | AC-12.6 | Browser | W met and S empty on `D` and on `D-1` | Read both day boxes in the calendar and both rows in the List | `D-1` shows ½ (colour and sign); `D` shows no colour and no sign and "1 of 2 met"; the same in the List ("Sat 12 Dec 2026 · today · 1 of 2 met") |
 
 ## 11. Definition of done
 
@@ -122,3 +123,4 @@ Fixtures as F-11 section 10 (goals W, count target 8; S, time target 420).
 | 2026-11-27 | Issue #156: the chosen day has a border (ADR 0105; section 6) | projectnewy; phittayanan agreed in the [review of 8cf2ee2](https://github.com/phittayanan/habit-tracker/pull/185#pullrequestreview-6091551110) of PR #185 |
 | 2026-11-28 | Review of PR #185: the chip uses the long words and a List heading the short words (section 6) | phittayanan asked for it in the [review of 8cf2ee2](https://github.com/phittayanan/habit-tracker/pull/185#pullrequestreview-6091551110) of PR #185 |
 | 2026-12-11 | Issue #233: section 6 points to ADR 0112, which keeps these shades; no colour, sign or rule changes | phittayanan; projectnewy reviews the PR |
+| 2026-12-12 | Issue #260 (B4), ADR 0114 item 8, OQ-5: AC-12.3 and AC-12.6 changed (today has no colour and no sign on the screen; the API keeps the live state); TC-49 and TC-117 changed, TC-195 added, TC-124 kept | pending (reviewer projectnewy) |

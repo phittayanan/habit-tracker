@@ -120,6 +120,7 @@ No response carries `password`, `passwordHash` or the session ID in the body.
 | AC-01.8 | Every stored password is a bcrypt hash, and a search of the repository finds none of the seed password values |
 | AC-01.9 | A login or logout request with a foreign `Origin` gets `403 ORIGIN_NOT_ALLOWED`: the login sets no cookie and creates no session, and the logout leaves the session working |
 | AC-01.10 | In the browser, a valid login opens the role's first page; a wrong password shows the API message, keeps the username and clears the password; "Log out" returns to the login screen |
+| AC-01.11 | (v3.2) The login password box has a "Show" button with `aria-pressed="false"`; pressing it shows the password as text, sets `aria-pressed="true"` and reads "Hide"; pressing again hides it. Submitting works in both states |
 
 ## 10. Test specification
 
@@ -140,6 +141,7 @@ Fixtures: each test starts from its own data with one Manager and Participants A
 | TC-45 | AC-01.8 | Script | Seed password values from the environment | Search the Git-tracked files for each value | No match |
 | TC-46 | AC-01.1 | API and unit | A exists | Log in; read `Set-Cookie`. Unit: build the cookie options with `NODE_ENV=production` and with `test` | `HttpOnly`, `SameSite=Lax`, `Path=/` present; `Secure` only in production |
 | TC-65 | AC-01.10 | Browser | Seeded test Manager and A; app started on the test database | Log in as A with a wrong password; then with the right one; press "Log out". Log in as the Manager | Wrong password: the API message is shown, the username kept, the password box empty. Right one: A's first page opens (`/goals` in Sprint 1, `/calendar` from Sprint 2, ADR 0073 point 4). Log out: the login screen. Manager: the Manager's first page |
+| TC-185 | AC-01.11 | Browser | The login page; A exists | Type A's password; press "Show"; read the box `type`, the button name and `aria-pressed`; press "Hide"; press "Show" and "Log in" | Box `type` is `password`, button "Show", `aria-pressed="false"`; after "Show": `text`, button "Hide", `aria-pressed="true"`; after "Hide": `password` again; login works with the text shown |
 | TC-81 | AC-01.2 | API | A exists; no user named `nobody` | `POST /api/auth/login` with username `nobody`, then with a username that contains a NUL character (JSON `"no\u0000body"`), each with any password | Both get `401 INVALID_CREDENTIALS` with identical bodies; no `Set-Cookie`; no Session row; the NUL case is not a 500 (Issue #128, from the partner finding #126) |
 
 ## 11. Definition of done
@@ -178,6 +180,7 @@ Fixtures: each test starts from its own data with one Manager and Participants A
 | 2026-11-07 | Review round 1 ([PR #31](https://github.com/phittayanan/habit-tracker/pull/31)): TC-05 uses auth only; host-only Origin check and forwarded HTTPS case in TC-64; login timing proposal OP-01.12; record partner agreement on existing proposals | pending (partner re-check) |
 | 2026-11-25 | Issue #128, from the partner UAT finding #126: AC-01.2 states that it holds for any username text, including a NUL character; TC-81 added | pending (reviewer phittayanan) |
 | 2026-11-27 | Re-check of PR #167 ([review of 2a4b0e5](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087213487), Issue #151): the Participant's first page is `/calendar` from Sprint 2 (section 6, TC-65; ADR 0073 point 4) | pending (reviewer projectnewy) |
+| 2026-12-12 | Issue #260 (B4), ADR 0114 item 9: AC-01.11 (Show / Hide on the password box) and TC-185 | pending (reviewer projectnewy) |
 
 ## 14. Implementation evidence
 
