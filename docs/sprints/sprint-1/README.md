@@ -4,7 +4,7 @@ Part E of Deliverable 1 (Issue #8): the Sprint 1 engineering contracts and how t
 
 This overview adds no feature, requirement or rule. It indexes the contracts, collects their tests into one specification, records the Product Definition of Done and states what is still open. It is built only from the merged `docs/srs.md`, `docs/features.md`, `docs/traceability.md`, `docs/system-sds.md`, `docs/sprints/plan.md`, the ADRs and the nine contracts. Facts that were generated from the contract files (sections "Contracts", "Software Test Specification" and "Contract Revision History") were produced by a script that reads those files, so they match them as of the date below.
 
-State of this overview: 2026-11-08.
+State of this overview: 2026-11-08, when the contracts were written. State at `v3.0` (2026-12-11, Issue #238): every Sprint 1 contract here is built and accepted, and all its automated tests pass in the release CI; the system checks TC-50 to TC-52 have their own results (Final Delivery PDF, Part C); later changes are in each contract's own revision history and in the rows below dated after 2026-11-08. The "pending" marks in the revision tables are the review state on the day of each row.
 
 ## Goal
 
@@ -323,3 +323,4 @@ The checklist item in Issue #8 ("each Sprint 1 feature gets its own Feature Issu
 | 2026-11-08 | First draft (Issue #8) | pending |
 | 2026-11-08 | Review round 1 (PR #35): the contract index no longer has carriage returns in its titles, so it renders as nine rows of seven cells (checked in GitHub's rendered view); Product Definition of Done item 4 follows the five agreed build groups; TC-47 uses `document.documentElement.scrollWidth` and `window.innerWidth` | pending (partner re-check) |
 | 2026-11-27 | Lab 7 (Issue #139): contract index, error codes, data contracts and test specification updated for ADR 0061. The "Implementation status" section describes Sprint 1 as built; the Lab 7 change is not yet implemented | projectnewy (author); agreed by phittayanan in the [review of 6f27fac](https://github.com/phittayanan/habit-tracker/pull/143#pullrequestreview-6079956119) |
+| 2026-12-11 | Issue #238: the state line gives the state at `v3.0`. No contract changed | in review |

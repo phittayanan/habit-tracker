@@ -28,7 +28,7 @@ Issue #161. One row per requirement: requirement → feature → sprint → AC (
 | FR-12 | BR-07 | F-09 | 1 | AC-09.1 to AC-09.10 | TC-31, TC-32, TC-59, TC-87, TC-88 | `progress-rules.test.js`, `progress.test.js`, `progress.spec.js` | Pass (CI) | `v1.0`; day total `v1.5` |
 | FR-13 | BR-10 | F-10 | 1 | AC-10.1, AC-10.2, AC-10.4 to AC-10.7 | TC-33, TC-34, TC-35, TC-57 | `privacy.test.js`, `progress.spec.js` | Pass (CI) | `v1.0` |
 | FR-14 | BR-10 | F-10 | 1 | AC-10.3 | TC-34 | `privacy.test.js` | Pass (CI) | `v1.0` |
-| FR-15 | none | F-11 | 2 | AC-11.1 to AC-11.16 | TC-36, TC-110 to TC-117, TC-120, TC-121, TC-130, TC-178, TC-179 to TC-181, TC-47, TC-48 | `calendar.spec.js`, `day-colours.spec.js`, `calendar.test.js`, `calm-style.spec.js` | Pass (CI) to TC-178; TC-179 to TC-181 pass in CI on `7a7795a` (run 48827906396, PR #237; TC-179 with its 600 px step) (#233) | `v2.0` |
+| FR-15 | none | F-11 | 2 | AC-11.1 to AC-11.16 | TC-36, TC-110 to TC-117, TC-120, TC-121, TC-130, TC-178, TC-179 to TC-181, TC-47, TC-48 | `calendar.spec.js`, `day-colours.spec.js`, `calendar.test.js`, `calm-style.spec.js` | Pass (CI) to TC-178; TC-179 to TC-181 pass in CI on `bebab18` (run 48830645866, attempt 2, PR #237; TC-179 with its 600 px step and its one-line entry-row check) (#233) | `v2.0` |
 | FR-16 | BR-15 | F-12 | 2 | AC-12.1 to AC-12.6 | TC-37, TC-49, TC-117, TC-122, TC-123, TC-124 | `day-state-rules.test.js`, `calendar.test.js`, `day-colours.spec.js`; TC-49 also a markup review | Pass (CI); TC-49 markup review recorded by phittayanan in the [review of 8cf2ee2](https://github.com/phittayanan/habit-tracker/pull/185#pullrequestreview-6091551110) | `v2.0` |
 | FR-17 | BR-11 | F-13 | 2 | AC-13.1 to AC-13.10 | TC-38, TC-144 to TC-151, TC-177 | `entry-edit.test.js`, `entry-edit.spec.js` | Pass (CI) | `v2.0` |
 | FR-18 | BR-12 | F-14 | 2 | AC-14.1 to AC-14.9 | TC-39, TC-152 to TC-159 | `progress-rules.test.js`, `goal-change.test.js`, `goal-target-migration.test.js`, `goal-change.spec.js` | Pass (CI) | `v2.0` |
@@ -62,7 +62,7 @@ Issue #161. One row per requirement: requirement → feature → sprint → AC (
 | No outside user test on `v2.0`, `v2.1`, `v3.0` or `v3.1` | all Sprint 2 and Sprint 3 AC | Open | Lab 6 UAT cases re-run on the final release (FD §3.4): #234, owner projectnewy, planned 2026-12-12 on `v3.1` |
 | Checks not run on the deployed app (keyboard-only, cross-account writes, concurrency) | NFR-03, NFR-06 | Automated suites only | [v2.0 record](deliverable-2/v2.0-release.md) and [v2.1 record](deliverable-2/v2.1-release.md), section 5 each |
 | OBS-1: a rejected-entry message stays on a calendar card after the draft is discarded (`v2.0`) | F-11 | Closed by #225 (TC-177, ADR 0110), in `v3.0` | plan row "OBS-1", [readiness-and-plan.md](deliverable-2/readiness-and-plan.md) section 3 |
-| TC-75 to TC-77 have no requirement ID (Lab 5 technical checks); TC-79 and TC-80 are defined nowhere (TC-80 was renamed TC-75) | none | Known, kept | none |
+| TC-75 to TC-77 have no requirement ID (Lab 5 technical checks); TC-79, TC-80, TC-91 to TC-109 and TC-132 to TC-139 are not used (TC-80 was renamed TC-75; TC-132 to TC-139 are the unused end of the block reserved in ADR 0072) | none | Known, kept | none |
 
 ## BR -> FR
 
@@ -134,7 +134,7 @@ Goal implementation evidence: [Issue #40](goal-implementation-evidence.md). AC-0
 
 ## Planned tests
 
-Names from the "Tested by" and "Verification" columns of the SRS. Auth implementation and API/unit/browser results are linked above; other tests are still planned.
+Names from the "Tested by" and "Verification" columns of the SRS. At `v3.1` (2026-12-12, Issue #238) every test below is written: 151 of the 155 pass by name in the release CI (runs 48863474825 and 48866541635), and the other four are a timed run (TC-50), a coverage run (TC-51), the CI run itself (TC-52) and a review (TC-167); results in the Final Delivery PDF, Part C.
 
 | Test ID | Planned test | Level |
 |---|---|---|
@@ -284,6 +284,7 @@ Names from the "Tested by" and "Verification" columns of the SRS. Auth implement
 | TC-173 | Set, change and remove a reminder on the goals page | Browser |
 | TC-174 | An ended goal's reminder | Browser |
 | TC-175 | Reminder by keyboard at both widths | Browser |
+| TC-176 | Current streak on the first day of a month: the calendar and the goals list agree, for today only | API |
 | TC-177 | Rejection message goes on a change or discard | Browser |
 | TC-178 | Desktop panel and a month without the chosen day | Browser |
 | TC-179 | Phone menu at the bottom and the box as a bottom sheet | Browser |
@@ -296,7 +297,7 @@ Names from the "Tested by" and "Verification" columns of the SRS. Auth implement
 
 ## Coverage Gaps
 
-The notes below were written while each Issue was built and keep their history; some describe states that later changed. The current state is in "Results at `v2.1`" above.
+The notes below were written while each Issue was built and keep their history; some describe states that later changed. The state at `v2.1` is in "Results at `v2.1`" above; the state at `v3.1` is in the Final Delivery PDF, Part C.
 
 - Every BR-01 to BR-15, FR-01 to FR-23 and NFR-01 to NFR-09 maps to a feature (or a named system responsibility for NFR-07 and NFR-09) and to at least one planned test. No requirement is uncovered.
 - AC exist for every Sprint 1 feature: F-07 to F-10 (Issue #28) and F-01 to F-04, F-06 (draft contracts, Issue #30). The five system checks for NFR-05 to NFR-09 (TC-47, TC-48, TC-50, TC-51, TC-52) have AC-SYS.1 to AC-SYS.5 in `docs/sprints/sprint-1/README.md` (Issue #8). Sprint 2 and 3 rows have none by design.
@@ -332,3 +333,7 @@ The notes below were written while each Issue was built and keep their history; 
 | 2026-11-27 | Issue #158: a reminder is deleted with its goal (ADR 0099); #158 is blocked by #155 and TC-43's calendar step passes after #155 merges (ADR 0100) | FR-21, F-17, AC-17.1, TC-43 | phittayanan chose both; projectnewy approved PR #183 ([review of 3714141](https://github.com/phittayanan/habit-tracker/pull/183#pullrequestreview-6096383972)) |
 | 2026-11-27 | Issue #154: an unsaved entry edit in the day box asks "Discard the edit to …?" only when the value changed (ADR 0101, F-13 OP-13.4) | FR-17; F-13; AC-13.9; TC-150 | phittayanan (Issue #154); projectnewy approved PR #184 ([review of 840ba16](https://github.com/phittayanan/habit-tracker/pull/184#pullrequestreview-6091416154)) |
 | 2026-11-27 | Issue #156: "+ New goal" also above the calendar (ADR 0102); the desktop panel stays with the List (ADR 0103); a List day with no entry shows only "No entries" (ADR 0104); the chosen day is marked by a thick border (ADR 0105) | FR-16, FR-19, FR-10; F-12, F-15; AC-12.4, AC-15.1 to AC-15.3 | projectnewy (Issue #156); phittayanan agreed in the [review of 8cf2ee2](https://github.com/phittayanan/habit-tracker/pull/185#pullrequestreview-6091551110) of PR #185 |
+| 2026-12-11 | Issue #225: a refused-entry message on a calendar card goes away when the value changes or the draft is discarded (ADR 0110; UX-04, OBS-1). Added to this table in Issue #238 | FR-17, F-13, F-11, TC-177 | projectnewy proposed, phittayanan agreed in #talk (ADR 0110); phittayanan approved PR #227 ([review of 437f534](https://github.com/phittayanan/habit-tracker/pull/227#pullrequestreview-6294421745)) |
+| 2026-12-11 | Issue #226: the desktop panel does not keep a day of another month; going back to that month shows the day again (ADR 0111; UX-09). Added to this table in Issue #238 | FR-15, F-11, TC-178 | projectnewy proposed, phittayanan agreed in #talk (ADR 0111); phittayanan approved PR #228 ([review of 4ac2223](https://github.com/phittayanan/habit-tracker/pull/228#pullrequestreview-6294865264)) |
+| 2026-12-11 | Issue #233: a calm visual style for all screens; on a phone the role menu is at the bottom and the day box is a bottom sheet; the calendar card shows a progress ring (ADR 0112; look only). Added to this table in Issue #238 | FR-15, F-11, AC-11.14 to AC-11.16, TC-179 to TC-181 | phittayanan chose (ADR 0112); projectnewy agreed in #talk and approved PR #237 (review of `7d1acf9`) |
+| 2026-12-12 | Issue #247: whole words in the Manager's template list, Retire on one line, Save as the main button and Cancel as a secondary one (ADR 0113; CSS only). Added to this table in Issue #238 | FR-05 to FR-08, FR-10, NFR-05; F-03, F-04, F-05, F-07; AC-03.10, AC-03.11, AC-04.9, AC-05.9, AC-07.14; TC-182 to TC-184 | phittayanan and projectnewy chose in #talk (ADR 0113); projectnewy approved PR #248 (review of `bea0ed8`) |

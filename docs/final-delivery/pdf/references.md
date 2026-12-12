@@ -14,8 +14,8 @@ Course handouts are CPE 334 materials for Semester 1, Academic Year 2026, Depart
 6. CPE 334, *Student Guide: GCP Deployment and CI/CD*, V1.1, 28 Oct 2026. Cited as [SG].
 7. CPE 334, *Lab 5 Starter Kit* (`toktickit-lab5-starter`). Cited as [KIT].
 8. KMUTT LEB2, CPE 334 Assessment Activity page: deadlines and submission format. Cited as [LEB2].
-9. Nine's AI, *habit-tracker* source repository, https://github.com/phittayanan/habit-tracker (submitted tag `v3.0`; to fill after the final release).
-10. Nine's AI, deployed habit-tracker application, https://habit-tracker-rfi4eg2u4q-as.a.run.app (`v3.0`; to fill after the final release).
+9. Nine's AI, *habit-tracker* source repository, https://github.com/phittayanan/habit-tracker (submitted tag `v3.1`, commit `1a49afc`; read 2026-12-12).
+10. Nine's AI, deployed habit-tracker application, https://habit-tracker-rfi4eg2u4q-as.a.run.app (`v3.1`, page label `build 1a49afc`, Cloud Run revision `habit-tracker-00012-94q`; read 2026-12-12 04:50).
 
 </div>
 

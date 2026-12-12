@@ -1,0 +1,217 @@
+TC-51 (AC-SYS.4, NFR-08) rule coverage on v3.0, commit 08c283fcbbbadf1009ec959ca748b779648c1648
+Run by Claude Code for Issue #238 on 2026-12-11, macOS, Node v26.8.1 (CI uses Node 24), local PostgreSQL test database with the 8 migrations, client built first (vite build) for test/client.test.js.
+Command (in server/): node --experimental-test-coverage --test --test-concurrency=1 test/*.test.js
+
+✔ TC-01 / TC-46: login persists fixed eight-hour session and flags, then me works (149.340958ms)
+✔ TC-02: unknown username and wrong password both perform cost-10 bcrypt work with identical errors (165.81ms)
+✔ TC-02 regression: a successful dummy comparison still cannot authenticate an unknown username (58.021875ms)
+✔ TC-81: a username with a NUL character is an unknown username, not a server error (166.004458ms)
+✔ TC-03: logout deletes session and clears cookie; replay and anonymous logout fail (115.338667ms)
+✔ TC-04: both roles expose only the contracted identity, never hash or session ID (169.798667ms)
+✔ TC-04 regression: session middleware keeps only public user fields in request identity (130.985375ms)
+✔ TC-05: missing, unknown, deleted and malformed cookies are unauthenticated (116.007ms)
+✔ TC-06: activity never extends expiry; expired rows are removed on access (115.09425ms)
+✔ TC-62: invalid and non-JSON inputs get the same validation error without side effects (61.698833ms)
+✔ TC-62 regression: JSON parser failures outside login return 400 after session and role checks (168.823208ms)
+✔ TC-64: Origin runs before body/session checks and compares host including port (279.234833ms)
+✔ TC-08: independently audit every implemented API route, then exercise session and role checks (188.057291ms)
+✔ TC-08 regression: an added nested route missing both middleware and registration fails coverage (55.98975ms)
+✔ TC-08 regression: registration alone fails; protecting and registering nested methods passes (262.716958ms)
+✔ TC-08 regression: public allowlist matches exact methods and paths, including path-array mounts (187.017792ms)
+✔ TC-66: session then role, before validation/existence; client roles cannot override (115.493291ms)
+✔ OP-01.4 / OP-07.7: login replaces incoming session, trims username and strips extra fields (165.217875ms)
+✔ OP-02.5: unknown API paths return standard 404 regardless of session (112.902833ms)
+✔ TC-44 / TC-45: seed is idempotent, uses current env hashes, fails atomically without passwords; tracked files contain no seed values (631.769042ms)
+✔ TC-120: the current month has the section 7 shape, one item per day, entries newest first (55.30175ms)
+✔ TC-120: a day lists exactly the goals active that day; equal-to-target is met; exact decimals (34.443291ms)
+✔ TC-120: the target of a day is the version valid that day (F-14) (19.394ms)
+✔ TC-120: the previous month, a month after this one, and bad months (27.448875ms)
+✔ TC-121: B sees only own goals; Manager 403; anonymous 401; TC-08 lists the route (15.234ms)
+✔ TC-123 (API): a past day is judged against the target valid on that day (17.528083ms)
+✔ TC-124: today is live, from NOTHING to SOME_MET to ALL_MET as entries are saved (22.598125ms)
+✔ TC-122: editing or deleting an entry changes the day state (after F-13) (26.730792ms)
+✔ built client serves contracted page addresses from the isolated checkout, without test pages (21.595583ms)
+✔ TC-37: one counted goal, total equal to the target -> ALL_MET (0.379458ms)
+✔ TC-37: one counted goal, total 0.01 below the target -> NONE_MET (0.04025ms)
+✔ TC-37: two counted goals, one met, the other with no entry -> SOME_MET (0.027875ms)
+✔ TC-37: two counted goals, one below target, the other with no entry -> NONE_MET (0.021584ms)
+✔ TC-37: counted goals, no entries -> NOTHING (0.02225ms)
+✔ TC-37: no counted goal -> null (0.026666ms)
+✔ TC-37: a day after today, with counted goals -> null (0.022917ms)
+✔ TC-37: today, all counted goals met so far -> ALL_MET (0.017667ms)
+✔ TC-37: two counted goals, one met and one recorded below target -> SOME_MET (0.037084ms)
+✔ TC-37: an entry of 0 counts as recorded, so the day is NONE_MET, not NOTHING (OP-12.2) (0.03125ms)
+✔ TC-37: sums are exact to 2 decimal places (0.7 + 0.1 meets 0.8) (0.028667ms)
+✔ TC-123 (unit): each day is judged against the target valid that day (F-14, BR-12) (0.744041ms)
+✔ TC-38 (unit): progress is computed from the entries before and after an edit and a delete (34.191ms)
+✔ TC-38: edit then delete recompute the day total and days met; date, order and changes persist after a restart (155.755917ms)
+✔ TC-144: entries of a goal with a retired template and of an ended goal can be edited (19.477209ms)
+✔ TC-145: bad values, values outside the range and a fraction of a minute are refused, changing nothing (30.489208ms)
+✔ TC-146: an edit or delete that would take the day total above the maximum is 409; equal is accepted (27.821959ms)
+✔ TC-147 / TC-08: roles, ownership and wrong entry ids for both routes; a second delete is ENTRY_NOT_FOUND (32.408792ms)
+✔ TC-148: an edit and a create on one day at the same time never leave the day total above the maximum (26.032166ms)
+✔ TC-89: the Lab 7 migration keeps every entry row, removes the unique goal+day index and keeps delete-restrict (942.909042ms)
+✔ TC-27: today is the Asia/Bangkok date, whatever the process time zone (7.02625ms)
+✔ TC-24 / TC-25 / TC-26: future wins over outside-goal; goal ends are inclusive (0.189416ms)
+✔ TC-28: value limits are inclusive (0.116708ms)
+✔ TC-56: parse accepts only a real date and a number within Decimal(10, 2) (1.439125ms)
+✔ TC-82 (unit): the day total may reach the maximum but not pass it; the message says what is left (0.270417ms)
+✔ TC-83 (unit): the day total is exact to 2 decimal places (0.1 + 0.2 fits a maximum of 0.3) (0.107416ms)
+✔ TC-85 (unit): the day-total rule is checked after the date and range rules (0.120791ms)
+✔ TC-90 (unit): with negative values only the upper limit is checked on the day total (0.113958ms)
+✔ TC-23: valid entry returns 201 with the contract shape, owned by the goal, and is listed (53.893333ms)
+✔ TC-24: a date after today is ENTRY_DATE_IN_FUTURE, also when it is outside the goal as well (13.688584ms)
+✔ TC-25 / TC-30: outside the goal period is rejected; inside an ended goal is accepted (18.428792ms)
+✔ TC-26: the start date and today (the end date) are accepted (12.676833ms)
+✔ TC-28: value limits over the API, each accepted value on its own day (15.321708ms)
+✔ TC-29: (revised, Lab 7) a second entry for the same day within the maximum is stored; the first stays unchanged (12.096167ms)
+✔ TC-82: the day total may reach the maximum but not pass it, per goal and per day (20.18325ms)
+✔ TC-83: the day total is exact to 2 decimal places (11.842709ms)
+✔ TC-84 (a): two requests at once that fit one at a time but not together give one 201 and one 409 (9.322834ms)
+✔ TC-84 (b): a request waits for a held goal-row lock and then counts the entry committed meanwhile (510.795875ms)
+✔ TC-85: validation, date and range errors come before the day-total error (16.5755ms)
+✔ TC-90: with negative values only the upper limit is checked on the day total (18.809833ms)
+✔ TC-56 / TC-08: validation, roles, ownership and both endpoints (38.953417ms)
+✔ Entry list is newest date first and only for the owner (21.333792ms)
+✔ TC-58: the entry survives an app restart (new process, new connection) (120.165542ms)
+✔ TC-89 (schema): the goal+day index is not unique, and a goal with entries cannot be deleted (16.243833ms)
+✔ TC-152: change to 5 then 6 keeps one version for today, old days keep 8, and survives a restart (175.491041ms)
+✔ TC-153: a goal not yet started takes the new target from its start date, in one version (20.405542ms)
+✔ TC-154: ended goals, bad values and out-of-range targets are refused in contract order and change nothing (53.612708ms)
+✔ TC-154 (d): a fraction on a TIME goal gets 400 VALIDATION_ERROR before the ended check, and changes nothing (ADR 0093) (22.417083ms)
+✔ TC-155: anonymous 401, Manager 403, another Participant and an unknown id 404; nothing changes; the route is audited (15.465041ms)
+✔ TC-157: a created goal has its first version; a goal with no version uses daily_target, then keeps it for earlier days (17.109375ms)
+✔ Goal unit rules: positive exact decimals, real dates and end-date order (2.215ms)
+✔ TC-78 unit: the target must be above the template minimum (Issue #74, ADR 0054) (0.05575ms)
+✔ Goal unit BR-05/BR-06 and target maximum: ended, future, exact boundary (6.954834ms)
+✔ TC-156: the GoalTarget migration keeps every goal row, gives each goal one version from its start date, and keeps progress (809.603542ms)
+✔ TC-20: exact shape, stripped ownership, real process restart, own-only newest list (291.088625ms)
+✔ TC-21: active and future-start duplicates; concurrent same-user creation stores exactly one (15.51ms)
+✔ TC-22: Bangkok date and goal state boundaries, independent of process timezone (5.731875ms)
+✔ TC-53 / TC-08: validation, auth/role precedence and both endpoint permissions (26.226375ms)
+✔ TC-54: max equality, Decimal boundary and validation/range/duplicate precedence (15.790167ms)
+✔ TC-78: a target not above the template minimum is rejected; just above is accepted; minimum 0 changes nothing (Issue #74, ADR 0054) (16.084667ms)
+✔ TC-55: ended allows new, different template and different owner; one-day/past goals accepted (11.790083ms)
+✔ TC-74: creation waits for real template lock, then validates committed maximum (510.251542ms)
+✔ Goal migration enforces target/date constraints and has no stored state (25.914917ms)
+✔ TC-33: Participant B cannot read or change A; A id in a goal body is stripped (67.811208ms)
+✔ TC-34: Manager 403 and anonymous 401 on every goal and entry endpoint, nothing stored (18.81525ms)
+✔ TC-35 (API part): each Participant lists only own goals with own progress (15.784416ms)
+✔ TC-57: another user's goal and an unknown goal give the same status and body (11.471833ms)
+✔ TC-31: met, missed and empty days; today counts even without an entry (0.694584ms)
+✔ TC-31: a goal that has not started is 0 of 0; the first day counts on its start date (0.057875ms)
+✔ TC-31: an Ended goal counts start to end and does not grow after that (0.051458ms)
+✔ TC-31: only entries inside the counted days are used; a decimal target is compared exactly (0.03925ms)
+✔ TC-87: several entries on one day are added exactly before the comparison, and the day counts once (0.058916ms)
+✔ TC-39: days before a change keep the old target; the change day and later use the new one (0.102042ms)
+✔ TC-39: with no version on or before a day, the day uses dailyTarget (ADR 0075 point 4) (0.068375ms)
+✔ TC-31 / AC-09.1 to AC-09.3 over the API: progress object from the goal and its entries (48.906708ms)
+✔ AC-09.4 / AC-09.5 over the API: future goal is 0 of 0; an Ended goal does not grow (13.062333ms)
+✔ AC-09.6: a saved entry raises daysMet on the next read, also after an app restart; nothing is stored as progress (141.947125ms)
+✔ TC-59 / AC-09.8: anonymous 401 and Manager 403 on the goal list (7.631541ms)
+✔ A Participant sees progress only for own goals (9.580083ms)
+✔ AC-09.1 to AC-09.3: two active goals of one Participant keep separate progress, even with entries on the same day (17.3005ms)
+✔ The list takes "today" from the Asia/Bangkok date of the instant it is given (7.0515ms)
+✔ GET /api/ready returns 503 NOT_READY when the database cannot be reached (12.6115ms)
+✔ GET /api/ready returns 200 ready when the database answers (2.703042ms)
+✔ GET /api/health does not touch the database (1.097125ms)
+✔ TC-170 (unit): times outside HH:MM 00:00 to 23:59 are refused with the time message (1.090584ms)
+✔ TC-170 (unit): weekday lists that are empty, not lists, unknown or repeated are refused with the weekday message (0.081958ms)
+✔ TC-170 (unit): the time message wins when both are wrong; weekdays come back Monday first; other fields are dropped (0.063542ms)
+✔ TC-43: a stored reminder is returned Monday first, survives a restart, rides on POST and PATCH, is not in the calendar, and nothing is sent (178.492666ms)
+✔ TC-168: saving again replaces the reminder, and two saves at once leave one row (28.335875ms)
+✔ TC-169: removing a reminder gives 204, also on an ended goal and when there is none (13.500834ms)
+✔ TC-170: bad times and weekday lists get 400 with the contract message and change nothing; boundaries pass (33.209167ms)
+✔ TC-171: setting on an ended goal gets 409 GOAL_ENDED; a goal ending today is accepted (20.825917ms)
+✔ TC-172: anonymous 401, Manager 403, another Participant and an unknown id 404; nothing changes; TC-08 lists both routes (17.298833ms)
+✔ ADR 0099: deleting a goal row deletes its reminder (4.987708ms)
+✔ TC-63: expiry is exclusive and the clock is passed in (1.084583ms)
+✔ TC-46: cookie flags depend only on production (0.330209ms)
+✔ TC-41: current and best streak with today not met, below target and met; a miss yesterday (0.738291ms)
+✔ TC-160: a goal not started is 0 and 0; an ended goal has no current streak and keeps its best; a one-day goal (0.076167ms)
+✔ TC-160: the end date is today, so the goal still has a current streak; several entries of one day add exactly (0.047084ms)
+✔ TC-161: each day is judged against its own target after a target change (0.054041ms)
+✔ TC-162: a new entry, an edit below target, an edit back and a delete change both streaks on the next read (80.815667ms)
+✔ TC-163: list and detail fields; null for an ended goal; 401, 403 and 404 in contract order (34.038834ms)
+✔ TC-176: on the first day of a month the calendar shows the same current streak as the goals list, for today only (20.046667ms)
+✔ TC-12: a manager edits an unused template with two partial edits and the list shows the result (44.679459ms)
+✔ TC-13: a template used by an Active or only an Ended goal is refused first and stays unchanged (27.585625ms)
+✔ TC-13 race (a): an edit waits for a goal transaction holding the template lock, then is refused as in use (63.238792ms)
+✔ TC-13 race (b): an edit and a new goal sent together never leave a goal beside an edited range (52.622125ms)
+✔ TC-71: invalid edits are validation errors, an unknown id is 404, anonymous is 401, and nothing changes (20.802ms)
+✔ TC-72: the merged range rule refuses a sent minimum at the stored maximum (2.750542ms)
+✔ TC-72: range before duplicate name, own name accepted, rejected edits change nothing (14.448875ms)
+✔ TC-18: a participant edit is forbidden for an existing and an unknown id, and nothing changes (5.204583ms)
+✔ a foreign Origin is refused before the session check and nothing changes (3.490458ms)
+✔ TC-118: a template made before the kind migration is COUNT and its other columns are unchanged (861.264833ms)
+✔ TC-118: create defaults to COUNT; TIME stores unit minutes and whole numbers; a bad kind is refused (141.602167ms)
+✔ TC-129: an unused template changes kind with whole minutes; a used one is refused (199.829333ms)
+✔ TC-128: a TIME goal target must be whole minutes (117.931541ms)
+✔ TC-127: a TIME entry must be whole minutes (121.924791ms)
+✔ TC-14: a Manager retires a used and an unused template; both stay retired after a restart and a Participant sees neither (257.087666ms)
+✔ TC-15: no new goal on a retired template; the existing goal still takes entries, a target change and shows its template (33.430458ms)
+✔ TC-15 order: the retired refusal comes after every validation row and before the other rule rows (19.439833ms)
+✔ TC-19: a Participant and an anonymous caller cannot retire, also for an unknown id, and the template stays active (10.257625ms)
+✔ TC-08: POST /api/templates/:id/retire is listed as a protected Manager route (6.0805ms)
+✔ TC-140: a second retire and an edit are refused; an unknown id is 404 and a bad id is 400; nothing changes (24.563833ms)
+✔ TC-142 (a): a retire waits for the template row lock, then returns 200 (62.568333ms)
+✔ TC-142 (a, goal side): a goal creation that waited reads the state after the lock and is refused (15.572625ms)
+✔ TC-142 (b): a retire and a new goal sent together give a goal before the retire, or a refusal (36.391167ms)
+✔ TC-142 (c): two retire requests sent together give one 200 and one TEMPLATE_RETIRED (28.918291ms)
+✔ the template migration adds the range check and unique name without changing older tables (88.776458ms)
+✔ TC-10: the range rule refuses an equal or higher minimum and accepts one just below (56.178291ms)
+✔ TC-09: a manager create strips unknown state, stores an active template, and lists it after a new app (130.509ms)
+✔ TC-10: API refuses a minimum that is not below the maximum and stores nothing, then accepts the boundary (116.829584ms)
+✔ TC-68: invalid template bodies are validation errors and anonymous calls stay unauthenticated (130.122042ms)
+✔ TC-69: duplicate names conflict after the range rule, including two creates at once (128.6825ms)
+✔ TC-16 / TC-17: a participant lists active templates only and cannot create one (178.880209ms)
+✔ manager list returns every state, ordered by name (115.334041ms)
+✔ demo seed upserts synthetic templates by name and can run twice (388.675583ms)
+✔ TC-76: demo seed keeps an edited template and still creates a missing one (Issue #79, ADR 0053) (387.906625ms)
+✔ TC-77: demo seed sets the password hashes again on every run (Issue #79, ADR 0053) (701.083209ms)
+✔ TC-126: whole minutes show as hours and minutes (0.976875ms)
+ℹ tests 168
+ℹ suites 0
+ℹ pass 168
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15406.056667
+ℹ start of coverage report
+ℹ ----------------------------------------------------------------------
+ℹ file                  | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------------------
+ℹ ..                    |        |          |         | 
+ℹ  client               |        |          |         | 
+ℹ   src                 |        |          |         | 
+ℹ    time-format.js     |  84.21 |    85.71 |   25.00 | 12-14
+ℹ prisma                |        |          |         | 
+ℹ  seed.js              |  93.48 |    80.00 |  100.00 | 40-42
+ℹ src                   |        |          |         | 
+ℹ  app.js               |  95.74 |    92.31 |  100.00 | 43-44
+ℹ  middleware           |        |          |         | 
+ℹ   auth.js             | 100.00 |   100.00 |  100.00 | 
+ℹ  routes               |        |          |         | 
+ℹ   auth.js             | 100.00 |   100.00 |  100.00 | 
+ℹ   calendar.js         | 100.00 |    83.33 |  100.00 | 
+ℹ   entries.js          | 100.00 |    78.26 |  100.00 | 
+ℹ   goals.js            | 100.00 |    75.76 |  100.00 | 
+ℹ   templates.js        | 100.00 |    83.33 |  100.00 | 
+ℹ  services             |        |          |         | 
+ℹ   auth.js             | 100.00 |   100.00 |  100.00 | 
+ℹ   calendar.js         | 100.00 |    95.45 |  100.00 | 
+ℹ   day-state-rules.js  | 100.00 |   100.00 |  100.00 | 
+ℹ   entry-rules.js      | 100.00 |    97.62 |  100.00 | 
+ℹ   entry.js            | 100.00 |    98.04 |  100.00 | 
+ℹ   goal-rules.js       | 100.00 |    97.30 |  100.00 | 
+ℹ   goal.js             | 100.00 |    94.74 |  100.00 | 
+ℹ   progress-rules.js   | 100.00 |   100.00 |  100.00 | 
+ℹ   reminder-rules.js   | 100.00 |   100.00 |  100.00 | 
+ℹ   session.js          | 100.00 |   100.00 |  100.00 | 
+ℹ   streak-rules.js     | 100.00 |   100.00 |  100.00 | 
+ℹ   template.js         | 100.00 |    95.29 |   91.30 | 
+ℹ ----------------------------------------------------------------------
+ℹ all files             |  99.25 |    94.17 |   97.18 | 
+ℹ ----------------------------------------------------------------------
+ℹ end of coverage report
