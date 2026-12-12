@@ -38,19 +38,19 @@ Every screen of F-01 to F-17 also has the calm visual style of #233 (PR #237, AD
 
 ## A.2 Major journeys across the three sprints {#a-2}
 
-One journey on the deployed `v3.1` crosses all three sprints: a Manager's template (Sprint 1), a Participant's goal and entries with progress (Sprint 1), the calendar and its refusal message (Sprint 2) and the streak (Sprint 3). Each step started from the data the step before left. Role: Manager for J-1, Participant `participant1` for the rest. Tested version: `v3.1`, `build 1a49afc`.
+One journey on the deployed `v3.1` crosses all three sprints: a Manager's template (Sprint 1), a Participant's goal and entries with progress (Sprint 1), the calendar and its refusal message (Sprint 2) and the streak (Sprint 3). Each step started from the data the step before left. Role: Manager for J-1, Participant `participant1` for the rest. Tested version: `v3.1`, `build 1a49afc`. In the tables of A.2 to A.6, "(part)" marks an AC that the check shows only in part; its other conditions are checked by the automated suites (C.1, page {{page:c-1}}).
 
 | Check | Feature and AC | Steps | Expected | Actual |
 |---|---|---|---|---|
-| J-1 | F-03: AC-03.1, AC-03.6 | Manager creates template `PD-v31 Count` with a unit and a range | Saved, then listed with its range and state | Pass |
-| J-2 | F-07: AC-07.1 | Participant selects it and creates a running goal | Goal saved and listed | Pass |
+| J-1 | F-03: AC-03.1 (part), AC-03.6 (part) | Manager creates template `PD-v31 Count` with a unit and a range | Saved, then listed | Pass |
+| J-2 | F-07: AC-07.1 (part) | Participant selects it and creates a running goal | Goal saved and listed | Pass |
 | F16-1 | F-16: AC-16.7 | Goals page before any entry today | Current streak 0 days | Pass |
 | J-3 | F-08: AC-08.1, AC-08.17; F-09: AC-09.1 | Records an entry | Entry listed; progress counts from the day total | Pass |
 | F16-2 | F-16: AC-16.4, AC-16.7 | The day total reaches the target | Streak 1 day on the goals page | Pass |
 | F16-3 | F-16: AC-16.7 | Opens the goal's details, then reloads | Current and best streak shown, read-only, the same after the reload | Pass |
 | F16-4 | F-16: AC-16.8 | Opens the calendar | Today's card shows the current streak | Pass |
 | UX-09 | F-11: AC-11.5 (ADR 0111) | Desktop: another month, then back | `Choose a day.` in the other month; the day again on return | Pass |
-| M-375 | F-11: AC-11.12; NFR-05 | Calendar and goals at 375 px | No horizontal scroll | Pass |
+| M-375 | F-11: AC-11.12 (part); NFR-05 | Calendar and goals at 375 px | No horizontal scroll | Pass |
 
 > To fill (person): two or three captioned figures of this journey from projectnewy's PNG captures of the run (template list after J-1, goals page after F16-2, calendar after F16-4). Source: the captures named in the release record, section 4. Fill: when projectnewy shares them.
 
@@ -58,7 +58,7 @@ One journey on the deployed `v3.1` crosses all three sprints: a Manager's templa
 
 | Check | Feature and AC | Steps | Expected | Actual |
 |---|---|---|---|---|
-| J-5 | F-07: AC-07.1; F-08: AC-08.1 | `participant1` signs in again | The goal and its entries made in A.2 are still there | Pass |
+| J-5 | F-07: AC-07.1 (part); F-08: AC-08.1 | `participant1` signs in again | The goal and its entries made in A.2 are still there | Pass |
 | F16-3 | F-16: AC-16.7 | Reload of the goal's details page | The same streaks after the reload | Pass |
 
 The deploy itself kept the data: the templates, goals and entries of all three accounts, read through the API and the screens before the deploy (`build 08c283f`, 00:58) and after it (`build 1a49afc`, 03:38), are identical (`manager1` 13 templates; `participant1` 8 goals, 20 entries; `participant2` 4 goals, 6 entries; release record section 5). Restart and redeploy durability: D.8, page {{page:d-8}}.
@@ -80,7 +80,7 @@ Boundary and invalid-transition cases (a total equal to the maximum accepted, an
 |---|---|---|---|---|
 | J-4 | UX-04 | A refused entry on the goals page | The API message is shown and goes when the value changes | Pass |
 | OBS-1 | F-13 section 6 (ADR 0110, TC-177) | A refused amount on a calendar card, then the value is changed | The message goes when the value changes | Pass |
-| J-7 | F-01: AC-01.4, AC-01.10; F-02: AC-02.5 | Log out, then open a protected page and send a protected request | The login screen; the request needs a new sign-in | Pass |
+| J-7 | F-01: AC-01.4 (part), AC-01.10 (part); F-02: AC-02.5 | Log out, then open a protected page and send a protected request | The login screen; the request needs a new sign-in | Pass |
 
 ## A.6 Access restrictions on the backend {#a-6}
 
@@ -101,6 +101,6 @@ Boundary and invalid-transition cases (a total equal to the maximum accepted, an
 | Check | Feature and AC | Steps | Expected | Actual |
 |---|---|---|---|---|
 | R-10 | F-10: AC-10.3; F-02: AC-02.2 | The Manager requests goals | 403 | Pass |
-| J-6 | F-10: AC-10.5; F-16: AC-16.6; F-02: AC-02.1 | `participant2` opens `participant1`'s goal | 404, the same as an unknown goal; no Manager actions shown | Pass |
+| J-6 | F-10: AC-10.5 (part); F-16: AC-16.6; F-02: AC-02.1 (part) | `participant2` opens `participant1`'s goal | 404; no Manager actions shown | Pass |
 
 Every protected route, with each role, is also checked by the automated route audit TC-08 and the access tests (C.2 NFR-02, NFR-03; D.3, page {{page:d-3}}).
