@@ -114,6 +114,9 @@ test('TC-47 / TC-48: approved width, no overflow, keyboard-only form/menu/logout
   await page.keyboard.type('participant1');
   await page.keyboard.press('Tab');
   await page.keyboard.type(password);
+  // AC-01.11: the Show / Hide button sits between the password box and "Log in".
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Show', exact: true })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Log in', exact: true })).toBeFocused();
   expect(await page.locator('form').evaluate(el => el.getBoundingClientRect().width)).toBeLessThanOrEqual(352);

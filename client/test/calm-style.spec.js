@@ -13,7 +13,7 @@ const day = n => new Date(Date.parse(`${today()}T00:00:00Z`) + n * 86400000).toI
 const asDate = text => new Date(`${text}T00:00:00Z`);
 const format = (text, options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options }).format(asDate(text));
 const label = text => format(text, { day: 'numeric', month: 'long' });
-const heading = text => format(text, { weekday: 'short', day: 'numeric', month: 'long' }).replace(',', '');
+const heading = text => format(text, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
 const monthTitle = text => format(`${text.slice(0, 7)}-01`, { month: 'long', year: 'numeric' });
 let manager, a, w, s;
 async function makeGoal(user, name, unit, kind, min, max, target, start, end) {
@@ -40,7 +40,7 @@ async function login(page, username = 'participant1', first = /\/calendar$/) {
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
   await expect(page).toHaveURL(first);
 }
-const dayButton = (page, date) => page.getByRole('button', { name: new RegExp(`^${label(date)}(, (all goals met|some goals met|no goal met|nothing recorded))?$`) });
+const dayButton = (page, date) => page.getByRole('button', { name: new RegExp(`^${label(date)}(, (all goals met|some goals met|no goal met|nothing recorded|today, \\d+ of \\d+ met))?$`) });
 const box = (page, date) => page.getByRole(phone() ? 'dialog' : 'region', { name: heading(date), exact: true });
 async function openToday(page) {
   await expect(page.getByRole('heading', { name: monthTitle(today()), exact: true })).toBeVisible();

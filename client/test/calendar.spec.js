@@ -13,7 +13,7 @@ const day = n => new Date(Date.parse(`${today()}T00:00:00Z`) + n * 86400000).toI
 const asDate = text => new Date(`${text}T00:00:00Z`);
 const format = (text, options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options }).format(asDate(text));
 const label = text => format(text, { day: 'numeric', month: 'long' });
-const heading = text => format(text, { weekday: 'short', day: 'numeric', month: 'long' }).replace(',', '');
+const heading = text => format(text, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
 const monthTitle = text => format(`${text.slice(0, 7)}-01`, { month: 'long', year: 'numeric' });
 const previousMonthOf = text => { const [y, m] = text.split('-').map(Number); return m === 1 ? `${y - 1}-12-01` : `${y}-${String(m - 1).padStart(2, '0')}-01`; };
 let manager, a, c, w, s, x;
@@ -58,7 +58,7 @@ async function goToMonth(page, date) {
   await expect(title(page)).toHaveText(monthTitle(date));
 }
 // A day button is named by its date and, from #156, the F-12 state words.
-const dayButton = (page, date) => page.getByRole('button', { name: new RegExp(`^${label(date)}(, (all goals met|some goals met|no goal met|nothing recorded))?$`) });
+const dayButton = (page, date) => page.getByRole('button', { name: new RegExp(`^${label(date)}(, (all goals met|some goals met|no goal met|nothing recorded|today, \\d+ of \\d+ met))?$`) });
 const box = (page, date) => page.getByRole(phone() ? 'dialog' : 'region', { name: heading(date), exact: true });
 async function openDay(page, date) {
   await goToMonth(page, date);
@@ -86,7 +86,7 @@ test('TC-36: calendar first after login, Monday first, panel for today; a day li
   // F-13 (#154): the entries are a list with Edit and Delete; same values, same order.
   await expect(card(panel, 'Water').locator('.entry-value')).toHaveText(['2', '3']);
   await expect(card(panel, 'Sleep').getByText('0 min / 7 h', { exact: true })).toBeVisible();
-  await expect(card(panel, 'Water').getByText('✓ met', { exact: true })).toHaveCount(0);
+  await expect(card(panel, 'Water').getByText(/^✓ Target met/)).toHaveCount(0);
   await expect(dayButton(page, day(0))).toHaveAttribute('aria-current', 'date');
   // Choosing another day changes the panel, with no pop-up (AC-11.5).
   const five = await openDay(page, day(-5));
@@ -192,7 +192,7 @@ test('TC-113: "+1 glass" saves one entry at once until the day maximum; no − /
   await expect(water.getByText('11 / 8 glasses', { exact: true })).toBeVisible();
   await plus(water).click();
   await expect(water.getByText('12 / 8 glasses', { exact: true })).toBeVisible();
-  await expect(water.getByText('✓ met', { exact: true })).toBeVisible();
+  await expect(water.getByText(/^✓ Target met/)).toBeVisible();
   await expect(full(water)).toBeDisabled();
   await expect(other(water)).toBeDisabled();
   await expect(water.getByRole('button', { name: 'One more' })).toHaveCount(0);

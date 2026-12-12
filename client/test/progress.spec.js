@@ -11,6 +11,8 @@ test.use({ locale: 'en-US', timezoneId: 'America/Los_Angeles' });
 const password = randomBytes(24).toString('base64url');
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const day = n => new Date(Date.parse(`${today()}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+// Dates in words (AC-11.20): "Fri 11 Dec", "15 Dec 2026".
+const dateWords = (text, year = false) => { const part = options => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options }).format(new Date(`${text}T00:00:00Z`)); return year ? `${Number(text.slice(8))} ${part({ month: 'short' })} ${text.slice(0, 4)}` : `${part({ weekday: 'short' })} ${Number(text.slice(8))} ${part({ month: 'short' })}`; };
 const asDate = text => new Date(`${text}T00:00:00Z`);
 // The main test port plus 8, so one TEST_SERVER_PORT per worktree covers both servers (ADR 0098).
 const restartPort = Number(process.env.TEST_SERVER_PORT || 33132) + 8;
@@ -116,7 +118,7 @@ test('TC-59: Manager creates a template, Participant sets a goal, records a day 
   await logout(page);
   await login(page, 'participant1');
   await expect(page.getByText('1 of 1 days met', { exact: true })).toBeVisible();
-  await expect(page.getByText(`${today()}: 8 hours`, { exact: true })).toBeVisible();
+  await expect(page.getByText(`${dateWords(today())}: 8 hours`, { exact: true })).toBeVisible();
 
   const anonymous = await request.get('/api/goals');
   expect(anonymous.status()).toBe(401);

@@ -8,6 +8,8 @@ test.use({ locale: 'en-US', timezoneId: 'America/Los_Angeles' });
 const password = randomBytes(24).toString('base64url');
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const day = n => new Date(Date.parse(`${today()}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+// Dates in words (AC-11.20): "Fri 11 Dec", "15 Dec 2026".
+const dateWords = (text, year = false) => { const part = options => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options }).format(new Date(`${text}T00:00:00Z`)); return year ? `${Number(text.slice(8))} ${part({ month: 'short' })} ${text.slice(0, 4)}` : `${part({ weekday: 'short' })} ${Number(text.slice(8))} ${part({ month: 'short' })}`; };
 test.beforeEach(async () => {
   await db.entry.deleteMany(); await db.goal.deleteMany(); await db.template.deleteMany(); await db.session.deleteMany(); await db.user.deleteMany();
   const passwordHash = await bcrypt.hash(password, 10);
@@ -46,10 +48,10 @@ test('TC-23 / TC-61: Bangkok default date, saved value with unit, API message an
   await save(page).click();
   await expect(save(page)).toBeDisabled();
   release();
-  await expect(page.getByText(`${today()}: 7.5 hours`, { exact: true })).toBeVisible();
+  await expect(page.getByText(`${dateWords(today())}: 7.5 hours`, { exact: true })).toBeVisible();
   await expect(page.getByRole('alert')).toHaveCount(0);
   await page.reload();
-  await expect(page.getByText(`${today()}: 7.5 hours`, { exact: true })).toBeVisible();
+  await expect(page.getByText(`${dateWords(today())}: 7.5 hours`, { exact: true })).toBeVisible();
   expect(await db.entry.count()).toBe(1);
   await page.unroute('**/api/goals/*/entries');
   // Revised, Lab 7 (before: a second entry showed "An entry already exists for this day.").
@@ -65,12 +67,12 @@ test('TC-86: several entries of one day are listed newest saved first with the d
   for (const value of ['3', '4.5']) {
     await page.getByLabel('Value (hours)', { exact: true }).fill(value);
     await save(page).click();
-    await expect(page.getByText(`${today()}: ${value} hours`, { exact: true })).toBeVisible();
+    await expect(page.getByText(`${dateWords(today())}: ${value} hours`, { exact: true })).toBeVisible();
   }
   for (const reload of [false, true]) {
     if (reload) await page.reload();
     // F-13 (#154): the entry text keeps its own element beside Edit and Delete.
-    await expect(page.locator('.entry-list .entry-text')).toHaveText([`${today()}: 4.5 hours`, `${today()}: 3 hours`]);
+    await expect(page.locator('.entry-list .entry-text')).toHaveText([`${dateWords(today())}: 4.5 hours`, `${dateWords(today())}: 3 hours`]);
     await expect(page.getByText('Day total: 7.5 hours', { exact: true })).toBeVisible();
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -102,6 +104,6 @@ test('TC-47 / TC-48: entry form fits the screen and works with the keyboard alon
   await expect(save(page)).toBeFocused();
   expect(await save(page).evaluate(el => getComputedStyle(el).outlineWidth)).toBe('3px');
   await page.keyboard.press('Enter');
-  await expect(page.getByText(`${today()}: 5 hours`, { exact: true })).toBeVisible();
+  await expect(page.getByText(`${dateWords(today())}: 5 hours`, { exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

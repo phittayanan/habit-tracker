@@ -9,6 +9,8 @@ test.use({ locale: 'en-US', timezoneId: 'America/Los_Angeles' });
 const password = randomBytes(24).toString('base64url');
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const day = n => new Date(Date.parse(`${today()}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+// Dates in words (AC-11.20): "Fri 11 Dec", "15 Dec 2026".
+const dateWords = (text, year = false) => { const part = options => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options }).format(new Date(`${text}T00:00:00Z`)); return year ? `${Number(text.slice(8))} ${part({ month: 'short' })} ${text.slice(0, 4)}` : `${part({ weekday: 'short' })} ${Number(text.slice(8))} ${part({ month: 'short' })}`; };
 const asDate = text => new Date(`${text}T00:00:00Z`);
 let a, manager, w, ended, future;
 async function makeGoal(name, unit, max, target, start, end, kind = 'COUNT') {
@@ -81,7 +83,7 @@ test('TC-158: change W to 13 (refused, value kept), then 6; no button on an ende
   // A goal that has not started says from which date the target applies.
   const reading = card(page, 'Reading');
   await reading.getByRole('button', { name: 'Change target', exact: true }).click();
-  await expect(reading.getByText(`Applies from ${day(3)}.`, { exact: true })).toBeVisible();
+  await expect(reading.getByText(`Applies from ${dateWords(day(3), true)}.`, { exact: true })).toBeVisible();
   await reading.getByRole('button', { name: 'Cancel', exact: true }).click();
   await expect(reading.getByLabel('New daily target (pages)', { exact: true })).toHaveCount(0);
   await expect(reading.getByText('Daily target: 20 pages', { exact: true })).toBeVisible();

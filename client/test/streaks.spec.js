@@ -10,10 +10,12 @@ test.use({ locale: 'en-US', timezoneId: 'America/Los_Angeles' });
 const password = randomBytes(24).toString('base64url');
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const day = n => new Date(Date.parse(`${today()}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+// Dates in words (AC-11.20): "Fri 11 Dec", "15 Dec 2026".
+const dateWords = (text, year = false) => { const part = options => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options }).format(new Date(`${text}T00:00:00Z`)); return year ? `${Number(text.slice(8))} ${part({ month: 'short' })} ${text.slice(0, 4)}` : `${part({ weekday: 'short' })} ${Number(text.slice(8))} ${part({ month: 'short' })}`; };
 const asDate = text => new Date(`${text}T00:00:00Z`);
 const format = (text, options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options }).format(asDate(text));
 const label = text => format(text, { day: 'numeric', month: 'long' });
-const heading = text => format(text, { weekday: 'short', day: 'numeric', month: 'long' }).replace(',', '');
+const heading = text => format(text, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
 const monthTitle = text => format(`${text.slice(0, 7)}-01`, { month: 'long', year: 'numeric' });
 const phone = () => test.info().project.name === '375px';
 const fits = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
@@ -67,7 +69,7 @@ test('TC-42: the goals page shows the current streak of running goals only, and 
   await expect(page).toHaveURL(new RegExp(`/goals/${water.id}$`));
   await expect(page.getByRole('heading', { name: 'Water', exact: true })).toBeVisible();
   const main = page.locator('main');
-  for (const text of ['Daily target: 8 glasses', `${day(-6)} – ${day(6)}`, 'Active', '4 of 7 days met', 'Current streak: 1 day', 'Best streak: 3 days']) await expect(main).toContainText(text);
+  for (const text of ['Daily target: 8 glasses', `${dateWords(day(-6), true)} – ${dateWords(day(6), true)}`, 'Active', '4 of 7 days met', 'Current streak: 1 day', 'Best streak: 3 days']) await expect(main).toContainText(text);
   // OP-16.4: the detail page is read-only.
   await expect(page.getByRole('button', { name: 'Change target' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Set reminder' })).toHaveCount(0);
@@ -105,7 +107,7 @@ test('TC-164: another Participant\'s goal and a bad address show "Goal not found
 test('TC-165: the calendar shows the current streak for today only, and the List view shows none', async ({ page }) => {
   await login(page);
   await expect(page.getByRole('heading', { name: monthTitle(today()), exact: true })).toBeVisible();
-  const dayButton = date => page.getByRole('button', { name: new RegExp(`^${label(date)}(, (all goals met|some goals met|no goal met|nothing recorded))?$`) });
+  const dayButton = date => page.getByRole('button', { name: new RegExp(`^${label(date)}(, (all goals met|some goals met|no goal met|nothing recorded|today, \\d+ of \\d+ met))?$`) });
   const box = date => page.getByRole(phone() ? 'dialog' : 'region', { name: heading(date), exact: true });
   const card = (scope, name) => scope.getByRole('listitem').filter({ has: page.getByRole('heading', { name, exact: true }) });
   await dayButton(day(0)).click();
