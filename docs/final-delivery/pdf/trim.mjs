@@ -5,7 +5,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const github = 'https://github.com/phittayanan/habit-tracker/blob/staging/';
+// The full files are linked at the submitted tag, the version the PDF describes.
+const github = 'https://github.com/phittayanan/habit-tracker/blob/v3.1/';
 
 // Cuts from a heading line up to the next heading of the same or a higher level (or the end of the file).
 function cutSection(text, heading, replacement, file) {
