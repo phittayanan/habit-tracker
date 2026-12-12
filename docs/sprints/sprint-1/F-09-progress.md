@@ -93,7 +93,8 @@ No new table and no migration. Progress is computed from `Goal` and `Entry` (F-0
 | AC-09.4 | For a goal that has not started, `daysSoFar` is 0 and `daysMet` is 0 |
 | AC-09.5 | For an Ended goal, `daysSoFar` counts the days from the start date to the end date, and does not grow after that |
 | AC-09.6 | After a new entry is saved, the next `GET /api/goals` shows the updated numbers (an entry that brings the day total to the target raises `daysMet`), also after the app restarts |
-| AC-09.7 | The goals page shows "N of M days met" for each goal, with the same numbers as the API |
+| AC-09.7 | (v3.2) The goal page shows "Days met N of M" for the goal, with the same numbers as the API |
+| AC-09.11 | (v3.2) The goal page shows "Met rate" as days met divided by days so far, rounded to a whole percent ("73 %"); today counts, as in the API's `daysSoFar`; 0 % only when `daysSoFar` is 0 |
 | AC-09.8 | An anonymous caller gets 401 `UNAUTHENTICATED` and a Manager gets 403 `FORBIDDEN` on `GET /api/goals` |
 | AC-09.9 | Several entries on one day are added before the comparison: two entries each below the target meet the day when their total reaches it, the day counts once, and the sum is exact (0.7 + 0.1 meets a target of 0.8; added as binary floating point it would give 0.7999999999999999 and miss it) |
 | AC-09.10 | On the goals page, saving a first partial entry leaves the day not met; saving a second entry that brings the total to the target makes it met, also after the app restarts |
@@ -141,3 +142,4 @@ Dates in tests (decided on PR #29, OP-07.9): `D` is today in Asia/Bangkok. Brows
 ## 14. Implementation evidence — Issue #44
 
 Implemented from this contract. The failing-test commit `af813de` comes before the implementation commit `df8f61b`; commands, counts, AC mapping and limits are in [Progress and privacy implementation evidence](../../progress-privacy-implementation-evidence.md). No decided point was reopened.
+| 2026-12-12 | Issue #259, task A3: AC-09.7 and AC-09.11 (Days met and Met rate on the goal page) | phittayanan ("A"); projectnewy reviews the PR |

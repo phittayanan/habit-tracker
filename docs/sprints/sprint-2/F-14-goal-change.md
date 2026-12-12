@@ -103,7 +103,7 @@ Errors use the ADR 0025 body.
 | AC-14.6 | Anonymous gets 401, a Manager 403, another Participant 404; nothing changes |
 | AC-14.7 | The migration keeps every goal and its `daily_target`, and gives each goal one version from its start date; progress is the same before and after |
 | AC-14.8 | A new goal has a first version; a goal with no version row uses `daily_target`, and its first change keeps the old target for earlier days |
-| AC-14.9 | The goals page changes the target as section 6, with no button on an ended goal, at 375 px and 1280 px and by keyboard only |
+| AC-14.9 | (v3.2) The goal page's "Daily target" row shows the current target and links to its own page `/goals/:id/target` (OQ-3): a target box with the unit, the range hint, "The new target applies from today on. Earlier days keep the old target, so their colours do not change.", Save and Cancel. Save applies the change as AC-14.1 to AC-14.5 and returns to the goal page; Cancel returns with nothing changed; a refused save shows the API message and keeps the typed value. A direct visit or reload shows the page; an unknown or other user's goal shows "Goal not found."; on an ended goal the row has no link, but a direct visit opens the page and Save shows the API's `GOAL_ENDED` message; `/goals/abc/target` shows "Goal not found." 375 px and 1280 px, keyboard only |
 
 ## 10. Test specification
 
@@ -150,3 +150,4 @@ TC-123 (F-12) runs once this feature is merged.
 | 2026-11-27 | Issue #153: ADR 0092 (versions deleted with their goal) and ADR 0093 (`TIME` check after #168) | phittayanan; projectnewy approved PR #176 ([review of 56e8ea5](https://github.com/phittayanan/habit-tracker/pull/176#pullrequestreview-6089444730)) |
 | 2026-11-27 | [Review of 136c4b3](https://github.com/phittayanan/habit-tracker/pull/176#pullrequestreview-6089019427) of PR #176: projectnewy agreed to ADR 0092, ADR 0093 (first numbered 0086 and 0087) and OP-14.5, and chose no range hint | phittayanan and projectnewy |
 | 2026-11-27 | Issue #153: TC-158 (TIME) row for the section 6 hint, added with the `TIME` part (ADR 0093) after the independent check | projectnewy approved PR #176 ([review of 56e8ea5](https://github.com/phittayanan/habit-tracker/pull/176#pullrequestreview-6089444730)) |
+| 2026-12-12 | Issue #259, task A3: AC-14.9 (the target change on /goals/:id/target, OQ-3) | phittayanan ("A"); projectnewy reviews the PR |

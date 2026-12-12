@@ -97,7 +97,7 @@ Errors use the ADR 0025 body.
 | AC-17.5 | Setting or changing on an ended goal gets `409 GOAL_ENDED`; on a goal ending today it is accepted |
 | AC-17.6 | Anonymous gets 401, a Manager 403, another Participant 404; nothing changes |
 | AC-17.7 | Storing and reading a reminder makes no outbound call, and no sending library is added |
-| AC-17.8 | The goals page shows, sets, changes and removes the reminder as section 6 |
+| AC-17.8 | (v3.2) The goal page's "Reminder" row shows "08:00 · Mon to Fri" or "Off" and links to its own page `/goals/:id/reminder` (OQ-3): Reminder On / Off, the time, the weekdays Mon to Sun, "The app stores and shows the reminder. It sends nothing.", Save and Cancel. Saving On with a time and at least one day stores the reminder (AC-17.1, AC-17.2, AC-17.4, AC-17.5); saving Off removes it (AC-17.3), as "Remove reminder" did, and works also on an ended goal; On is refused on an ended goal with the API message. Save returns to the goal page; Cancel changes nothing. A direct visit or reload shows the page; an unknown or other user's goal shows "Goal not found." 375 px and 1280 px, keyboard only; the app still sends nothing |
 | AC-17.9 | The controls fit 375 px and 1280 px and work by keyboard only |
 
 ## 10. Test specification
@@ -146,3 +146,4 @@ Errors use the ADR 0025 body.
 | 2026-11-27 | Issue #158 starts the code: status, `ON DELETE CASCADE` (section 8, OP-17.5, ADR 0099), the TC-43 calendar step waits for #155 (OP-17.6, ADR 0100) | projectnewy approved PR #183 ([review of 3714141](https://github.com/phittayanan/habit-tracker/pull/183#pullrequestreview-6096383972)) |
 | 2026-11-27 | Issue #158: the screen details of section 6 left open (OP-17.7), decided by phittayanan | projectnewy approved PR #183 ([review of 3714141](https://github.com/phittayanan/habit-tracker/pull/183#pullrequestreview-6096383972)) |
 | 2026-11-27 | Issue #158: focus after removing an ended goal's reminder (OP-17.7), decided by phittayanan | projectnewy approved PR #183 ([review of 3714141](https://github.com/phittayanan/habit-tracker/pull/183#pullrequestreview-6096383972)) |
+| 2026-12-12 | Issue #259, task A3: AC-17.8 (the reminder on /goals/:id/reminder with On / Off, OQ-3) | phittayanan ("A"); projectnewy reviews the PR |

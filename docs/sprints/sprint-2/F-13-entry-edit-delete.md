@@ -94,8 +94,8 @@ No new table, column or migration. Edit updates `Entry.value`; delete removes th
 | AC-13.5 | An edit or delete that would leave the day total above `max_value` gets `409 DAILY_TOTAL_ABOVE_MAX` with the section 4 message; a total equal to it is accepted |
 | AC-13.6 | Anonymous, Manager, another Participant and a wrong entry id get 401, 403, 404 `GOAL_NOT_FOUND` and 404 `ENTRY_NOT_FOUND`; nothing changes |
 | AC-13.7 | Concurrent create and edit on one day never leave the day total above `max_value` |
-| AC-13.8 | The goals page edits and deletes as section 6, asking before a delete |
-| AC-13.9 | The day box and panel do the same, and the calendar colour updates |
+| AC-13.8 | (v3.2) On the goal page each entry has only "Edit". "Edit" opens the "Edit entry" dialog: the goal and full date, the amount filled in, Save, Cancel and, at its foot, "Delete entry". "Delete entry" asks "Delete this entry?" ("2 glasses on Sat 12 Dec 2026 will be removed from Water. The day total, the colour and the streak are worked out again.") with "Delete entry" and "Keep entry"; Escape keeps it. AC-13.1 to AC-13.7 and ADR 0110 still hold |
+| AC-13.9 | (v3.2) The day box and panel do the same as AC-13.8, and a past day's colour updates |
 | AC-13.10 | Both screens fit 375 px and 1280 px and work by keyboard only |
 
 ## 10. Test specification
@@ -142,3 +142,4 @@ TC-122 (F-12) runs once this feature is merged.
 | 2026-11-27 | Issue #154: OP-13.4 and ADR 0101 (unsaved-edit question); the day box lists a card's entries as a list with Edit and Delete | phittayanan (ADR 0101); projectnewy approved PR #184 ([review of 840ba16](https://github.com/phittayanan/habit-tracker/pull/184#pullrequestreview-6091416154)) |
 | 2026-12-09 | Issue #213: TC-150 chooses `D-2`, or today when `D-2` is in an earlier month than `D-1`, as the other day, so it does not depend on the day of the month (section 10, TC-150 row; the expected results are unchanged) | phittayanan; projectnewy in the #213 PR review |
 | 2026-12-11 | Issue #225: ADR 0110, the refusal message goes away on a change or discard (section 6, TC-177) | phittayanan agreed in #talk on 2026-12-11; reviews the PR |
+| 2026-12-12 | Issue #259, task A3: AC-13.8 and AC-13.9 (the Edit entry dialog with "Delete entry"; the discard question of ADR 0101 asks on Cancel or Escape) | phittayanan ("A"); projectnewy reviews the PR |
