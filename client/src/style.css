@@ -171,15 +171,13 @@ button.day:disabled { cursor: default; background: transparent; color: #8f887b; 
 .entry-edit fieldset { display: flex; flex-wrap: wrap; gap: 8px; border: 0; margin: 0; padding: 0; }
 .entry-row .error { width: 100%; margin: 0; }
 .check-in { display: grid; gap: 10px; margin-top: 8px; }
-.counter { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.counter > button[aria-label] { min-width: 44px; font-size: 20px; line-height: 1; }
-.counter output, .adding output { font-weight: 700; min-width: 3ch; }
-.time-bar { position: relative; display: flex; height: 44px; border: 1px solid #a99f8c; border-radius: 10px; overflow: hidden; cursor: pointer; background: var(--card); }
-.time-bar:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-.segment { flex: 1 1 0; min-width: 0; border-right: 1px solid #ece6da; }
-.segment.logged { background: var(--green); }
-.segment.adding { background: #9fd3b5; }
-.target-mark { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; background: #c00; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.plus-one { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+.plus-one:hover { background: var(--accent-strong); }
+.plus-one:disabled { background: var(--green-soft); color: var(--muted); border-color: var(--line); }
+.notice { min-height: 0; margin-top: 6px; font-weight: 600; }
+.notice:empty { display: none; }
+.range-hint { color: var(--muted); font-size: 14px; }
 .typed { display: grid; gap: 8px; }
 .typed label { display: grid; gap: 6px; }
 .typed input { width: 100%; min-width: 0; }

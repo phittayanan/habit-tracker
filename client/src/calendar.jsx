@@ -19,12 +19,18 @@ const shiftMonth = (month, by) => {
   return date.toISOString().slice(0, 7);
 };
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const STEP = 15;
 // Values have at most 2 decimal places, so whole hundredths add exactly.
 const cents = number => Math.round(number * 100);
-const add = (x, y) => (cents(x) + cents(y)) / 100;
 const amount = (value, goal) => (goal.kind === 'TIME' ? formatMinutes(value) : String(value));
 const withUnit = (value, goal) => (goal.kind === 'TIME' ? formatMinutes(value) : `${value} ${goal.unit}`);
+// "glasses" -> "glass", "pages" -> "page": the unit of "+1 <unit>" (AC-11.6).
+const oneOf = unit => (/(ss|x|ch|sh)es$/i.test(unit) ? unit.slice(0, -2) : /[^s]s$/i.test(unit) ? unit.slice(0, -1) : unit);
+// OQ-1: "+1" only for a Count template with a minimum of at most 1 and a maximum of at most 100.
+const oneTap = goal => goal.kind === 'COUNT' && Number(goal.minValue) <= 1 && Number(goal.maxValue) <= 100;
+const range = goal => {
+  const show = value => (goal.kind === 'TIME' ? formatMinutes(Number(value)) : `${Number(value)} ${goal.unit}`);
+  return `Each entry ${goal.kind === 'TIME' ? formatMinutes(Number(goal.minValue)) : Number(goal.minValue)} – ${show(goal.maxValue)} · up to ${show(goal.maxValue)} in a day`;
+};
 
 // The value typed in an edit draft; undefined when the boxes are empty.
 function editedValue(draft, goal) {
@@ -55,7 +61,6 @@ function unsavedText(draft, goal) {
     const typed = editedValue(draft, goal);
     return typed !== undefined && Number.isFinite(typed) && cents(typed) !== cents(draft.original) ? `the edit to ${withUnit(typed, goal)}` : null;
   }
-  if (draft.amount > 0) return `+${withUnit(draft.amount, goal)}`;
   if (goal.kind === 'TIME' && (draft.hours.trim() !== '' || draft.minutes.trim() !== '')) {
     return withUnit((Number(draft.hours) || 0) * 60 + (Number(draft.minutes) || 0), goal);
   }
@@ -76,6 +81,8 @@ export function CalendarPage({ navigate, onUnauthenticated }) {
   const [focusAfter, setFocusAfter] = useState(null);
   // F-13: while an entry edit is saved, the box stays open and no other day or card opens (review of af245ef).
   const [saving, setSaving] = useState(false);
+  // AC-11.17: the message of the latest one-tap save, with Undo, until the next action: { goalId, text, entryId }.
+  const [notice, setNotice] = useState(null);
   const dayButtons = useRef(new Map());
 
   async function read(month) {
@@ -102,6 +109,12 @@ export function CalendarPage({ navigate, onUnauthenticated }) {
   useEffect(() => {
     if (focusAfter) { focusAfter(); setFocusAfter(null); }
   }, [focusAfter]);
+  // Any click (a key press on a button is one) outside the one-tap button and Undo is the next action: Undo goes, the entry stays.
+  useEffect(() => {
+    const next = event => { if (!event.target.closest?.('[data-keep-notice]')) setNotice(null); };
+    document.addEventListener('click', next, true);
+    return () => document.removeEventListener('click', next, true);
+  }, []);
 
   const goalOfDraft = draft && chosen?.goals.find(goal => goal.goalId === draft.goalId);
   // Run `then` now, or after the ADR 0067 question when an amount is unsaved.
@@ -146,7 +159,7 @@ export function CalendarPage({ navigate, onUnauthenticated }) {
   const showBox = chosen && (desktop ? inShown : boxOpen);
 
   const box = showBox ? <DayBox item={chosen} today={shown.today} desktop={desktop} draft={draft} setDraft={setDraft}
-    whenSaved={whenSaved} onClose={closeBox} onSaved={reloadChosen} onUnauthenticated={onUnauthenticated} saving={saving} setSaving={setSaving} />
+    whenSaved={whenSaved} onClose={closeBox} onSaved={reloadChosen} onUnauthenticated={onUnauthenticated} saving={saving} setSaving={setSaving} notice={notice} setNotice={setNotice} />
     : desktop && chosen ? <p className="choose-day">Choose a day.</p> : null;
   function newGoal(event) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -207,7 +220,7 @@ function Discard({ text, onKeep, onDiscard }) {
   </div>;
 }
 
-function DayBox({ item, today, desktop, draft, setDraft, whenSaved, onClose, onSaved, onUnauthenticated, saving, setSaving }) {
+function DayBox({ item, today, desktop, draft, setDraft, whenSaved, onClose, onSaved, onUnauthenticated, saving, setSaving, notice, setNotice }) {
   const id = useId();
   const close = useRef(null);
   useEffect(() => { if (!desktop) close.current?.focus(); }, [desktop]);
@@ -217,7 +230,7 @@ function DayBox({ item, today, desktop, draft, setDraft, whenSaved, onClose, onS
     {DAY_STATES[item.state] ? <p className={`state-chip state-${item.state}`}>{chipText(item.state)}</p> : null}
     {item.goals.length === 0 ? <p>No goals on this day.</p> : <ul className="goal-cards">{item.goals.map(goal =>
       <GoalCard key={goal.goalId} goal={goal} date={item.date} today={today} draft={draft?.goalId === goal.goalId ? draft : null}
-        setDraft={setDraft} whenSaved={whenSaved} onSaved={onSaved} onUnauthenticated={onUnauthenticated} setSaving={setSaving} />)}</ul>}
+        setDraft={setDraft} whenSaved={whenSaved} onSaved={onSaved} onUnauthenticated={onUnauthenticated} setSaving={setSaving} notice={notice} setNotice={setNotice} />)}</ul>}
   </>;
   if (desktop) return <section className="day-panel" aria-labelledby={id}>{content}</section>;
   return <div className="backdrop" onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
@@ -237,7 +250,7 @@ function DayBox({ item, today, desktop, draft, setDraft, whenSaved, onClose, onS
   </div>;
 }
 
-function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUnauthenticated, setSaving }) {
+function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUnauthenticated, setSaving, notice, setNotice }) {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [asking, setAsking] = useState(null);
@@ -256,11 +269,16 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
   const checking = draft && !draft.entryId ? draft : null;
   // ADR 0110: a rejection message goes when the draft changes or is discarded (OBS-1).
   useEffect(() => { say(''); }, [checking, editing]);
-  // Focus moves to the input once when it opens, and back to "+ Check in" after a save or Cancel.
+  // Focus moves to the input once when it opens, and back to the one-tap or "Add" button after a save or Cancel.
   useEffect(() => { if (draft && focusInput.current && firstControl.current) { focusInput.current = false; firstControl.current.focus(); } });
-  const fullText = useRef(null);
-  // When the day is now full there is no "+ Check in", so focus goes to the "is full" text.
-  useEffect(() => { if (!draft && refocus.current) { refocus.current = false; (openButton.current || fullText.current)?.focus(); } });
+  const statusBox = useRef(null);
+  // Focus goes back to the one-tap or "Add" button; when the day is now full it is disabled, so focus goes to the message.
+  useEffect(() => {
+    if (!draft && refocus.current) {
+      refocus.current = false;
+      (openButton.current && !openButton.current.disabled ? openButton.current : statusBox.current)?.focus();
+    }
+  });
   // F-13: after an edit, Cancel or a cancelled delete, focus goes back to that entry's button.
   useEffect(() => {
     if (!focusEntry.current || editing) return;
@@ -278,17 +296,29 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
         hours: time ? String(Math.floor(entry.value / 60)) : '', minutes: time ? String(entry.value % 60) : '' });
     });
   }
-  async function save(value) {
+  async function save(value, quick = false) {
     if (busy) return;
     setBusy(true); say('');
     try {
-      await api(`/api/goals/${goal.goalId}/entries`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const body = await api(`/api/goals/${goal.goalId}/entries`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ entryDate: date, value }) }, onUnauthenticated);
       setDraft(null);
       await onSaved();
+      if (quick) setNotice({ goalId: goal.goalId, entryId: body.entry.id, text: `Added 1 ${oneOf(goal.unit)} to ${goal.name}` });
       // Set after the re-read, so focus goes to what the updated card shows.
       refocus.current = true;
     } catch (error) { setMessage(error.message); }
+    finally { setBusy(false); }
+  }
+  async function undo() {
+    if (busy || !notice?.entryId) return;
+    setBusy(true); say('');
+    try {
+      await deleteEntry(goal.goalId, notice.entryId, onUnauthenticated);
+      setNotice({ goalId: goal.goalId, entryId: null, text: `Removed 1 ${oneOf(goal.unit)} from ${goal.name}` });
+      await onSaved();
+      refocus.current = true;
+    } catch (error) { say(error.message); }
     finally { setBusy(false); }
   }
   async function saveEdit(value) {
@@ -316,7 +346,6 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
   }
   const total = goal.total;
   const pct = goal.target > 0 ? Math.min(100, (cents(total) / cents(goal.target)) * 100) : 0;
-  const when = date === today ? 'Today' : date;
   const keep = key => element => { if (element) entryButtons.current.set(key, element); else entryButtons.current.delete(key); };
   return <li className="goal-card">
     <GoalIcon name={goal.name} />
@@ -347,10 +376,18 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
         {messageAt === entry.id && message ? <p id={`entry-${entry.id}-error`} role="alert" className="error">{message}</p> : null}
       </li>;
     })}</ul> : null}
-    {full && !draft ? <p ref={fullText} tabIndex={-1}>{when} is full ({goal.maxValue} {goal.unit}).</p> : null}
-    {!full && !draft ? <button type="button" ref={openButton} onClick={open}>+ Check in {goal.name}</button> : null}
-    {checking ? <CheckIn goal={goal} draft={checking} setDraft={setDraft} fits={fits} busy={busy} save={save} fail={text => say(text)} firstControl={firstControl}
+    {!draft ? <div className="quick">
+      {oneTap(goal) ? <>
+        <button type="button" className="plus-one" data-keep-notice ref={openButton} disabled={fits < 1} onClick={() => save(1, true)}
+          aria-label={`Add 1 ${oneOf(goal.unit)} to ${goal.name}${fits < 1 ? ' (day maximum reached)' : ''}`}>+1 {oneOf(goal.unit)}</button>
+        <button type="button" disabled={fits < 1} onClick={open}>Other amount</button>
+      </> : <button type="button" ref={openButton} disabled={full} onClick={open}
+        aria-label={`Add an amount to ${goal.name}${full ? ' (day maximum reached)' : ''}`}>Add</button>}
+    </div> : null}
+    {checking ? <TypedAmount goal={goal} draft={checking} setDraft={setDraft} busy={busy} save={save} fail={text => say(text)} firstControl={firstControl}
       cancel={() => { say(''); refocus.current = true; setDraft(null); }} /> : null}
+    <div role="status" className="notice" ref={statusBox} tabIndex={-1}>{notice?.goalId === goal.goalId ? <>{notice.text}
+      {notice.entryId ? <> <button type="button" data-keep-notice disabled={busy} onClick={undo}>Undo</button></> : null}</> : null}</div>
     {message && messageAt === null ? <p role="alert" className="error">{message}</p> : null}
     {asking ? <DeleteAsk text={asking.what} busy={busy} onDelete={remove}
       onCancel={() => { focusEntry.current = `delete ${asking.id}`; setAsking(null); }} /> : null}
@@ -382,71 +419,33 @@ function EditEntry({ goal, draft, setDraft, busy, save, fail, errorId, firstCont
   </form>;
 }
 
-function CheckIn({ goal, draft, setDraft, fits, busy, save, fail, firstControl, cancel }) {
+function TypedAmount({ goal, draft, setDraft, busy, save, fail, firstControl, cancel }) {
   const set = change => setDraft({ ...draft, ...change });
-  const typed = goal.kind === 'TIME'
-    ? <form className="typed" noValidate onSubmit={event => {
-      event.preventDefault();
-      const empty = draft.hours.trim() === '' && draft.minutes.trim() === '';
-      const minutes = draft.minutes.trim();
-      // Section 4: minutes are a whole number from 0 to 59; anything else is not sent.
-      if (minutes !== '' && !(Number.isInteger(Number(minutes)) && Number(minutes) >= 0 && Number(minutes) <= 59)) { fail('Minutes must be 0 to 59.'); return; }
-      save(empty ? undefined : (Number(draft.hours) || 0) * 60 + (Number(draft.minutes) || 0));
-    }}>
-      <fieldset><legend>Exact</legend>
-        <label>Hours<input type="number" min="0" step="1" inputMode="numeric" value={draft.hours} onChange={event => set({ hours: event.target.value })} /></label>
-        <label>Minutes<input type="number" min="0" max="59" step="1" inputMode="numeric" value={draft.minutes} onChange={event => set({ minutes: event.target.value })} /></label>
-        <button type="submit" disabled={busy}>Save</button>
-      </fieldset>
-    </form>
-    : <form className="typed" noValidate onSubmit={event => { event.preventDefault(); save(draft.other.trim() === '' ? undefined : Number(draft.other)); }}>
-      <label>Other amount<input type="number" step="any" inputMode="decimal" value={draft.other} onChange={event => set({ other: event.target.value })} /></label>
-      <button type="submit" disabled={busy}>Save</button>
-    </form>;
-  if (goal.kind === 'TIME') return <div className="check-in">
-    <TimeBar goal={goal} value={draft.amount} fits={fits} onChange={value => set({ amount: value })} barRef={firstControl} />
-    <p className="adding"><output aria-live="polite">+{formatMinutes(draft.amount)}</output> <span>total {formatMinutes(goal.total + draft.amount)}</span></p>
-    <div className="check-actions">
-      <button type="button" onClick={cancel}>Cancel</button>
-      <button type="button" disabled={draft.amount <= 0 || busy} onClick={() => save(draft.amount)}>Check in</button>
-    </div>
-    {typed}
+  const actions = <div className="check-actions">
+    <button type="submit" disabled={busy}>Save</button>
+    <button type="button" disabled={busy} onClick={cancel}>Cancel</button>
   </div>;
   return <div className="check-in">
-    <div className="counter">
-      <button type="button" aria-label="One less" disabled={draft.amount <= 0} onClick={() => set({ amount: draft.amount - 1 })}>−</button>
-      <output aria-live="polite">+{draft.amount}</output>
-      <button type="button" ref={firstControl} aria-label="One more" disabled={cents(draft.amount + 1) > cents(fits)} onClick={() => set({ amount: draft.amount + 1 })}>+</button>
-      <span>total {add(goal.total, draft.amount)} / {goal.target}</span>
-      <button type="button" disabled={draft.amount <= 0 || busy} onClick={() => save(draft.amount)}>Done</button>
-    </div>
-    {typed}
-  </div>;
-}
-
-// The light-up bar (ADR 0063, ADR 0064): 0 to the template maximum in 15-minute segments.
-function TimeBar({ goal, value, fits, onChange, barRef }) {
-  const segments = Math.ceil(goal.maxValue / STEP);
-  const clamp = minutes => Math.max(0, Math.min(fits, minutes));
-  function key(event) {
-    const moves = { ArrowRight: value + STEP, ArrowUp: value + STEP, ArrowLeft: value - STEP, ArrowDown: value - STEP, Home: 0, End: fits };
-    if (!(event.key in moves)) return;
-    event.preventDefault();
-    onChange(clamp(moves[event.key]));
-  }
-  function click(event) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const index = Math.min(segments - 1, Math.max(0, Math.floor(((event.clientX - rect.left) / rect.width) * segments)));
-    onChange(clamp((index + 1) * STEP - goal.total));
-  }
-  return <div className="time-bar" role="slider" tabIndex={0} ref={barRef} aria-label={`${goal.name} time to add`}
-    aria-valuemin={0} aria-valuemax={fits} aria-valuenow={value} aria-valuetext={`+${formatMinutes(value)}`}
-    onKeyDown={key} onClick={click}>
-    {Array.from({ length: segments }, (_, i) => {
-      const start = i * STEP;
-      const kind = start < goal.total ? 'logged' : start < goal.total + value ? 'adding' : '';
-      return <span key={i} className={`segment ${kind}`} />;
-    })}
-    <span className="target-mark" style={{ left: `${Math.min(100, (goal.target / goal.maxValue) * 100)}%` }} />
+    {goal.kind === 'TIME'
+      ? <form className="typed" noValidate onSubmit={event => {
+        event.preventDefault();
+        const empty = draft.hours.trim() === '' && draft.minutes.trim() === '';
+        const minutes = draft.minutes.trim();
+        // Section 4: minutes are a whole number from 0 to 59; anything else is not sent.
+        if (minutes !== '' && !(Number.isInteger(Number(minutes)) && Number(minutes) >= 0 && Number(minutes) <= 59)) { fail('Minutes must be 0 to 59.'); return; }
+        save(empty ? undefined : (Number(draft.hours) || 0) * 60 + (Number(draft.minutes) || 0));
+      }}>
+        <fieldset><legend>Amount to add</legend>
+          <label>Hours<input ref={firstControl} type="number" min="0" step="1" inputMode="numeric" value={draft.hours} onChange={event => set({ hours: event.target.value })} /></label>
+          <label>Minutes<input type="number" min="0" max="59" step="1" inputMode="numeric" value={draft.minutes} onChange={event => set({ minutes: event.target.value })} /></label>
+        </fieldset>
+        <p className="range-hint">{range(goal)}</p>
+        {actions}
+      </form>
+      : <form className="typed" noValidate onSubmit={event => { event.preventDefault(); save(draft.other.trim() === '' ? undefined : Number(draft.other)); }}>
+        <label>Other amount<input ref={firstControl} type="number" step="any" inputMode="decimal" value={draft.other} onChange={event => set({ other: event.target.value })} /></label>
+        <p className="range-hint">{range(goal)}</p>
+        {actions}
+      </form>}
   </div>;
 }

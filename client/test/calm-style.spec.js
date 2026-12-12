@@ -185,14 +185,14 @@ test('TC-180: the goal card shows a progress ring with the bar values; focus out
 
   await page.keyboard.press('Tab');
   const focusable = [dayButton(page, day(0)), page.getByRole('button', { name: 'Previous month', exact: true }), page.getByRole('button', { name: 'List', exact: true }),
-    panel.getByRole('button', { name: '+ Check in Water', exact: true }), menu(page).getByRole('link', { name: 'Goals', exact: true })];
+    panel.getByRole('button', { name: 'Add 1 glass to Water', exact: true }), menu(page).getByRole('link', { name: 'Goals', exact: true })];
   for (const target of focusable) {
     await target.focus();
     expect(await focusContrast(page), await target.evaluate(el => el.textContent)).toBeGreaterThanOrEqual(3);
   }
-  await panel.getByRole('button', { name: '+ Check in Water', exact: true }).focus();
+  await panel.getByRole('button', { name: 'Other amount', exact: true }).focus();
   await page.keyboard.press('Enter'); // by keyboard, so focus stays visible
-  for (const target of [panel.getByRole('button', { name: /more$/ }), panel.getByLabel('Other amount')]) {
+  for (const target of [panel.getByLabel('Other amount'), panel.getByRole('button', { name: 'Cancel', exact: true })]) {
     await target.focus();
     expect(await focusContrast(page), await target.evaluate(el => el.outerHTML.slice(0, 60))).toBeGreaterThanOrEqual(3);
   }
