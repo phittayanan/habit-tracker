@@ -52,7 +52,13 @@ One journey on the deployed `v3.1` crosses all three sprints: a Manager's templa
 | UX-09 | F-11: AC-11.5 (ADR 0111) | Desktop: another month, then back | `Choose a day.` in the other month; the day again on return | Pass |
 | M-375 | F-11: AC-11.12 (part); NFR-05 | Calendar and goals at 375 px | No horizontal scroll | Pass |
 
-> To fill (person): two or three captioned figures of this journey from projectnewy's PNG captures of the run (template list after J-1, goals page after F16-2, calendar after F16-4). Source: the captures named in the release record, section 4. Fill: when projectnewy shares them.
+![Figure A-1. J-1, release `v3.1` (page label `build 1a49afc`). Role Manager (`manager1`). Steps: create the template `PD-v31 Count` (Count, reps, 0 to 12) and save. Expected: saved, then listed. Actual: `PD-v31 Count`, Count, reps, 0–12, Active, is in the template list.](img/a2-templates-j1.png)
+
+![Figure A-2. F16-2, release `v3.1`. Role Participant (`participant1`). Start: the goal on `PD-v31 Count` from J-2, daily target 8 reps, 12 to 13 December. Steps: record 8 reps for today. Expected: the target is met and the streak is 1 day on the goals page. Actual: "1 of 1 days met", "Current streak: 1 day", entry "2026-12-12: 8 reps", "Day total: 8 reps". Cropped to this goal's card.](img/a2-goals-f16-2.png)
+
+![Figure A-3. F16-4, release `v3.1`. Role Participant (`participant1`). Steps: open the calendar on today, Saturday 12 December. Expected: today's card shows the current streak. Actual: `PD-v31 Count` "8 / 8 reps", "met", "Current streak: 1 day"; the day shows ½ (some goals met) because the other two goals of the day have no entries yet.](img/a2-calendar-f16-4.png)
+
+The three captures were taken by projectnewy on the deployed `v3.1` on 12 December 2026 and shared on PR #246.
 
 ## A.3 Persistence: saved data retrieved {#a-3}
 
