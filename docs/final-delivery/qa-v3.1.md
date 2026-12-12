@@ -113,7 +113,7 @@ None found. No `fix/` Issue is needed from this pass. The two failures of server
 
 ## 6. Run by
 
-Run by the team with AI agents (phittayanan). Claude Code (Claude Opus 5.5) wrote and ran the scripts and this record; it has not yet been checked by a person.
+Run by the team with AI agents (phittayanan). Claude Code (Claude Opus 5.5) wrote and ran the scripts and this record; phittayanan read this record on 2026-12-12 and compared each of the ten screenshots with its exploratory case: each one matches its case, and no change was asked. The suites and the 28 cases were not re-run by a person.
 
 ## 7. Not checked
 
