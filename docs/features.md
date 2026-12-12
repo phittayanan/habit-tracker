@@ -50,7 +50,7 @@ Issue #238, read 2026-12-12 (Issue #161 wrote the table at `v2.1`). States: **pl
 | F-16 Streaks | 3 | `sprints/sprint-3/F-16-streaks.md` (#157, OP-16.4 in #205) | #205, PR #206 | accepted | `v3.0` |
 | F-17 Stored reminder | 3 | `sprints/sprint-3/F-17-stored-reminder.md` (#157) | #158, PR #183 | accepted | `v2.1` |
 
-"Accepted" here is the team's release acceptance. No outside user test has run on `v2.0`, `v2.1`, `v3.0` or `v3.1` yet (UAT re-run on the final release: Issue #234).
+"Accepted" here is the team's release acceptance. On `v3.1` the outside user test UAT-01 to UAT-04 passed (UAT re-run on the final release: Issue #234; Final Delivery PDF, D.5).
 
 ## Cross-cutting requirements
 

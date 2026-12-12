@@ -56,7 +56,7 @@ function assertPosix(text) {
   if (bad.length) throw new Error(`Backslash in a link or image path: ${bad.join(', ')}`);
   return text;
 }
-const source = ['front.md', 'part-a.md', 'part-b.md', 'part-c.md', 'part-d.md', 'part-e.md', 'references.md', 'appendix.md']
+const source = ['front.md', 'part-a.md', 'part-b.md', 'part-c.md', 'part-d.md', 'part-e.md', 'references.md', 'appendix.md', 'appendix-tdd.md']
   .map(f => readFileSync(join(here, f), 'utf8')).join('\n\n').replace(/\r\n/g, '\n')
   .replace(/^<!-- include: (\S+?) -->$/gm, (_, spec) => assertPosix(include(spec.replace(/_/g, ' '))));
 let filled = source;
@@ -151,6 +151,7 @@ p > img:only-child { display: block; margin: 0 auto; }
 .pair figure { width: 48%; margin: 0; }
 figcaption { font-size: 10pt; margin-top: 3pt; }
 .tdd table { table-layout: fixed; }
+.nowrap-id td:first-child { white-space: nowrap; }
 .tdd th:nth-child(1) { width: 15%; } .tdd th:nth-child(2) { width: 14%; } .tdd th:nth-child(3) { width: 15%; }
 .tdd th:nth-child(4) { width: 12%; } .tdd th:nth-child(5) { width: 21%; } .tdd th:nth-child(6) { width: 23%; }
 table.cap { width: auto; margin: 3pt 0 0; }
