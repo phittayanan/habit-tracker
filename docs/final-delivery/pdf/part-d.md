@@ -162,11 +162,15 @@ Twelve defects found in the product or its tests are fixed and released; no defe
 
 **Items without an Issue** (Deliverable 2 register, `docs/deliverable-2/part-a-continuity.md`). The `v3.1` CI run passed every server and browser test, but CI does not set up these three conditions, so it does not close them.
 
+<div class="nowrap-id">
+
 | ID | What | State |
 |---|---|---|
 | CR-16 | A login timeout at 375 px, seen once in each of two early CI runs; both runs passed on the next try | open, cause not known |
 | CR-17 | TC-44 and TC-45 fail when the seed passwords are in `server/.env`, where the README puts them, because Prisma Client loads `server/.env` for missing variables. With the passwords in the shell they pass: in Deliverable 1, and in CI, which exports them for the seed step and has no `.env` file | no fix; reproduced on `v3.1` in the team QA (team QA record, section 2), where all 168 server tests passed with `.env` set aside |
 | CR-18 | TC-47 and TC-48 failed in 3 of 10 runs on macOS | not investigated; whether the fix of #62 covers it is not known |
+
+</div>
 
 No blocker is open. Usability points that are not requirement failures are listed with the known limitations in D.11. Findings that this team reported about the partner's product are not defects of this product and are not listed. The deployed check for OBS-1 passed on `v3.1` (D.7, page {{page:d-7}}).
 

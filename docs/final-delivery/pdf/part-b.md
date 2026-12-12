@@ -67,7 +67,7 @@ Twenty-one contract and scope changes were approved after the baseline, each app
 
 ## B.4 TDD red and green evidence {#b-4}
 
-In every row of the record, the new tests were committed before the code, the red run on that commit failed, and the tests passed once the code was in. Where some new tests already passed or a step has no red commit, the cell says so. The sample below is one feature per sprint and one fix after Deliverable 2; all 21 rows are in Appendix G, page {{page:app-g}}. Times are Asia/Bangkok. Source: PR commit lists; for the red and green runs, the feature's `docs/*-implementation-evidence.md` file, `docs/labs/lab-07/implementation.md` for Lab 7, or the PR description where a row names one.
+In every row of the record the red run failed before the code and the tests passed once the code was in. The new tests were committed before the code, except in the two fixes after Deliverable 2 (#225, #226): there the test and the fix are one commit, and the red run is that test on the commit before. Where some new tests already passed or a step has no red commit, the cell says so. The sample below is one feature per sprint and one fix after Deliverable 2; all 21 rows are in Appendix G, page {{page:app-g}}. Times are Asia/Bangkok. Source: PR commit lists; for the red and green runs, the feature's `docs/*-implementation-evidence.md` file, `docs/labs/lab-07/implementation.md` for Lab 7, or the PR description where a row names one.
 
 <div class="tdd">
 

@@ -13,9 +13,9 @@ The Final Delivery PDF prints the SRS, the feature inventory, the SDS, every con
 
 ## Decision
 
-Option A, chosen by phittayanan. The PDF prints sections 1 to 10 of every contract whole (identity, behaviour, rules, failure cases, permissions, UI, API, data, acceptance criteria, test specification) and replaces sections 11 to the end with one line. It also leaves out the revision histories and closed open-point lists of the SRS, the feature inventory and the SDS, the Sprint 1 README's revision, status and open-point sections, the traceability coverage notes (their open items are in C.3 and D.11), and planned-test rows that a printed contract already specifies.
+Option A, chosen by phittayanan. The PDF prints sections 1 to 10 of every contract whole (identity, behaviour, rules, failure cases, permissions, UI, API, data, acceptance criteria, test specification) and replaces sections 11 to the end with one line. It also leaves out the revision histories of the SRS and the SDS, the open questions for the TA of the SRS (6.4) and the open points of the feature inventory and the SDS (8.2), which record the state before the release, the cross-cutting table of the feature inventory (the same NFR-to-feature links are in C.2), the Sprint 1 README's revision, status and open-point sections, the traceability coverage notes (their open items are in C.3 and D.11), and planned-test rows that a printed contract already specifies.
 
-Every cut must match its heading, so a changed source stops the build. The build is checked by listing every requirement, AC, test, rule and feature ID in the PDF before and after: no ID may disappear.
+Every cut must match its heading, so a changed source stops the build. The build is checked by listing every requirement, AC, test, rule and feature ID in the PDF before and after: no ID may disappear, except a retired ID that only a cut history names (AC-06.4, moved to AC-04.7 in Sprint 1).
 
 ## Consequences
 

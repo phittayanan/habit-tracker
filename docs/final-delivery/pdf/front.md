@@ -63,7 +63,7 @@ One row per rubric part (FD §1), with the FD criteria it answers and their sect
 | D. Final QA and Product Definition of Done | 20 | {{pages:part-d}} | §3.4 Final tests and independent acceptance: D.1 to D.5. §3.4 Defects, deployment and handoff: D.6 to D.9. §3.4 Definition of Done and remaining debt: D.10, D.11 | Final build, test and CI runs on `v3.1` (D.1 to D.3); integration checks and team QA (D.4); UAT-01 to UAT-04 re-run on `v3.1` (D.5, Issue #234); defect register and CR-16 to CR-18 (D.6); deployment and durable data (D.7, D.8); setup (D.9); Definition of Done items 1 to 8 (D.10); known defects, limitations and debt (D.11) | CI runs on the submitted tag; `docs/labs/lab-06/`; deploy run |
 | E. Demonstration video | 10 | {{pages:part-e}} | §3.5 and §4.1 Demonstration video: E.1, E.2 | Video link, title, length and release (E.1); timestamp index (E.2) | YouTube |
 | Total | 100 | | | | |
-| Appendices | | {{pages:appendix}} | | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADR 0001 to ADR 0115 (App. A to F) | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
+| Appendices | | {{pages:appendix}} | | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADR 0001 to ADR 0116; the full B.4 TDD tables (App. A to G) | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
 
 ### Sources
 

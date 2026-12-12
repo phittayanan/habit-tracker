@@ -151,6 +151,7 @@ p > img:only-child { display: block; margin: 0 auto; }
 .pair figure { width: 48%; margin: 0; }
 figcaption { font-size: 10pt; margin-top: 3pt; }
 .tdd table { table-layout: fixed; }
+.nowrap-id td:first-child { white-space: nowrap; }
 .tdd th:nth-child(1) { width: 15%; } .tdd th:nth-child(2) { width: 14%; } .tdd th:nth-child(3) { width: 15%; }
 .tdd th:nth-child(4) { width: 12%; } .tdd th:nth-child(5) { width: 21%; } .tdd th:nth-child(6) { width: 23%; }
 table.cap { width: auto; margin: 3pt 0 0; }

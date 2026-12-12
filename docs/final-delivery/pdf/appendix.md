@@ -122,7 +122,7 @@ The maps from requirement to test, the planned tests and every approved change. 
 
 ## Appendix F. Decision records {#app-f}
 
-All 113 decision records, `0001` to `0115`; numbers `0096` and `0114` are not used (two ADRs were renumbered before merging, ADR 0098; `0114` was the `v3.2` spec in PR 257, closed without merging, ADR 0115). Each file is `docs/adr/NNNN-short-name.md` with its status, the decision and the options weighed. Source: `docs/adr/`, read 2026-12-12.
+All 114 decision records, `0001` to `0116`; numbers `0096` and `0114` are not used (two ADRs were renumbered before merging, ADR 0098; `0114` was the `v3.2` spec in PR 257, closed without merging, ADR 0115). Each file is `docs/adr/NNNN-short-name.md` with its status, the decision and the options weighed. Source: `docs/adr/`, read 2026-12-12.
 
 | ADR | Title | ADR | Title | ADR | Title |
 |---|---|---|---|---|---|
@@ -163,4 +163,4 @@ All 113 decision records, `0001` to `0115`; numbers `0096` and `0114` are not us
 | 0035 | Test levels and tools | 0073 | The calendar is a new first page; the Sprint 1 goals page stays | 0112 | Calm visual style for all screens |
 | 0036 | Recording each student's part | 0074 | The counter and the bar save nothing at +0 | 0113 | Button roles and no broken words in tables |
 | 0037 | What a participant sees first after login | 0075 | Goal versions in a new table; daily_target stays as the latest target | 0115 | v3.2 is cancelled; v3.1 stays the submitted release |
-| 0038 | Which screen the design starts from | 0076 | A target can change while the goal has not ended |  |  |
+| 0038 | Which screen the design starts from | 0076 | A target can change while the goal has not ended | 0116 | Final Delivery appendix: print the specification, not the process record |

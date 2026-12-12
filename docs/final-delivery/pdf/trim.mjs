@@ -45,6 +45,14 @@ export function trim(file, text, repo) {
     const marks = ' The "pending" marks in the revision tables are the review state on the day of each row.';
     if (!text.includes(marks)) throw new Error(`${file}: pending-marks sentence not found`);
     text = text.replace(marks, '');
+    for (const [from, to] of [
+      [" later changes are in each contract's own revision history and in the rows below dated after 2026-11-08.", ' later changes are in the revision history of each contract file.'],
+      [" is added to that file's revision history and to the table below.", " is added to that file's revision history."],
+      ['Each contract also has its own definition of done (its section 11); this table applies', 'This table applies'],
+    ]) {
+      if (!text.includes(from)) throw new Error(`${file}: "${from.slice(0, 40)}" not found`);
+      text = text.replace(from, to);
+    }
     text = cutSection(text, '## Contract Revision History', '', file);
     text = cutSection(text, '## Implementation status', 'Every Sprint 1 feature is built and released; the state of each feature at `v3.1` is in A.1, page {{page:a-1}}.', file);
     text = cutSection(text, '## Open points', '', file);
