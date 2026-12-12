@@ -8,6 +8,8 @@ if (!process.env.TEST_DATABASE_URL || process.env.TEST_DATABASE_URL === process.
 const db = new PrismaClient({ datasources: { db: { url: process.env.TEST_DATABASE_URL } } });
 const password = randomBytes(24).toString('base64url');
 let manager;
+// Dates in words (AC-11.20): "Fri 11 Dec".
+const dateWords = text => { const part = options => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options }).format(new Date(`${text}T00:00:00Z`)); return `${part({ weekday: 'short' })} ${Number(text.slice(8))} ${part({ month: 'short' })}`; };
 test.beforeEach(async () => {
   await db.entry.deleteMany(); await db.goal.deleteMany(); await db.template.deleteMany();
   await db.session.deleteMany(); await db.user.deleteMany();
@@ -79,7 +81,7 @@ test('TC-131: a Time target and entries are typed in minutes with a hint and sho
   await page.getByLabel('Value (minutes)', { exact: true }).fill('430');
   await expect(page.getByText('= 7 h 10 min', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Save entry', exact: true }).click();
-  await expect(page.getByText(`${today()}: 7 h 10 min`, { exact: true })).toBeVisible();
+  await expect(page.getByText(`${dateWords(today())}: 7 h 10 min`, { exact: true })).toBeVisible();
   await expect(page.getByText('Day total: 7 h 10 min', { exact: true })).toBeVisible();
   await noSideScroll(page);
 });
