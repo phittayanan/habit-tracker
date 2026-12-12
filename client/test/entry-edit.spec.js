@@ -1,5 +1,6 @@
 // F-13 entry edit and delete (Issue #154; contract docs/sprints/sprint-2/F-13-entry-edit-delete.md): TC-149 to TC-151,
 // at 375 px and 1280 px (playwright.config.js projects). TC-150 also checks the calendar colour of AC-13.9 (added in #156).
+// v3.2 (Issue #259, AC-13.8, AC-13.9, OQ-6): TC-149 to TC-151 run on the goal page and the day box with the Edit entry dialog; Delete is reached through it.
 import { test, expect } from '@playwright/test';
 import { PrismaClient } from '../../server/node_modules/@prisma/client/default.js';
 import bcrypt from '../../server/node_modules/bcryptjs/index.js';
@@ -12,6 +13,7 @@ const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok',
 const day = n => new Date(Date.parse(`${today()}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 const asDate = text => new Date(`${text}T00:00:00Z`);
 const format = (text, options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options }).format(asDate(text));
+const fullDate = text => format(text, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).replace(',', '');
 const label = text => format(text, { day: 'numeric', month: 'long' });
 // "Fri 11 Dec": a date in words in an entry button name (AC-11.20).
 const words = text => { const part = options => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options }).format(asDate(text)); return `${part({ weekday: 'short' })} ${Number(text.slice(8))} ${part({ month: 'short' })}`; };
@@ -56,6 +58,17 @@ async function goalsPage(page) {
   await expect(page).toHaveURL(/\/goals$/);
   return page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Water', exact: true }) });
 }
+// v3.2: the goal page of `goal`, and the Edit entry dialog and its Delete question.
+async function goalOf(page, goal, signedIn = false) {
+  if (!signedIn) await login(page);
+  await page.goto(`/goals/${goal.id}`);
+  await expect(page.getByRole('heading', { level: 1, name: goal === w ? 'Water' : 'Sleep', exact: true })).toBeVisible();
+  return page.getByRole('region', { name: 'Entries', exact: true });
+}
+const editButton = (scope, text) => scope.getByRole('button', { name: new RegExp(`^Edit .*, ${text}$`) });
+const dialogOf = page => page.getByRole('dialog', { name: 'Edit entry', exact: true });
+const deleteAsk = page => page.getByRole('alertdialog', { name: 'Delete this entry?', exact: true });
+const stat = (page, n) => page.getByRole('region', { name: 'Progress', exact: true }).locator('.stat').nth(n);
 // Goes back or forward to the month of `date` (same as day-colours.spec.js; Issue #213).
 async function openDay(page, date) {
   for (let i = 0; i < 24 && await page.locator('.month-title').textContent() !== monthTitle(date); i++) {
@@ -72,65 +85,78 @@ async function openDay(page, date) {
 const card = (scope, name) => scope.getByRole('listitem').filter({ has: scope.page().getByRole('heading', { name, exact: true }) });
 const ask = (page, text) => page.getByRole('alertdialog', { name: text, exact: true });
 
-test('TC-149: the goals page edits in place, keeps a rejected value, and asks before a delete', async ({ page }) => {
-  const water = await goalsPage(page);
-  await expect(water.locator('.entry-text')).toHaveText([`${words(day(-1))}: 5 glasses`, `${words(day(-1))}: 3 glasses`]);
-  await expect(water.getByText('1 of 11 days met', { exact: true })).toBeVisible();
-  await water.getByRole('button', { name: `Edit 5 glasses on ${words(day(-1))}`, exact: true }).click();
-  const box = water.getByLabel('New value (glasses)', { exact: true });
+test('TC-149: the goal page edits through the dialog, keeps a rejected value, and asks before a delete', async ({ page }) => {
+  const entries = await goalOf(page, w);
+  await expect(entries.locator('.dgroup').first().locator('.entry-value')).toHaveText(['5 glasses', '3 glasses']);
+  await expect(stat(page, 0)).toHaveText('Days met 1 of 11');
+  await editButton(entries, '5 glasses').click();
+  const dialog = dialogOf(page);
+  await expect(dialog).toContainText(`Water · ${fullDate(day(-1))}`);
+  const box = dialog.getByLabel('New value (glasses)', { exact: true });
   await expect(box).toHaveValue('5');
+  await expect(box).toBeFocused();
   await box.fill('20');
-  await water.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(water.getByRole('alert')).toHaveText('The value must be between 1 and 12.');
+  await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(dialog.getByRole('alert')).toHaveText('The value must be between 1 and 12.');
   await expect(box).toHaveValue('20');
   let release;
   const held = new Promise(resolve => { release = resolve; });
   await page.route('**/api/goals/*/entries/*', async route => { await held; await route.continue(); });
   await box.fill('4');
-  await water.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(water.getByRole('button', { name: 'Save', exact: true })).toBeDisabled();
-  // Review of af245ef: Cancel waits too, so the box cannot close as if cancelled while the value is saved.
-  await expect(water.getByRole('button', { name: 'Cancel', exact: true })).toBeDisabled();
+  await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(dialog.getByRole('button', { name: 'Save', exact: true })).toBeDisabled();
+  // Review of af245ef: Cancel waits too, so the dialog cannot close as if cancelled while the value is saved.
+  await expect(dialog.getByRole('button', { name: 'Cancel', exact: true })).toBeDisabled();
   release();
-  await expect(water.locator('.entry-text')).toHaveText([`${words(day(-1))}: 4 glasses`, `${words(day(-1))}: 3 glasses`]);
-  await expect(water.getByText('Day total: 7 glasses', { exact: true })).toBeVisible();
-  await expect(water.getByText('0 of 11 days met', { exact: true })).toBeVisible();
-  await expect(water.getByRole('button', { name: `Edit 4 glasses on ${words(day(-1))}`, exact: true })).toBeFocused();
+  await expect(dialog).toHaveCount(0);
   await page.unroute('**/api/goals/*/entries/*');
+  await expect(entries.locator('.dgroup').first().locator('.entry-value')).toHaveText(['4 glasses', '3 glasses']);
+  await expect(entries.locator('.dgroup').first()).toContainText('Day total 7 / 8 glasses');
+  await expect(entries.locator('.dgroup').first()).toContainText('✕ not met');
+  await expect(stat(page, 0)).toHaveText('Days met 0 of 11');
+  await expect(editButton(entries, '4 glasses')).toBeFocused();
+  // Each entry has Edit only; Delete is reached through the dialog.
+  await expect(entries.getByRole('button', { name: /^Delete/ })).toHaveCount(0);
 
-  const del = water.getByRole('button', { name: `Delete 3 glasses on ${words(day(-1))}`, exact: true });
-  await del.click();
-  const question = ask(page, `Delete 3 glasses on ${words(day(-1))}?`);
-  await question.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await editButton(entries, '3 glasses').click();
+  await dialog.getByRole('button', { name: 'Delete entry', exact: true }).click();
+  const question = deleteAsk(page);
+  await expect(question).toContainText(`3 glasses on ${fullDate(day(-1))} will be removed from Water. The day total, the colour and the streak are worked out again.`);
+  await question.getByRole('button', { name: 'Keep entry', exact: true }).click();
   await expect(question).toHaveCount(0);
+  await expect(dialog).toBeVisible();
   expect(await values(w, day(-1))).toEqual([3, 4]);
-  await del.click();
-  // While the delete runs, both buttons are disabled, focus stays in the question, and Escape does not cancel it.
+  await dialog.getByRole('button', { name: 'Delete entry', exact: true }).click();
+  // While the delete runs, both buttons are disabled, focus stays in the question, and Escape does not keep the entry.
   let releaseDelete;
   const heldDelete = new Promise(resolve => { releaseDelete = resolve; });
   await page.route('**/api/goals/*/entries/*', async route => { await heldDelete; await route.continue(); });
-  await question.getByRole('button', { name: 'Delete', exact: true }).click();
-  await expect(question.getByRole('button', { name: 'Delete', exact: true })).toBeDisabled();
-  await expect(question.getByRole('button', { name: 'Cancel', exact: true })).toBeDisabled();
+  await question.getByRole('button', { name: 'Delete entry', exact: true }).click();
+  await expect(question.getByRole('button', { name: 'Delete entry', exact: true })).toBeDisabled();
+  await expect(question.getByRole('button', { name: 'Keep entry', exact: true })).toBeDisabled();
   expect(await question.evaluate(el => el.contains(document.activeElement))).toBe(true);
   await page.keyboard.press('Escape');
   await expect(question).toBeVisible();
   releaseDelete();
   await expect(question).toHaveCount(0);
+  await expect(dialog).toHaveCount(0);
   await page.unroute('**/api/goals/*/entries/*');
-  await expect(water.locator('.entry-text')).toHaveText([`${words(day(-1))}: 4 glasses`]);
+  await expect(entries.locator('.dgroup').first().locator('.entry-value')).toHaveText(['4 glasses']);
   await page.reload();
-  await expect(water.locator('.entry-text')).toHaveText([`${words(day(-1))}: 4 glasses`]);
-  await expect(water.getByText('Day total: 4 glasses', { exact: true })).toBeVisible();
-  await expect(water.getByText('0 of 11 days met', { exact: true })).toBeVisible();
+  await expect(entries.locator('.dgroup').first().locator('.entry-value')).toHaveText(['4 glasses']);
+  await expect(entries.locator('.dgroup').first()).toContainText('Day total 4 / 8 glasses');
+  await expect(stat(page, 0)).toHaveText('Days met 0 of 11');
   expect(await values(w, day(-1))).toEqual([4]);
-  // A Time entry is edited in minutes with the hint (ADR 0065).
-  const sleep = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Sleep', exact: true }) });
-  await sleep.getByRole('button', { name: `Edit 45 min on ${words(day(-1))}`, exact: true }).click();
-  await sleep.getByLabel('New value (minutes)', { exact: true }).fill('430');
-  await expect(sleep.getByText('= 7 h 10 min', { exact: true })).toBeVisible();
-  await sleep.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(sleep.locator('.entry-text')).toHaveText([`${words(day(-1))}: 7 h 10 min`]);
+  // A Time entry is edited in hour and minute boxes (ADR 0066).
+  const sleepEntries = await goalOf(page, s, true);
+  await editButton(sleepEntries, '45 min').click();
+  await expect(dialog.getByLabel('Hours', { exact: true })).toHaveValue('0');
+  await expect(dialog.getByLabel('Minutes', { exact: true })).toHaveValue('45');
+  await dialog.getByLabel('Hours', { exact: true }).fill('7');
+  await dialog.getByLabel('Minutes', { exact: true }).fill('10');
+  await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(sleepEntries.locator('.entry-value')).toHaveText(['7 h 10 min']);
+  expect(await values(s, day(-1))).toEqual([430]);
   expect(await fits(page)).toBe(true);
 });
 
@@ -154,48 +180,48 @@ test('TC-177: a rejection message goes away when the value changes or the draft 
   await page.getByRole('link', { name: 'Calendar', exact: true }).click();
   const day1 = await openDay(page, day(-1));
   const waterCard = card(day1, 'Water');
+  const dialog = dialogOf(page);
   await waterCard.getByRole('button', { name: `Edit 5 glasses on ${words(day(-1))}`, exact: true }).click();
-  const edit = waterCard.getByLabel('New value (glasses)', { exact: true });
+  const edit = dialog.getByLabel('New value (glasses)', { exact: true });
   await edit.fill('20');
-  await waterCard.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(waterCard.getByRole('alert')).toHaveText('The value must be between 1 and 12.');
+  await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(dialog.getByRole('alert')).toHaveText('The value must be between 1 and 12.');
   await edit.fill('4');
-  await expect(waterCard.getByRole('alert')).toHaveCount(0);
-  // OBS-1: discarding the draft through the ADR 0067 question leaves no message on the card.
+  await expect(dialog.getByRole('alert')).toHaveCount(0);
+  // OBS-1: discarding the edit through the ADR 0067 question leaves no message in the dialog opened next.
   await edit.fill('20');
-  await waterCard.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(waterCard.getByRole('alert')).toHaveCount(1);
-  if (phone()) await day1.getByRole('button', { name: 'Close', exact: true }).click();
-  else await dayButton(page, otherDay()).click();
+  await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(dialog.getByRole('alert')).toHaveCount(1);
+  await page.keyboard.press('Escape');
   await page.getByRole('alertdialog').getByRole('button', { name: 'Discard', exact: true }).click();
-  const again = phone() ? await openDay(page, day(-1)) : day1;
-  if (!phone()) await dayButton(page, day(-1)).click();
-  await expect(card(again, 'Water')).toBeVisible();
-  await expect(again.getByRole('alert')).toHaveCount(0);
+  await expect(dialog).toHaveCount(0);
+  await waterCard.getByRole('button', { name: `Edit 5 glasses on ${words(day(-1))}`, exact: true }).click();
+  await expect(dialog.getByLabel('New value (glasses)', { exact: true })).toHaveValue('5');
+  await expect(dialog.getByRole('alert')).toHaveCount(0);
 });
 
-// The other day TC-150 chooses at 1280 px while D-1 is open: D-2, or today when D-2 is in an earlier month,
-// so its button is on the shown month on any run date (Issue #213).
-const otherDay = () => (day(-2).slice(0, 7) === day(-1).slice(0, 7) ? day(-2) : day(0));
-test('TC-150: the day box edits and deletes; the card and sign update; an unsaved edit asks before closing', async ({ page }) => {
+test('TC-150: the day box edits through the dialog and deletes through it; the card and sign update; an unsaved edit asks before closing', async ({ page }) => {
   await login(page);
-  let opened = await openDay(page, day(-1));
-  let water = card(opened, 'Water');
+  const opened = await openDay(page, day(-1));
+  const water = card(opened, 'Water');
+  const dialog = dialogOf(page);
   await expect(water.getByText('8 / 8 glasses', { exact: true })).toBeVisible();
   await expect(water.getByText(/^✓ Target met/)).toBeVisible();
   await expect(water.locator('.entry-value')).toHaveText(['5', '3']);
+  // Each entry has Edit only (AC-11.14, AC-13.9).
+  await expect(water.getByRole('button', { name: /^Delete/ })).toHaveCount(0);
   // The day button is behind the phone box, so it is read by its class there.
   const cell = page.locator('table.month button.day').filter({ has: page.locator('span:first-child', { hasText: new RegExp(`^${Number(day(-1).slice(8))}$`) }) });
   await expect(cell).toHaveAttribute('aria-label', `${label(day(-1))}, some goals met`);
   await expect(opened.locator('.state-chip')).toHaveText('½ Some goals met');
   expect(await colourOf(cell)).toBe('rgb(246, 231, 168)');
   await water.getByRole('button', { name: `Edit 5 glasses on ${words(day(-1))}`, exact: true }).click();
-  const box = water.getByLabel('New value (glasses)', { exact: true });
+  await expect(dialog).toContainText(`Water · ${fullDate(day(-1))}`);
+  const box = dialog.getByLabel('New value (glasses)', { exact: true });
   await expect(box).toHaveValue('5');
   await box.fill('20');
-  await water.getByRole('button', { name: 'Save', exact: true }).click();
-  const row = water.locator('.entry-row').filter({ has: page.getByLabel('New value (glasses)', { exact: true }) });
-  await expect(row.getByRole('alert')).toHaveText('The value must be between 1 and 12.');
+  await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(dialog.getByRole('alert')).toHaveText('The value must be between 1 and 12.');
   await expect(box).toHaveAttribute('aria-invalid', 'true');
   await expect(box).toHaveAccessibleDescription('The value must be between 1 and 12.');
   await expect(box).toHaveValue('20');
@@ -203,17 +229,15 @@ test('TC-150: the day box edits and deletes; the card and sign update; an unsave
   let release;
   const held = new Promise(resolve => { release = resolve; });
   await page.route('**/api/goals/*/entries/*', async route => { await held; await route.continue(); });
-  await water.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(water.getByRole('button', { name: 'Save', exact: true })).toBeDisabled();
-  await expect(water.getByRole('button', { name: 'Cancel', exact: true })).toBeDisabled();
-  // Nor can the box close or another day open while the edit is saved: no Discard question, the box stays.
-  if (phone()) {
-    await expect(page.getByRole('button', { name: 'Close', exact: true })).toBeDisabled();
-    await page.keyboard.press('Escape');
-  } else await dayButton(page, otherDay()).click();
+  await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(dialog.getByRole('button', { name: 'Save', exact: true })).toBeDisabled();
+  await expect(dialog.getByRole('button', { name: 'Cancel', exact: true })).toBeDisabled();
+  // The dialog cannot be closed while the edit is saved: no Discard question, the dialog and the box stay.
+  await page.keyboard.press('Escape');
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
-  await expect(opened).toBeVisible();
+  await expect(dialog).toBeVisible();
   release();
+  await expect(dialog).toHaveCount(0);
   await expect(water.getByText('7 / 8 glasses', { exact: true })).toBeVisible();
   await page.unroute('**/api/goals/*/entries/*');
   await expect(water.getByText(/^✓ Target met/)).toHaveCount(0);
@@ -223,96 +247,90 @@ test('TC-150: the day box edits and deletes; the card and sign update; an unsave
   await expect(opened.locator('.state-chip')).toHaveText('✗ No goal met');
   await expect.poll(() => colourOf(cell)).toBe('rgb(243, 196, 196)');
 
-  const del = water.getByRole('button', { name: `Delete 3 glasses on ${words(day(-1))}`, exact: true });
-  await del.click();
-  const question = ask(page, `Delete 3 glasses on ${words(day(-1))}?`);
-  await question.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await water.getByRole('button', { name: `Edit 3 glasses on ${words(day(-1))}`, exact: true }).click();
+  await dialog.getByRole('button', { name: 'Delete entry', exact: true }).click();
+  const question = deleteAsk(page);
+  await question.getByRole('button', { name: 'Keep entry', exact: true }).click();
   await expect(question).toHaveCount(0);
-  await expect(opened).toBeVisible();
-  await del.click();
-  await question.getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Delete entry', exact: true }).click();
+  await question.getByRole('button', { name: 'Delete entry', exact: true }).click();
+  await expect(dialog).toHaveCount(0);
   await expect(water.getByText('4 / 8 glasses', { exact: true })).toBeVisible();
   await expect(water.locator('.entry-value')).toHaveText(['4']);
   expect(await values(w, day(-1))).toEqual([4]);
+  await expect(opened).toBeVisible();
 
   // A Time entry is edited in hour and minute boxes.
   const sleep = card(opened, 'Sleep');
   await sleep.getByRole('button', { name: `Edit 45 min on ${words(day(-1))}`, exact: true }).click();
-  await expect(sleep.getByLabel('Hours', { exact: true })).toHaveValue('0');
-  await expect(sleep.getByLabel('Minutes', { exact: true })).toHaveValue('45');
-  await sleep.getByLabel('Hours', { exact: true }).fill('1');
-  await sleep.getByLabel('Minutes', { exact: true }).fill('10');
-  await sleep.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(dialog.getByLabel('Hours', { exact: true })).toHaveValue('0');
+  await expect(dialog.getByLabel('Minutes', { exact: true })).toHaveValue('45');
+  await dialog.getByLabel('Hours', { exact: true }).fill('1');
+  await dialog.getByLabel('Minutes', { exact: true }).fill('10');
+  await dialog.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(sleep.locator('.entry-value')).toHaveText(['1 h 10 min']);
   expect(await values(s, day(-1))).toEqual([70]);
 
-  // An unsaved edit asks before the box closes or another day is chosen (ADR 0067, ADR 0101).
+  // An unsaved edit asks before the dialog closes (ADR 0067, ADR 0101).
   await water.getByRole('button', { name: `Edit 4 glasses on ${words(day(-1))}`, exact: true }).click();
-  await water.getByLabel('New value (glasses)', { exact: true }).fill('6');
-  if (phone()) await page.keyboard.press('Escape');
-  else await dayButton(page, otherDay()).click();
+  await dialog.getByLabel('New value (glasses)', { exact: true }).fill('6');
+  await page.keyboard.press('Escape');
   const discard = ask(page, 'Discard the edit to 6 glasses?');
   await expect(discard).toBeVisible();
   await discard.getByRole('button', { name: 'Keep editing', exact: true }).click();
-  await expect(water.getByLabel('New value (glasses)', { exact: true })).toHaveValue('6');
-  if (phone()) await page.keyboard.press('Escape');
-  else await dayButton(page, otherDay()).click();
+  await expect(dialog.getByLabel('New value (glasses)', { exact: true })).toHaveValue('6');
+  await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
   await discard.getByRole('button', { name: 'Discard', exact: true }).click();
+  await expect(dialog).toHaveCount(0);
   expect(await values(w, day(-1))).toEqual([4]);
-  // The same value typed again is nothing unsaved: it closes at once.
-  opened = await openDay(page, day(-1));
-  water = card(opened, 'Water');
+  // The same value typed again, and a cleared box, are nothing unsaved: Cancel closes at once (ADR 0101).
   await water.getByRole('button', { name: `Edit 4 glasses on ${words(day(-1))}`, exact: true }).click();
-  if (phone()) {
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog')).toHaveCount(0);
-  } else {
-    await dayButton(page, otherDay()).click();
-    await expect(page.getByRole('region', { name: heading(otherDay()), exact: true })).toBeVisible();
-  }
+  await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(dialog).toHaveCount(0);
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
-  // A cleared edit box is nothing unsaved either: it closes at once (ADR 0101).
-  opened = await openDay(page, day(-1));
-  water = card(opened, 'Water');
   await water.getByRole('button', { name: `Edit 4 glasses on ${words(day(-1))}`, exact: true }).click();
-  await water.getByLabel('New value (glasses)', { exact: true }).fill('');
-  if (phone()) {
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog')).toHaveCount(0);
-  } else {
-    await dayButton(page, otherDay()).click();
-    await expect(page.getByRole('region', { name: heading(otherDay()), exact: true })).toBeVisible();
-  }
+  await dialog.getByLabel('New value (glasses)', { exact: true }).fill('');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
   expect(await values(w, day(-1))).toEqual([4]);
   expect(await fits(page)).toBe(true);
 });
 
 test('TC-151: edit and delete by keyboard alone on both screens; focus moves into the dialog and back', async ({ page }) => {
-  const water = await goalsPage(page);
-  const edit = water.getByRole('button', { name: `Edit 5 glasses on ${words(day(-1))}`, exact: true });
+  const entries = await goalOf(page, w);
+  const dialog = dialogOf(page);
+  const edit = editButton(entries, '5 glasses');
   await edit.focus();
   await page.keyboard.press('Enter');
-  await expect(water.getByLabel('New value (glasses)', { exact: true })).toBeFocused();
+  await expect(dialog.getByLabel('New value (glasses)', { exact: true })).toBeFocused();
   await page.keyboard.press('ControlOrMeta+A');
   await page.keyboard.type('6');
   await page.keyboard.press('Enter');
-  await expect(water.locator('.entry-text')).toHaveText([`${words(day(-1))}: 6 glasses`, `${words(day(-1))}: 3 glasses`]);
-  const del = water.getByRole('button', { name: `Delete 3 glasses on ${words(day(-1))}`, exact: true });
-  await water.getByRole('button', { name: `Edit 3 glasses on ${words(day(-1))}`, exact: true }).focus();
-  await page.keyboard.press('Tab');
-  await expect(del).toBeFocused();
+  await expect(dialog).toHaveCount(0);
+  await expect(entries.locator('.dgroup').first().locator('.entry-value')).toHaveText(['6 glasses', '3 glasses']);
+  await expect(editButton(entries, '6 glasses')).toBeFocused();
+  await editButton(entries, '3 glasses').focus();
   await page.keyboard.press('Enter');
-  const question = ask(page, `Delete 3 glasses on ${words(day(-1))}?`);
-  await expect(question.getByRole('button', { name: 'Cancel', exact: true })).toBeFocused();
+  // Tab order in the dialog: the number box, Save, Cancel, Delete entry.
+  await expect(dialog.getByLabel('New value (glasses)', { exact: true })).toBeFocused();
+  for (const name of ['Save', 'Cancel', 'Delete entry']) {
+    await page.keyboard.press('Tab');
+    await expect(dialog.getByRole('button', { name, exact: true })).toBeFocused();
+  }
+  await page.keyboard.press('Enter');
+  const question = deleteAsk(page);
+  await expect(question.getByRole('button', { name: 'Keep entry', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(question).toHaveCount(0);
-  await expect(del).toBeFocused();
+  await expect(dialog.getByRole('button', { name: 'Delete entry', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
-  await expect(question.getByRole('button', { name: 'Delete', exact: true })).toBeFocused();
+  await expect(question.getByRole('button', { name: 'Delete entry', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(water.locator('.entry-text')).toHaveText([`${words(day(-1))}: 6 glasses`]);
+  await expect(dialog).toHaveCount(0);
+  await expect(entries.locator('.dgroup').first().locator('.entry-value')).toHaveText(['6 glasses']);
   expect(await fits(page)).toBe(true);
 
   // The day box, by keyboard.
@@ -322,25 +340,35 @@ test('TC-151: edit and delete by keyboard alone on both screens; focus moves int
   const edit2 = card1.getByRole('button', { name: `Edit 6 glasses on ${words(day(-1))}`, exact: true });
   await edit2.focus();
   await page.keyboard.press('Enter');
-  await expect(card1.getByLabel('New value (glasses)', { exact: true })).toBeFocused();
+  await expect(dialog.getByLabel('New value (glasses)', { exact: true })).toBeFocused();
   await page.keyboard.press('ControlOrMeta+A');
   await page.keyboard.type('2');
   await page.keyboard.press('Enter');
   await expect(card1.locator('.entry-value')).toHaveText(['2']);
   await expect(card1.getByRole('button', { name: `Edit 2 glasses on ${words(day(-1))}`, exact: true })).toBeFocused();
-  const del2 = card1.getByRole('button', { name: `Delete 2 glasses on ${words(day(-1))}`, exact: true });
-  await del2.focus();
   await page.keyboard.press('Enter');
-  const q2 = ask(page, `Delete 2 glasses on ${words(day(-1))}?`);
-  await expect(q2.getByRole('button', { name: 'Cancel', exact: true })).toBeFocused();
-  // Escape closes only the question, not the day box.
+  for (const name of ['Save', 'Cancel', 'Delete entry']) {
+    await page.keyboard.press('Tab');
+    await expect(dialog.getByRole('button', { name, exact: true })).toBeFocused();
+  }
+  // Tab 2 in a row would leave the dialog: it wraps back to the number box.
+  await page.keyboard.press('Tab');
+  await expect(dialog.getByLabel('New value (glasses)', { exact: true })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(dialog.getByRole('button', { name: 'Delete entry', exact: true })).toBeFocused();
+  await page.keyboard.press('Enter');
+  const q2 = deleteAsk(page);
+  await expect(q2.getByRole('button', { name: 'Keep entry', exact: true })).toBeFocused();
+  // Escape closes only the question, not the dialog or the day box.
   await page.keyboard.press('Escape');
   await expect(q2).toHaveCount(0);
+  await expect(dialog).toBeVisible();
   await expect(opened).toBeVisible();
-  await expect(del2).toBeFocused();
+  await expect(dialog.getByRole('button', { name: 'Delete entry', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
+  await expect(dialog).toHaveCount(0);
   await expect(card1.locator('.entry-value')).toHaveCount(0);
   expect(await values(w, day(-1))).toEqual([]);
   expect(await fits(page)).toBe(true);

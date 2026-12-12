@@ -94,6 +94,8 @@ No new table, column or migration.
 | AC-16.7 | The goals page and the detail page show section 6, including a direct visit or reload of `/goals/:id` |
 | AC-16.8 | The calendar shows the current streak for today only, with the same number as the goals page also when the run starts in an earlier month; other days, months and the List view show none |
 | AC-16.9 | The new screen parts fit 375 px and 1280 px and work by keyboard only |
+| AC-16.11 | (v3.2) The goal page `/goals/:id` shows, in this order: the icon, name, period and kind; today (ring, total / target, AC-11.18 text, AC-11.6 and AC-11.8 buttons, range hint); "Days met" and "Met rate"; the streak card; the "Daily target" and "Reminder" rows; the entries (AC-08.17) with "Add for another day". An ended goal shows "This goal has ended." instead of the check-in buttons and "Add for another day"; its entries can still be edited (AC-13.1). "Goals" leads back. AC-16.7's not-found and wrong-role rules hold |
+| AC-16.10 | (v3.2) The streak card shows a flame (lit while the current streak is above 0), "Current streak 5 days", a bar of current against best (full when current ≥ best), "Best 5 days" and one line: "Meet today's target to start a streak." (current 0); "Meet today's target to set a new best of 6 days." (current = best, today not met); "New best. Keep it going tomorrow." (current = best, today met); "Meet today's target to make it 3 days." (below best, today not met); "2 more days to beat your best." (below best, today met). "1 day" in the singular |
 
 ## 10. Test specification
 
@@ -135,4 +137,5 @@ No new table, column or migration.
 | 2026-11-27 | First draft (Issue #157) | phittayanan approved PR #174 ([review of 4010b68](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089586014)) |
 | 2026-11-27 | [Review of 95c47f8](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089036219) of PR #174: phittayanan agreed to the decisions and drafted points | phittayanan approved PR #174 ([review of 4010b68](https://github.com/phittayanan/habit-tracker/pull/174#pullrequestreview-6089586014)) |
 | 2026-11-30 | OP-16.4 edge cases (Issue #205): sections 2, 4, 6, 7, 9 (AC-16.7, AC-16.8), 10 (TC-161, TC-163, TC-164, new TC-176), 12 | phittayanan (chat, 2026-11-30); projectnewy reviews in the PR |
+| 2026-12-12 | Issue #259, task A3: AC-16.10 (streak card) and AC-16.11 (goal page in layers) | phittayanan ("A"); projectnewy reviews the PR |
 | 2026-12-12 | v3.2, Issue #260 (B1): section 7 gains `bestStreak`, `todayTotal` and `history` in the list (AC-09.13, TC-189); TC-163 compares the detail with the list item less `todayTotal` and `history` | pending (reviewer projectnewy) |

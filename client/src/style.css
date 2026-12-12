@@ -94,7 +94,7 @@ table.manager th:last-child, table.manager td:last-child { width: 5.5rem; }
 .goal-list li li { box-shadow: none; padding: 0; border-radius: 0; margin-bottom: 4px; }
 .goal-list h2 { font-size: 20px; margin: 0 0 8px; }
 .goal-list p { margin: 0 0 4px; }
-.goal-detail { overflow-wrap: anywhere; background: var(--card); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); }
+.goal-detail { overflow-wrap: anywhere; max-width: 720px; }
 .goal-detail p { margin: 0 0 4px; }
 .entry-form { display: grid; gap: 12px; max-width: 352px; margin-top: 12px; }
 .entry-form label { display: grid; gap: 6px; }
@@ -260,5 +260,89 @@ table.manager .row-actions button { white-space: nowrap; }
   table.manager td:last-child:empty { flex-basis: 0; }
   table.manager .row-actions { margin-top: 6px; }
 }
+/* v3.2 goal page and its own pages (Issue #259, ADR 0114 OQ-3 and OQ-6): three layers, then the entries. */
+.goal-detail .card { background: var(--card); border-radius: var(--r-lg); box-shadow: var(--e1); margin-top: 12px; }
+.goal-detail .card.raised { box-shadow: var(--e2); }
+.goal-detail .card.pad { padding: 16px 18px; }
+.goal-detail .title { font-size: 24px; margin: 4px 0 16px; }
+a.back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+.goal-head { display: flex; gap: 14px; align-items: center; margin: 4px 0 8px; }
+.goal-head h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+.goal-head .sub, .entries-head .sub { color: var(--muted); margin: 0; }
+.hic { display: grid; place-items: center; flex: none; background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; }
+.hic.lg { width: 56px; height: 56px; border-radius: 16px; font-size: 24px; }
+.today .goal-cards { list-style: none; margin: 0; padding: 0; }
+.goal-card.compact { box-shadow: none; padding: 0; margin: 0; background: none; border-radius: 0; }
+.goal-card.compact .goal-total { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+.goal-card.compact .range-hint { margin: 8px 0 0; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; }
+.stat { padding: 14px 18px; }
+.stat span { display: block; color: var(--muted); font-size: 14px; }
+.stat b { font-size: 28px; font-weight: 700; }
+.stat small { color: var(--muted); font-size: 14px; }
+.streak-head { display: flex; align-items: center; gap: 14px; }
+.streak-head p { margin: 0; }
+.streak-now { flex: 1; min-width: 0; }
+.streak-now .eyebrow { display: block; color: var(--muted); font-size: 14px; }
+.streak-now b { font-size: 28px; }
+.streak-best { color: var(--muted); text-align: right; }
+.streak-best b { color: var(--ink); font-size: 20px; }
+.flame { width: 40px; height: 40px; flex: none; fill: none; stroke: var(--ui-line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.flame.on { fill: var(--day-part); stroke: var(--accent-strong); }
+.streak-bar { height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; margin-top: 12px; }
+.streak-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.goal-detail .streak-line { color: var(--muted); margin: 8px 0 0; }
+.goal-detail .settings { padding: 0; overflow: hidden; }
+.settings .setrow { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; color: var(--ink); text-decoration: none; border: 0; border-radius: 0; background: transparent; }
+.settings .setrow + .setrow { border-top: 1px solid var(--hair); }
+.settings a.setrow:hover { background: var(--accent-wash); }
+.setrow .setlabel { font-weight: 600; }
+.setrow .v { margin-left: auto; color: var(--muted); text-align: right; }
+.setrow .chev { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.entries-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px 16px 8px; }
+.entries-head h2 { margin: 0; font-size: 18px; }
+.entries-head a.button { margin-left: auto; }
+a.button.quiet { background: transparent; border-color: transparent; color: var(--accent-strong); }
+a.button.quiet:hover { background: var(--accent-soft); }
+a.button.secondary { background: var(--card); border-color: var(--ui-line); color: var(--ink); }
+a.button.secondary:hover { background: var(--accent-soft); }
+.dgroup { padding: 10px 16px; border-top: 1px solid var(--hair); }
+.dgroup h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 16px; }
+.dgroup .dt { margin: 0; color: var(--muted); }
+.dgroup ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.dgroup li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chip { border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; }
+.chip-met { background: var(--day-met); color: var(--accent-strong); }
+.chip-miss { background: var(--danger-soft); color: var(--danger-strong); }
+.more { padding: 8px 16px 16px; }
+.more button { width: 100%; }
+.page-form { display: grid; gap: 8px; }
+.page-form input[type=date], .page-form input[type=number], .page-form input[type=time] { width: 100%; max-width: 280px; }
+.page-form .time-hint { margin: 0; }
+.page-form .hint, .page-form .note, .hint { margin: 0; color: var(--muted); font-size: 14px; }
+.page-form .note { margin-top: 8px; }
+.page-form .error { margin: 4px 0 0; }
+.page-form .form-actions { margin-top: 12px; max-width: 280px; }
+.page-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.page-form legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+.page-form .seg, .page-form .weekdays { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.page-form .seg legend, .page-form .weekdays legend { width: 100%; }
+.page-form label { display: inline-flex; align-items: center; gap: 6px; }
+.page-form input[type=radio], .page-form input[type=checkbox] { min-height: 0; width: 20px; height: 20px; }
+.page-form > label[for] { font-weight: 600; margin-top: 8px; }
+/* The Edit entry dialog and its questions (AC-13.8, AC-13.9). */
+.backdrop.top.over { z-index: 30; }
+.edit-dialog { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.edit-dialog h2 { margin: 0 0 4px; font-size: 20px; }
+.edit-dialog form { display: grid; gap: 12px; }
+.edit-dialog label { display: grid; gap: 6px; font-weight: 400; }
+.edit-dialog input { width: 100%; min-width: 0; }
+.edit-dialog .time-boxes { display: flex; gap: 12px; border: 0; margin: 0; padding: 0; }
+.edit-dialog .error { margin: 0; }
+.dialog-sub { margin: 0 0 12px; color: var(--muted); font-weight: 400; }
+.dialog-foot { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--hair); }
+button.danger { color: var(--danger); border-color: var(--danger); }
+button.danger:hover { background: var(--danger-soft); }
+.ask .ask-text { font-weight: 400; color: var(--ink-2); }
 /* Reduced motion (AC-11.21): nothing moves or fades. */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

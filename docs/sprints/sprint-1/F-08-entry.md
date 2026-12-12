@@ -126,11 +126,12 @@ Errors: 400, 401, 403, 404, 409 as in section 4. The date is required in the API
 | AC-08.14 | The day total is exact to 2 decimal places: with `max_value` 0.3, entries 0.1 and then 0.2 are both accepted |
 | AC-08.15 | The day-total check and the insert run in one transaction that locks the goal row: while another transaction holds a `FOR UPDATE` lock on the goal, the request waits and then counts the entries committed meanwhile. Of two requests at once that fit one at a time but not together, one gets 201 and one 409 |
 | AC-08.16 | The day-total rule is checked last: a request that also fails an earlier row of section 4 gets that row's answer (for example 25 with `max_value` 24 gets `400 VALUE_OUT_OF_RANGE`, whatever the day already holds) |
-| AC-08.17 | The goals page and `GET /api/goals/:id/entries` show every entry of a day in the order of section 7, and the page shows that day's total with the unit |
+| AC-08.17 | (v3.2) The goal page (not the goals page) and `GET /api/goals/:id/entries` show every entry of a day in the order of section 7, grouped by day newest first, each past day with its full date, "✓ met" or "✕ not met" and "Day total x / y <unit>"; today's group shows only "Day total x / y <unit>", with no "met" or "not met" and no ✓ or ✕ sign (AC-12.6); five days show at first and "Show earlier days" shows more (OQ-6: the goals page has no entry list) |
 | AC-08.18 | The Lab 7 migration keeps every existing `Entry` row unchanged, removes the unique index and keeps "a goal with entries cannot be deleted" |
 | AC-08.19 | On a template that allows negative values, only the upper limit is checked on the day total: a negative entry inside the template range is accepted and lowers the total, and further entries are checked against the lowered total (OP-08.12) |
 | AC-08.20 | (Sprint 2) On a goal whose template is `TIME`, a value with a fraction gets `400 VALIDATION_ERROR` "Minutes must be a whole number." and nothing is stored; a whole number of minutes is accepted under the other rules |
 | AC-08.21 | (Sprint 2) On the goals page, a Time goal's record box shows the typed minutes as hours and minutes beside it, and its entries and day total show hours and minutes; the API values stay whole minutes |
+| AC-08.22 | (v3.2) "Add for another day" on the goal page opens a form with the day (today or earlier, from the goal's start; the hint names the first day), the amount with the template range hint, Save and Cancel. The entry rules and messages of AC-08.1 to AC-08.21 hold; after Save the goal page shows the entry. This is the only form for another day (OQ-6) |
 
 ## 10. Test specification
 
@@ -204,3 +205,4 @@ Dates in tests (decided on PR #29, OP-07.9): `D` is today in Asia/Bangkok. Tests
 ## 14. Implementation evidence — Issue #42
 
 Implemented from this contract and its decimal revision (PR #39). The failing-test commit `d43f160` comes before the implementation commit `7d2979b`; commands, counts, AC mapping and limits are in [Entry implementation evidence](../../entry-implementation-evidence.md). No decided point was reopened.
+| 2026-12-12 | Issue #259, task A3: AC-08.17 (the goal page, grouped by day) and AC-08.22 ("Add for another day"), ADR 0114 OQ-6 | phittayanan ("A"); projectnewy reviews the PR |

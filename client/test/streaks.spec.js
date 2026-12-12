@@ -69,23 +69,21 @@ test('TC-42: the goals page shows the current streak of running goals only, and 
   await expect(page).toHaveURL(new RegExp(`/goals/${water.id}$`));
   await expect(page.getByRole('heading', { name: 'Water', exact: true })).toBeVisible();
   const main = page.locator('main');
-  for (const text of ['Daily target: 8 glasses', `${dateWords(day(-6), true)} – ${dateWords(day(6), true)}`, 'Active', '4 of 7 days met', 'Current streak: 1 day', 'Best streak: 3 days']) await expect(main).toContainText(text);
-  // OP-16.4: the detail page is read-only.
-  await expect(page.getByRole('button', { name: 'Change target' })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Set reminder' })).toHaveCount(0);
+  // v3.2 (Issue #259): the goal page shows these as its layers (AC-09.7, AC-16.10, AC-14.9); the change and reminder controls are on their own pages.
+  for (const text of ['8 glasses', 'Days met 4 of 7', 'Current streak 1 day', 'Best 3 days']) await expect(main).toContainText(text);
   await page.getByRole('link', { name: 'Goals', exact: true }).last().click();
   await expect(page).toHaveURL(/\/goals$/);
 
   await page.getByRole('link', { name: 'Details of Reading', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Reading', exact: true })).toBeVisible();
-  await expect(main).toContainText('Ended');
-  await expect(main).toContainText('Best streak: 2 days');
+  await expect(main).toContainText('This goal has ended.');
+  await expect(main).toContainText('Best 2 days');
   await expect(main).not.toContainText('Current streak');
   await page.getByRole('link', { name: 'Goals', exact: true }).last().click();
 
   await page.getByRole('link', { name: 'Details of Sleep', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Sleep', exact: true })).toBeVisible();
-  for (const text of ['Daily target: 7 h', 'Active', '0 of 0 days met', 'Current streak: 0 days', 'Best streak: 0 days']) await expect(main).toContainText(text);
+  for (const text of ['7 h', 'Days met 0 of 0', 'Current streak 0 days', 'Best 0 days']) await expect(main).toContainText(text);
 });
 
 test('TC-164: another Participant\'s goal and a bad address show "Goal not found."; a reload keeps the page; a Manager sees the role message', async ({ page }) => {
@@ -137,7 +135,7 @@ test('TC-166: the new parts fit the width and Details opens and returns by keybo
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(new RegExp(`/goals/${water.id}$`));
-  await expect(page.getByText('Best streak: 3 days')).toBeVisible();
+  await expect(page.locator('.streak-best')).toHaveText('Best 3 days');
   expect(await fits(page)).toBe(true);
   const back = page.getByRole('link', { name: 'Goals', exact: true }).last();
   let reached = false;
