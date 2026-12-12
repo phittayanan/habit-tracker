@@ -121,7 +121,7 @@ The integrated `v3.1` product was checked by the checks below, all passed: the D
 
 ## D.5 Independent UAT and re-tests {#d-5}
 
-The four Lab 6 UAT cases were run again on the deployed `v3.1` (build label `1a49afc` on the login page) on 2026-12-12, about 13:20 to 13:38 Asia/Bangkok, by a tester from another group who does not develop this product: **Asamaporn Chayanuntasakul** (group EN-012_P8, project "Habit & Activity Tracking"), on macOS. The test data carries the prefix `UAT-v31-tn`. All four passed and no defect was reported. The result file and 20 screenshots are attached to [Issue #234](https://github.com/phittayanan/habit-tracker/issues/234).
+The four Lab 6 UAT cases were run again on the deployed `v3.1` (build label `1a49afc` on the login page) on 2026-12-12, about 13:20 to 13:38 Asia/Bangkok, by a tester from another group who does not develop this product: **Asamaporn Chayanuntasakul** (group EN-012_P8, project "Habit & Activity Tracking"), on macOS. The test data carries the prefix `UAT-v31-tn`. All four passed and no defect was reported. 20 screenshots and a copy of the text of the result file (not the original file) are attached to [Issue #234](https://github.com/phittayanan/habit-tracker/issues/234).
 
 | Case | What it checks | What the tester saw (short) | Result |
 |---|---|---|---|
