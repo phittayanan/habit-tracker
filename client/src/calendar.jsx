@@ -2,10 +2,10 @@
 // The day colour, sign and legend (F-12) and the Calendar / List switch (F-15) are from Issue #156.
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { api } from './api.js';
-import { daysText, formatMinutes } from './time-format.js';
+import { daysText, formatMinutes, rangeHint } from './time-format.js';
 import { DAY_STATES, LEGEND, chipText } from './day-states.js';
 import { DayList } from './calendar-list.jsx';
-import { DeleteAsk, deleteEntry, editEntry } from './entry-edit.jsx';
+import { EditEntryDialog, deleteEntry } from './entry-edit.jsx';
 
 const asDate = text => new Date(`${text}T00:00:00Z`);
 const format = (text, options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options }).format(asDate(text));
@@ -26,19 +26,7 @@ const withUnit = (value, goal) => (goal.kind === 'TIME' ? formatMinutes(value) :
 const oneOf = unit => (/(ss|x|ch|sh)es$/i.test(unit) ? unit.slice(0, -2) : /[^s]s$/i.test(unit) ? unit.slice(0, -1) : unit);
 // OQ-1: "+1" only for a Count template with a minimum of at most 1 and a maximum of at most 100.
 const oneTap = goal => goal.kind === 'COUNT' && Number(goal.minValue) <= 1 && Number(goal.maxValue) <= 100;
-const range = goal => {
-  const show = value => (goal.kind === 'TIME' ? formatMinutes(Number(value)) : `${Number(value)} ${goal.unit}`);
-  return `Each entry ${goal.kind === 'TIME' ? formatMinutes(Number(goal.minValue)) : Number(goal.minValue)} – ${show(goal.maxValue)} · up to ${show(goal.maxValue)} in a day`;
-};
-
-// The value typed in an edit draft; undefined when the boxes are empty.
-function editedValue(draft, goal) {
-  if (goal.kind === 'TIME') {
-    if (draft.hours.trim() === '' && draft.minutes.trim() === '') return undefined;
-    return (Number(draft.hours) || 0) * 60 + (Number(draft.minutes) || 0);
-  }
-  return draft.other.trim() === '' ? undefined : Number(draft.other);
-}
+const range = rangeHint;
 
 function useDesktop() {
   const query = '(min-width: 600px)';
@@ -55,11 +43,6 @@ function useDesktop() {
 // What a draft would add, for the ADR 0067 question; null when nothing is unsaved.
 function unsavedText(draft, goal) {
   if (!draft || !goal) return null;
-  // F-13: an edit is unsaved when the typed value differs from the stored one (ADR 0101).
-  if (draft.entryId) {
-    const typed = editedValue(draft, goal);
-    return typed !== undefined && Number.isFinite(typed) && cents(typed) !== cents(draft.original) ? `the edit to ${withUnit(typed, goal)}` : null;
-  }
   if (goal.kind === 'TIME' && (draft.hours.trim() !== '' || draft.minutes.trim() !== '')) {
     return withUnit((Number(draft.hours) || 0) * 60 + (Number(draft.minutes) || 0), goal);
   }
@@ -78,8 +61,6 @@ export function CalendarPage({ navigate, onUnauthenticated }) {
   const [draft, setDraft] = useState(null);
   const [asking, setAsking] = useState(null);
   const [focusAfter, setFocusAfter] = useState(null);
-  // F-13: while an entry edit is saved, the box stays open and no other day or card opens (review of af245ef).
-  const [saving, setSaving] = useState(false);
   // AC-11.17: the message of the latest one-tap save, with Undo, until the next action: { goalId, text, entryId }.
   const [notice, setNotice] = useState(null);
   const dayButtons = useRef(new Map());
@@ -118,7 +99,6 @@ export function CalendarPage({ navigate, onUnauthenticated }) {
   const goalOfDraft = draft && chosen?.goals.find(goal => goal.goalId === draft.goalId);
   // Run `then` now, or after the ADR 0067 question when an amount is unsaved.
   function whenSaved(then) {
-    if (saving) return;
     const text = unsavedText(draft, goalOfDraft);
     // Keep editing puts focus back where it was (keyboard use, NFR-06).
     if (text) setAsking({ text, then, back: document.activeElement });
@@ -158,7 +138,7 @@ export function CalendarPage({ navigate, onUnauthenticated }) {
   const showBox = chosen && (desktop ? inShown : boxOpen);
 
   const box = showBox ? <DayBox item={chosen} today={shown.today} desktop={desktop} draft={draft} setDraft={setDraft}
-    whenSaved={whenSaved} onClose={closeBox} onSaved={reloadChosen} onUnauthenticated={onUnauthenticated} saving={saving} setSaving={setSaving} notice={notice} setNotice={setNotice} />
+    whenSaved={whenSaved} onClose={closeBox} onSaved={reloadChosen} onUnauthenticated={onUnauthenticated} notice={notice} setNotice={setNotice} />
     : desktop && chosen ? <p className="choose-day">Choose a day.</p> : null;
   function newGoal(event) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -219,7 +199,7 @@ function Discard({ text, onKeep, onDiscard }) {
   </div>;
 }
 
-function DayBox({ item, today, desktop, draft, setDraft, whenSaved, onClose, onSaved, onUnauthenticated, saving, setSaving, notice, setNotice }) {
+function DayBox({ item, today, desktop, draft, setDraft, whenSaved, onClose, onSaved, onUnauthenticated, notice, setNotice }) {
   const id = useId();
   const close = useRef(null);
   useEffect(() => { if (!desktop) close.current?.focus(); }, [desktop]);
@@ -229,7 +209,7 @@ function DayBox({ item, today, desktop, draft, setDraft, whenSaved, onClose, onS
     {DAY_STATES[item.state] ? <p className={`state-chip state-${item.state}`}>{chipText(item.state)}</p> : null}
     {item.goals.length === 0 ? <p>No goals on this day.</p> : <ul className="goal-cards">{item.goals.map(goal =>
       <GoalCard key={goal.goalId} goal={goal} date={item.date} today={today} draft={draft?.goalId === goal.goalId ? draft : null}
-        setDraft={setDraft} whenSaved={whenSaved} onSaved={onSaved} onUnauthenticated={onUnauthenticated} setSaving={setSaving} notice={notice} setNotice={setNotice} />)}</ul>}
+        setDraft={setDraft} whenSaved={whenSaved} onSaved={onSaved} onUnauthenticated={onUnauthenticated} notice={notice} setNotice={setNotice} />)}</ul>}
   </>;
   if (desktop) return <section className="day-panel" aria-labelledby={id}>{content}</section>;
   return <div className="backdrop" onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
@@ -243,31 +223,28 @@ function DayBox({ item, today, desktop, draft, setDraft, whenSaved, onClose, onS
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }}>
-      <button type="button" className="close" ref={close} aria-label="Close" disabled={saving} onClick={onClose}>✕</button>
+      <button type="button" className="close" ref={close} aria-label="Close" onClick={onClose}>✕</button>
       {content}
     </div>
   </div>;
 }
 
-function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUnauthenticated, setSaving, notice, setNotice }) {
+// `compact` is the "Today" part of the goal page (AC-16.11): the total, ring, one-tap buttons and range hint of the goal card, with
+// no name, entry list or streak line (the page shows those itself).
+export function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUnauthenticated, notice, setNotice, compact = false }) {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
-  const [asking, setAsking] = useState(null);
-  // The entry a message belongs to (F-13: shown by that entry), or null for the card's check-in.
-  const [messageAt, setMessageAt] = useState(null);
-  const say = (text, at = null) => { setMessage(text); setMessageAt(at); };
+  // The entry being edited in the Edit entry dialog (AC-13.8, AC-13.9), or null.
+  const [editing, setEditing] = useState(null);
   const openButton = useRef(null);
   const firstControl = useRef(null);
   const refocus = useRef(false);
-  const entryButtons = useRef(new Map());
-  const focusEntry = useRef(null);
   const fits = (cents(goal.maxValue) - cents(goal.total)) / 100;
   const full = fits <= 0;
   const focusInput = useRef(false);
-  const editing = draft?.entryId ? draft : null;
-  const checking = draft && !draft.entryId ? draft : null;
+  const checking = draft || null;
   // ADR 0110: a rejection message goes when the draft changes or is discarded (OBS-1).
-  useEffect(() => { say(''); }, [checking, editing]);
+  useEffect(() => { setMessage(''); }, [checking]);
   // Focus moves to the input once when it opens, and back to the one-tap or "Add" button after a save or Cancel.
   useEffect(() => { if (draft && focusInput.current && firstControl.current) { focusInput.current = false; firstControl.current.focus(); } });
   const statusBox = useRef(null);
@@ -278,26 +255,12 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
       (openButton.current && !openButton.current.disabled ? openButton.current : statusBox.current)?.focus();
     }
   });
-  // F-13: after an edit, Cancel or a cancelled delete, focus goes back to that entry's button.
-  useEffect(() => {
-    if (!focusEntry.current || editing) return;
-    const element = entryButtons.current.get(focusEntry.current);
-    if (element) { focusEntry.current = null; element.focus(); }
-  });
   function open() {
-    whenSaved(() => { say(''); focusInput.current = true; setDraft({ goalId: goal.goalId, amount: 0, other: '', hours: '', minutes: '' }); });
-  }
-  function startEdit(entry) {
-    whenSaved(() => {
-      say(''); focusInput.current = true;
-      const time = goal.kind === 'TIME';
-      setDraft({ goalId: goal.goalId, entryId: entry.id, original: entry.value, amount: 0, other: time ? '' : String(entry.value),
-        hours: time ? String(Math.floor(entry.value / 60)) : '', minutes: time ? String(entry.value % 60) : '' });
-    });
+    whenSaved(() => { setMessage(''); focusInput.current = true; setDraft({ goalId: goal.goalId, amount: 0, other: '', hours: '', minutes: '' }); });
   }
   async function save(value, quick = false) {
     if (busy) return;
-    setBusy(true); say('');
+    setBusy(true); setMessage('');
     try {
       const body = await api(`/api/goals/${goal.goalId}/entries`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ entryDate: date, value }) }, onUnauthenticated);
@@ -311,46 +274,22 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
   }
   async function undo() {
     if (busy || !notice?.entryId) return;
-    setBusy(true); say('');
+    setBusy(true); setMessage('');
     try {
       await deleteEntry(goal.goalId, notice.entryId, onUnauthenticated);
       setNotice({ goalId: goal.goalId, entryId: null, text: `Removed 1 ${oneOf(goal.unit)} from ${goal.name}` });
       await onSaved();
       refocus.current = true;
-    } catch (error) { say(error.message); }
-    finally { setBusy(false); }
-  }
-  async function saveEdit(value) {
-    if (busy) return;
-    const entryId = editing.entryId;
-    setBusy(true); setSaving(true); say('');
-    try {
-      await editEntry(goal.goalId, entryId, value, onUnauthenticated);
-      setDraft(null);
-      await onSaved();
-      focusEntry.current = `edit ${entryId}`;
-    } catch (error) { say(error.message, entryId); }
-    finally { setBusy(false); setSaving(false); }
-  }
-  async function remove() {
-    if (busy) return;
-    setBusy(true); say('');
-    try {
-      await deleteEntry(goal.goalId, asking.id, onUnauthenticated);
-      setAsking(null);
-      await onSaved();
-      refocus.current = true;
-    } catch (error) { focusEntry.current = `delete ${asking.id}`; setAsking(null); say(error.message, asking.id); }
+    } catch (error) { setMessage(error.message); }
     finally { setBusy(false); }
   }
   const total = goal.total;
   const pct = goal.target > 0 ? Math.min(100, (cents(total) / cents(goal.target)) * 100) : 0;
-  const keep = key => element => { if (element) entryButtons.current.set(key, element); else entryButtons.current.delete(key); };
-  return <li className="goal-card">
-    <h3>{goal.name}</h3>
+  return <li className={`goal-card${compact ? ' compact' : ''}`}>
+    {compact ? null : <h3>{goal.name}</h3>}
     <p className="goal-total">{goal.kind === 'TIME' ? `${formatMinutes(total)} / ${formatMinutes(goal.target)}` : `${total} / ${goal.target} ${goal.unit}`}</p>
-    {goal.met ? <p className="met">✓ met</p> : null}
-    {goal.currentStreak !== undefined ? <p>Current streak: {daysText(goal.currentStreak)}</p> : null}
+    {goal.met && !compact ? <p className="met">✓ met</p> : null}
+    {goal.currentStreak !== undefined && !compact ? <p>Current streak: {daysText(goal.currentStreak)}</p> : null}
     {/* A ring, full at the target (ADR 0112); the progressbar values are those of the former bar. */}
     <div className="progress-ring" role="progressbar" aria-label={`${goal.name} progress`} aria-valuemin={0} aria-valuemax={goal.target}
       aria-valuenow={Math.min(total, goal.target)} aria-valuetext={`${withUnit(total, goal)} of ${withUnit(goal.target, goal)}`}>
@@ -360,18 +299,13 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
       </svg>
       <span aria-hidden="true">{Math.floor(pct)}%</span>
     </div>
-    {goal.entries.length > 0 ? <ul className="entries" aria-label={`${goal.name} entries`}>{goal.entries.map(entry => {
+    {!compact && goal.entries.length > 0 ? <ul className="entries" aria-label={`${goal.name} entries`}>{goal.entries.map(entry => {
       const what = `${withUnit(entry.value, goal)} on ${date}`;
       return <li key={entry.id} className="entry-row">
         <span className="entry-value">{amount(entry.value, goal)}</span>
-        {editing?.entryId === entry.id ? <EditEntry goal={goal} draft={editing} setDraft={setDraft} busy={busy} save={saveEdit} fail={text => say(text, entry.id)}
-          errorId={messageAt === entry.id && message ? `entry-${entry.id}-error` : undefined}
-          firstControl={firstControl} cancel={() => { say(''); focusEntry.current = `edit ${entry.id}`; setDraft(null); }} />
-          : <div className="entry-actions">
-            <button type="button" ref={keep(`edit ${entry.id}`)} aria-label={`Edit ${what}`} onClick={() => startEdit(entry)}>Edit</button>
-            <button type="button" ref={keep(`delete ${entry.id}`)} aria-label={`Delete ${what}`} onClick={() => { say(''); setAsking({ id: entry.id, what }); }}>Delete</button>
-          </div>}
-        {messageAt === entry.id && message ? <p id={`entry-${entry.id}-error`} role="alert" className="error">{message}</p> : null}
+        <div className="entry-actions">
+          <button type="button" aria-label={`Edit ${what}`} onClick={() => whenSaved(() => { setMessage(''); setEditing(entry); })}>Edit</button>
+        </div>
       </li>;
     })}</ul> : null}
     {!draft ? <div className="quick">
@@ -382,39 +316,16 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
       </> : <button type="button" ref={openButton} disabled={full} onClick={open}
         aria-label={`Add an amount to ${goal.name}${full ? ' (day maximum reached)' : ''}`}>Add</button>}
     </div> : null}
-    {checking ? <TypedAmount goal={goal} draft={checking} setDraft={setDraft} busy={busy} save={save} fail={text => say(text)} firstControl={firstControl}
-      cancel={() => { say(''); refocus.current = true; setDraft(null); }} /> : null}
+    {compact ? <p className="range-hint">{range(goal)}</p> : null}
+    {checking ? <TypedAmount goal={goal} draft={checking} setDraft={setDraft} busy={busy} save={save} fail={text => setMessage(text)} firstControl={firstControl}
+      cancel={() => { setMessage(''); refocus.current = true; setDraft(null); }} /> : null}
     <div role="status" className="notice" ref={statusBox} tabIndex={-1}>{notice?.goalId === goal.goalId ? <>{notice.text}
       {notice.entryId ? <> <button type="button" data-keep-notice disabled={busy} onClick={undo}>Undo</button></> : null}</> : null}</div>
-    {message && messageAt === null ? <p role="alert" className="error">{message}</p> : null}
-    {asking ? <DeleteAsk text={asking.what} busy={busy} onDelete={remove}
-      onCancel={() => { focusEntry.current = `delete ${asking.id}`; setAsking(null); }} /> : null}
+    {message ? <p role="alert" className="error">{message}</p> : null}
+    {editing ? <EditEntryDialog goalId={goal.goalId} goal={{ name: goal.name, kind: goal.kind, unit: goal.unit }} entry={editing} date={date}
+      onUnauthenticated={onUnauthenticated} onClose={() => setEditing(null)} onSaved={() => onSaved()}
+      onDeleted={async () => { refocus.current = true; await onSaved(); }} /> : null}
   </li>;
-}
-
-// F-13 section 6 in the day box: a number box, or hour and minute boxes for Time, filled with the stored value.
-function EditEntry({ goal, draft, setDraft, busy, save, fail, errorId, firstControl, cancel }) {
-  const invalid = { 'aria-invalid': errorId ? true : undefined, 'aria-describedby': errorId };
-  const set = change => setDraft({ ...draft, ...change });
-  function submit(event) {
-    event.preventDefault();
-    if (goal.kind === 'TIME') {
-      const minutes = draft.minutes.trim();
-      if (minutes !== '' && !(Number.isInteger(Number(minutes)) && Number(minutes) >= 0 && Number(minutes) <= 59)) { fail('Minutes must be 0 to 59.'); return; }
-    }
-    save(editedValue(draft, goal));
-  }
-  return <form className="entry-edit" noValidate onSubmit={submit}>
-    {goal.kind === 'TIME' ? <fieldset><legend>New value</legend>
-      <label>Hours<input ref={firstControl} {...invalid} type="number" min="0" step="1" inputMode="numeric" value={draft.hours} onChange={event => set({ hours: event.target.value })} /></label>
-      <label>Minutes<input {...invalid} type="number" min="0" max="59" step="1" inputMode="numeric" value={draft.minutes} onChange={event => set({ minutes: event.target.value })} /></label>
-    </fieldset>
-      : <label>New value ({goal.unit})<input ref={firstControl} {...invalid} type="number" step="any" inputMode="decimal" value={draft.other} onChange={event => set({ other: event.target.value })} /></label>}
-    <div className="entry-actions">
-      <button type="submit" disabled={busy}>Save</button>
-      <button type="button" disabled={busy} onClick={cancel}>Cancel</button>
-    </div>
-  </form>;
 }
 
 function TypedAmount({ goal, draft, setDraft, busy, save, fail, firstControl, cancel }) {

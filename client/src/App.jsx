@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
 import { TemplateForm, TemplateList } from './templates.jsx';
 
-import { GoalDetail, GoalForm, GoalList } from './goals.jsx';
+import { GoalDetail, GoalEntryPage, GoalForm, GoalList, GoalReminderPage, GoalTargetPage } from './goals.jsx';
 import { CalendarPage } from './calendar.jsx';
 
 const build = import.meta.env.VITE_BUILD_SHA;
@@ -99,6 +99,12 @@ export function App({ extraPage }) {
   else if (path === '/calendar') page = <CalendarPage navigate={navigate} onUnauthenticated={unauthenticated} />;
   else if (path === '/goals') page = <GoalList navigate={navigate} onUnauthenticated={unauthenticated} />;
   else if (path === '/goals/new') page = <GoalForm navigate={navigate} onUnauthenticated={unauthenticated} />;
+  // v3.2 (OQ-3, OQ-6): the goal's own pages for its target, its reminder and "Add for another day".
+  else if (/^\/goals\/[^/]+\/(?:target|reminder|entry)\/?$/.test(path)) {
+    const [, , goalId, kind] = path.split('/');
+    const Own = { target: GoalTargetPage, reminder: GoalReminderPage, entry: GoalEntryPage }[kind.replace(/\/$/, '')];
+    page = <Own key={path} id={goalId} navigate={navigate} onUnauthenticated={unauthenticated} />;
+  }
   // F-16: any other /goals/<x> is a detail address; the server answers "Goal not found." for a bad id (OP-16.4).
   else if (/^\/goals\/(?!new\/?$)[^/]+\/?$/.test(path)) page = <GoalDetail key={path} id={path.split('/')[2]} navigate={navigate} onUnauthenticated={unauthenticated} />;
   return <>

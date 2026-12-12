@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
-import { amountText, daysText, minutesHint } from './time-format.js';
-import { DeleteAsk, deleteEntry, editEntry } from './entry-edit.jsx';
+import { amountText, daysText, fullDate, minutesHint, periodDate, rangeHint, reminderRow, shortDay, targetHint, totalOf } from './time-format.js';
+import { DeleteAsk, EditEntryDialog, deleteEntry, editEntry } from './entry-edit.jsx';
+import { GoalCard } from './calendar.jsx';
 export function bangkokToday(instant = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(instant);
 }
@@ -256,8 +257,18 @@ export function GoalList({ navigate, onUnauthenticated }) {
     </li>)}</ul> : null}
   </>;
 }
-// F-16 goal detail page (contract section 6, OP-16.4): read-only summary with the best streak.
-export function GoalDetail({ id, navigate, onUnauthenticated }) {
+// ---- v3.2 goal page (Issue #259, ADR 0114 OQ-3 and OQ-6; AC-16.11) ----
+const KIND_WORD = { COUNT: 'Count', TIME: 'Time' };
+const FLAME = 'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z';
+const CHEVRON = 'm9 18 6-6-6-6';
+// The one line under the streak bar (AC-16.10). To beat a best of 5 from 3 takes 3 more days: 4, 5 (a tie), 6.
+export function streakLine(current, best, todayMet) {
+  if (current === 0) return "Meet today's target to start a streak.";
+  if (current >= best) return todayMet ? 'New best. Keep it going tomorrow.' : `Meet today's target to set a new best of ${daysText(best + 1)}.`;
+  return todayMet ? `${best - current + 1} more days to beat your best.` : `Meet today's target to make it ${daysText(current + 1)}.`;
+}
+const rate = progress => (progress.daysSoFar === 0 ? 0 : Math.round((progress.daysMet * 100) / progress.daysSoFar));
+function useGoal(id, onUnauthenticated) {
   const [goal, setGoal] = useState(null);
   const [message, setMessage] = useState('');
   useEffect(() => {
@@ -266,19 +277,254 @@ export function GoalDetail({ id, navigate, onUnauthenticated }) {
       .catch(error => { if (active) setMessage(error.message); });
     return () => { active = false; };
   }, [id]);
+  return { goal, message };
+}
+function Back({ to, navigate, children }) {
+  return <p><a className="back" href={to} onClick={event => follow(event, navigate, to)}>{children}</a></p>;
+}
+function GoalHead({ goal }) {
+  return <div className="goal-head">
+    <span className="hic lg" aria-hidden="true">{goal.template.name.slice(0, 1).toUpperCase()}</span>
+    <div><h1>{goal.template.name}</h1><p className="sub">{periodDate(goal.startDate)} – {periodDate(goal.endDate)} · {KIND_WORD[goal.template.kind]}</p></div>
+  </div>;
+}
+function SettingRow({ href, label, value, navigate }) {
+  const inner = <><span className="setlabel">{label}</span>{' '}<span className="v">{value}</span>
+    {href ? <svg className="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={CHEVRON} /></svg> : null}</>;
+  return href ? <a className="setrow" href={href} onClick={event => follow(event, navigate, href)}>{inner}</a> : <div className="setrow">{inner}</div>;
+}
+export function GoalDetail({ id, navigate, onUnauthenticated }) {
+  const [goal, setGoal] = useState(null);
+  const [entries, setEntries] = useState(null);
+  const [calendar, setCalendar] = useState(null);
+  const [months, setMonths] = useState({});
+  const [shown, setShown] = useState(5);
+  const [message, setMessage] = useState('');
+  const [draft, setDraft] = useState(null);
+  const [notice, setNotice] = useState(null);
+  const [editing, setEditing] = useState(null);
+  const active = useRef(true);
+  async function load() {
+    try {
+      const [goalBody, entryBody, month] = await Promise.all([
+        api(`/api/goals/${encodeURIComponent(id)}`, {}, onUnauthenticated),
+        api(`/api/goals/${encodeURIComponent(id)}/entries`, {}, onUnauthenticated),
+        api('/api/calendar', {}, onUnauthenticated),
+      ]);
+      if (!active.current) return;
+      setGoal(goalBody.goal); setEntries(entryBody.entries); setCalendar(month); setMonths({ [month.month]: month.days });
+    } catch (error) { if (active.current) setMessage(error.message); }
+  }
+  useEffect(() => { active.current = true; load(); return () => { active.current = false; }; }, [id]);
+  // Any click outside the one-tap button and Undo is the next action: Undo goes, the entry stays (AC-11.17).
+  useEffect(() => {
+    const next = event => { if (!event.target.closest?.('[data-keep-notice]')) setNotice(null); };
+    document.addEventListener('click', next, true);
+    return () => document.removeEventListener('click', next, true);
+  }, []);
+  const groups = entries ? byDay(entries) : [];
+  const visible = groups.slice(0, shown);
+  const needed = [...new Set(visible.map(group => group.date.slice(0, 7)))].filter(month => !months[month]);
+  // The day's target and "met" come from the calendar of the day's month, so each past day is judged by its own target.
+  useEffect(() => {
+    for (const month of needed) {
+      api(`/api/calendar?month=${month}`, {}, onUnauthenticated).then(body => { if (active.current) setMonths(known => ({ ...known, [month]: body.days })); }).catch(() => {});
+    }
+  }, [needed.join(',')]);
+  if (message) return <div className="goal-detail"><Back to="/goals" navigate={navigate}>Goals</Back><p role="alert" className="error">{message}</p></div>;
+  if (!goal || !entries || !calendar) return <div className="goal-detail"><Back to="/goals" navigate={navigate}>Goals</Back><p role="status">Loading…</p></div>;
+  const today = calendar.today;
+  const ended = goal.state === 'ENDED';
+  const template = goal.template;
+  const dayOf = date => months[date.slice(0, 7)]?.find(item => item.date === date)?.goals.find(card => card.goalId === goal.id);
+  const todayCard = dayOf(today);
+  const current = goal.currentStreak;
+  const lit = current !== null && current > 0;
+  const best = goal.bestStreak;
   return <div className="goal-detail">
-    <p><a href="/goals" onClick={event => follow(event, navigate, '/goals')}>Goals</a></p>
-    {message ? <p role="alert" className="error">{message}</p> : null}
-    {goal === null && !message ? <p role="status">Loading…</p> : null}
-    {goal ? <>
-      <h1>{goal.template.name}</h1>
-      <p>Daily target: {amountText(goal.dailyTarget, goal.template)}</p>
-      <p>{goal.startDate} – {goal.endDate}</p>
-      <p>{goal.state === 'ACTIVE' ? 'Active' : 'Ended'}</p>
-      <p>{goal.progress.daysMet} of {goal.progress.daysSoFar} days met</p>
-      {goal.currentStreak !== null ? <p>Current streak: {daysText(goal.currentStreak)}</p> : null}
-      <p>Best streak: {daysText(goal.bestStreak)}</p>
-    </> : null}
+    <Back to="/goals" navigate={navigate}>Goals</Back>
+    <GoalHead goal={goal} />
+    <section className="card raised pad today" aria-label="Today">
+      {ended ? <p>This goal has ended.</p>
+        : todayCard ? <ul className="goal-cards"><GoalCard compact goal={todayCard} date={today} today={today} draft={draft} setDraft={setDraft} whenSaved={then => then()}
+          onSaved={load} onUnauthenticated={onUnauthenticated} notice={notice} setNotice={setNotice} /></ul>
+          : <p>This goal starts on {periodDate(goal.startDate)}.</p>}
+    </section>
+    <section className="card stats" aria-label="Progress">
+      <div className="stat"><span>Days met</span>{' '}<b className="num">{goal.progress.daysMet}</b>{' '}<small>of {goal.progress.daysSoFar}</small></div>
+      <div className="stat"><span>Met rate</span>{' '}<b className="num">{rate(goal.progress)}</b>{' '}<small>%</small></div>
+    </section>
+    <section className="card pad streak-card" aria-label="Streak">
+      <div className="streak-head">
+        <svg className={`flame${lit ? ' on' : ''}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={FLAME} /></svg>
+        <p className="streak-now">{current === null ? null : <><span className="eyebrow">Current streak</span>{' '}<b className="num">{current}</b>{' '}<span>{current === 1 ? 'day' : 'days'}</span></>}</p>
+        <p className="streak-best">Best{' '}<b className="num">{best}</b>{' '}<span>{best === 1 ? 'day' : 'days'}</span></p>
+      </div>
+      {current === null ? null : <>
+        <div className="streak-bar" role="progressbar" aria-label="Current streak compared with best" aria-valuemin={0} aria-valuemax={best} aria-valuenow={current}>
+          <i style={{ width: `${best > 0 ? Math.min(100, (current / best) * 100) : 0}%` }} />
+        </div>
+        <p className="streak-line">{streakLine(current, best, Boolean(todayCard?.met))}</p>
+      </>}
+    </section>
+    <nav className="card settings" aria-label="Settings">
+      <SettingRow href={ended ? null : `/goals/${goal.id}/target`} label="Daily target" value={amountText(goal.dailyTarget, template)} navigate={navigate} />
+      <SettingRow href={`/goals/${goal.id}/reminder`} label="Reminder" value={reminderRow(goal.reminder)} navigate={navigate} />
+    </nav>
+    <section className="card entries-card" aria-labelledby="entries-heading">
+      <div className="entries-head">
+        <h2 id="entries-heading">Entries</h2><span className="sub">Newest first</span>
+        {ended ? null : <a className="button quiet" href={`/goals/${goal.id}/entry`} onClick={event => follow(event, navigate, `/goals/${goal.id}/entry`)}>Add for another day</a>}
+      </div>
+      {groups.length === 0 ? <p>No entries yet</p> : null}
+      {visible.map(group => {
+        const card = dayOf(group.date);
+        const isToday = group.date === today;
+        return <div className="dgroup" key={group.date}>
+          <h3>{fullDate(group.date)}{card && !isToday ? <span className={`chip ${card.met ? 'chip-met' : 'chip-miss'}`}>{card.met ? '✓ met' : '✕ not met'}</span> : null}</h3>
+          <p className="dt">Day total {card ? totalOf(card.total, card.target, template) : amountText(dayTotal(group.entries), template)}</p>
+          <ul>{group.entries.map((entry, index) => <li key={entry.id}>
+            <span className="entry-value">{amountText(entry.value, template)}</span>
+            <button type="button" aria-label={`Edit ${shortDay(group.date)} entry ${index + 1}, ${amountText(entry.value, template)}`} onClick={() => setEditing({ entry, date: group.date })}>Edit</button>
+          </li>)}</ul>
+        </div>;
+      })}
+      {groups.length > shown ? <div className="more"><button type="button" onClick={() => setShown(count => count + 5)}>Show earlier days</button></div> : null}
+    </section>
+    {editing ? <EditEntryDialog goalId={goal.id} goal={{ name: template.name, kind: template.kind, unit: template.unit }} entry={editing.entry} date={editing.date}
+      onUnauthenticated={onUnauthenticated} onClose={() => setEditing(null)} onSaved={load} onDeleted={load} /> : null}
+  </div>;
+}
+// "Add for another day" (AC-08.22, OQ-6): the only form for a day other than today.
+export function GoalEntryPage({ id, navigate, onUnauthenticated }) {
+  const { goal, message: loadMessage } = useGoal(id, onUnauthenticated);
+  const [entryDate, setEntryDate] = useState(() => bangkokToday());
+  const [value, setValue] = useState('');
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  if (loadMessage) return <div className="goal-detail"><Back to="/goals" navigate={navigate}>Goals</Back><p role="alert" className="error">{loadMessage}</p></div>;
+  if (!goal) return <div className="goal-detail"><Back to="/goals" navigate={navigate}>Goals</Back><p role="status">Loading…</p></div>;
+  const template = goal.template;
+  const back = `/goals/${goal.id}`;
+  async function save(event) {
+    event.preventDefault(); if (busy) return;
+    setBusy(true); setMessage('');
+    try {
+      await api(`/api/goals/${goal.id}/entries`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        entryDate, value: value.trim() === '' ? undefined : Number(value),
+      }) }, onUnauthenticated);
+      navigate(back);
+    } catch (error) { setMessage(error.message); setBusy(false); }
+  }
+  const hint = rangeHint(template);
+  return <div className="goal-detail">
+    <Back to={back} navigate={navigate}>{template.name}</Back>
+    <h1 className="title">Add for another day</h1>
+    <div className="card pad"><form className="page-form" onSubmit={save} noValidate>
+      <label htmlFor="entry-day">Day</label>
+      <input id="entry-day" name="entryDate" type="date" min={goal.startDate} max={bangkokToday()} value={entryDate} aria-describedby="entry-day-hint"
+        onChange={event => { setEntryDate(event.target.value); setMessage(''); }} />
+      <p id="entry-day-hint" className="hint">Today or earlier, from {periodDate(goal.startDate)}.</p>
+      <label htmlFor="entry-amount">Amount ({template.unit})</label>
+      <input id="entry-amount" name="value" type="number" step="any" inputMode="decimal" value={value} aria-describedby="entry-amount-hint"
+        aria-invalid={message ? true : undefined} onChange={event => { setValue(event.target.value); setMessage(''); }} />
+      {template.kind === 'TIME' ? <p className="time-hint">{minutesHint(value)}</p> : null}
+      <p id="entry-amount-hint" className="hint">{hint}</p>
+      {message ? <p role="alert" className="error">{message}</p> : null}
+      <div className="form-actions">
+        <button type="submit" disabled={busy}>Save</button>
+        <a className="button secondary" href={back} onClick={event => follow(event, navigate, back)}>Cancel</a>
+      </div>
+    </form></div>
+  </div>;
+}
+// "Daily target" row (AC-14.9, OQ-3): the change on its own page.
+export function GoalTargetPage({ id, navigate, onUnauthenticated }) {
+  const { goal, message: loadMessage } = useGoal(id, onUnauthenticated);
+  const [value, setValue] = useState(null);
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  if (loadMessage) return <div className="goal-detail"><Back to="/goals" navigate={navigate}>Goals</Back><p role="alert" className="error">{loadMessage}</p></div>;
+  if (!goal) return <div className="goal-detail"><Back to="/goals" navigate={navigate}>Goals</Back><p role="status">Loading…</p></div>;
+  const template = goal.template;
+  const back = `/goals/${goal.id}`;
+  const typed = value ?? String(goal.dailyTarget);
+  async function save(event) {
+    event.preventDefault(); if (busy) return;
+    setBusy(true); setMessage('');
+    try {
+      await api(`/api/goals/${goal.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        dailyTarget: typed.trim() === '' ? undefined : Number(typed),
+      }) }, onUnauthenticated);
+      navigate(back);
+    } catch (error) { setMessage(error.message); setBusy(false); }
+  }
+  const time = template.kind === 'TIME';
+  return <div className="goal-detail">
+    <Back to={back} navigate={navigate}>{template.name}</Back>
+    <h1 className="title">Change target</h1>
+    <div className="card pad"><form className="page-form" onSubmit={save} noValidate>
+      <label htmlFor="target-box">Daily target ({template.unit})</label>
+      <input id="target-box" name="dailyTarget" type="number" step="any" inputMode="decimal" autoFocus value={typed} onChange={event => setValue(event.target.value)}
+        aria-invalid={message ? true : undefined}
+        aria-describedby={['target-hint', time && minutesHint(typed) ? 'target-time' : '', 'target-note', message ? 'target-error' : ''].filter(Boolean).join(' ')} />
+      {time ? <p id="target-time" className="time-hint">{minutesHint(typed)}</p> : null}
+      <p id="target-hint" className="hint">{targetHint(template)}</p>
+      <p id="target-note" className="note">The new target applies from today on. Earlier days keep the old target, so their colours do not change.</p>
+      {message ? <p id="target-error" role="alert" className="error">{message}</p> : null}
+      <div className="form-actions">
+        <button type="submit" disabled={busy}>Save</button>
+        <a className="button secondary" href={back} onClick={event => follow(event, navigate, back)}>Cancel</a>
+      </div>
+    </form></div>
+  </div>;
+}
+// "Reminder" row (AC-17.8, OQ-3): On / Off, the time and the weekdays on their own page. The app only stores it (BR-14).
+export function GoalReminderPage({ id, navigate, onUnauthenticated }) {
+  const { goal, message: loadMessage } = useGoal(id, onUnauthenticated);
+  const [draft, setDraft] = useState(null);
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  if (loadMessage) return <div className="goal-detail"><Back to="/goals" navigate={navigate}>Goals</Back><p role="alert" className="error">{loadMessage}</p></div>;
+  if (!goal) return <div className="goal-detail"><Back to="/goals" navigate={navigate}>Goals</Back><p role="status">Loading…</p></div>;
+  const back = `/goals/${goal.id}`;
+  const form = draft || { on: Boolean(goal.reminder), time: goal.reminder?.time || '', weekdays: goal.reminder?.weekdays || [] };
+  const set = change => { setDraft({ ...form, ...change }); setMessage(''); };
+  async function save(event) {
+    event.preventDefault(); if (busy) return;
+    setBusy(true); setMessage('');
+    try {
+      if (form.on) await api(`/api/goals/${goal.id}/reminder`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ time: form.time, weekdays: form.weekdays }) }, onUnauthenticated);
+      else await api(`/api/goals/${goal.id}/reminder`, { method: 'DELETE' }, onUnauthenticated);
+      navigate(back);
+    } catch (error) { setMessage(error.message); setBusy(false); }
+  }
+  // The weekday message describes the Weekdays group; any other message describes the time box.
+  const dayError = message === 'Choose at least one weekday, each only once.';
+  const timeError = Boolean(message) && !dayError;
+  return <div className="goal-detail">
+    <Back to={back} navigate={navigate}>{goal.template.name}</Back>
+    <h1 className="title">Reminder</h1>
+    <div className="card pad"><form className="page-form" onSubmit={save} noValidate>
+      <fieldset className="seg"><legend>Reminder</legend>
+        <label><input type="radio" name="on" value="on" checked={form.on} onChange={() => set({ on: true })} />On</label>
+        <label><input type="radio" name="on" value="off" checked={!form.on} onChange={() => set({ on: false })} />Off</label>
+      </fieldset>
+      <label htmlFor="reminder-time">Time</label>
+      <input id="reminder-time" name="time" type="text" placeholder="HH:MM" autoComplete="off" disabled={!form.on} value={form.time} onChange={event => set({ time: event.target.value })}
+        aria-invalid={timeError ? true : undefined} aria-describedby={timeError ? 'reminder-error' : undefined} />
+      <fieldset className="weekdays" disabled={!form.on} aria-describedby={dayError ? 'reminder-error' : undefined}>
+        <legend>Weekdays</legend>
+        {WEEKDAYS.map(([code, name]) => <label key={code}><input type="checkbox" name="weekdays" value={code} checked={form.weekdays.includes(code)}
+          onChange={event => set({ weekdays: event.target.checked ? [...form.weekdays, code] : form.weekdays.filter(item => item !== code) })} />{name}</label>)}
+      </fieldset>
+      <p className="note">The app stores and shows the reminder. It sends nothing.</p>
+      {message ? <p id="reminder-error" role="alert" className="error">{message}</p> : null}
+      <div className="form-actions">
+        <button type="submit" disabled={busy}>Save</button>
+        <a className="button secondary" href={back} onClick={event => follow(event, navigate, back)}>Cancel</a>
+      </div>
+    </form></div>
   </div>;
 }
 export function GoalForm({ navigate, onUnauthenticated }) {
