@@ -57,8 +57,8 @@ async function goalsPage(page) {
   return page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Water', exact: true }) });
 }
 // v3.2: the goal page of `goal`, and the Edit entry dialog and its Delete question.
-async function goalOf(page, goal) {
-  await login(page);
+async function goalOf(page, goal, signedIn = false) {
+  if (!signedIn) await login(page);
   await page.goto(`/goals/${goal.id}`);
   await expect(page.getByRole('heading', { level: 1, name: goal === w ? 'Water' : 'Sleep', exact: true })).toBeVisible();
   return page.getByRole('region', { name: 'Entries', exact: true });
@@ -146,7 +146,7 @@ test('TC-149: the goal page edits through the dialog, keeps a rejected value, an
   await expect(stat(page, 0)).toHaveText('Days met 0 of 11');
   expect(await values(w, day(-1))).toEqual([4]);
   // A Time entry is edited in hour and minute boxes (ADR 0066).
-  const sleepEntries = await goalOf(page, s);
+  const sleepEntries = await goalOf(page, s, true);
   await editButton(sleepEntries, '45 min').click();
   await expect(dialog.getByLabel('Hours', { exact: true })).toHaveValue('0');
   await expect(dialog.getByLabel('Minutes', { exact: true })).toHaveValue('45');

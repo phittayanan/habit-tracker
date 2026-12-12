@@ -73,8 +73,8 @@ test('TC-197: the goal page has the layers in order, grouped entries, an ended g
   await expect(groups.nth(2)).toContainText('Day total 3 / 8 glasses');
   await expect(groups.nth(0).locator('.entry-value')).toHaveText(['2 glasses']);
   await section(page, 'Entries').getByRole('button', { name: 'Show earlier days', exact: true }).click();
-  await expect(groups).toHaveCount(6);
-  await expect(groups.nth(5).getByRole('heading')).toContainText(fullDate(day(-9)));
+  await expect(groups).toHaveCount(7);
+  await expect(groups.nth(6).getByRole('heading')).toContainText(fullDate(day(-9)));
   await expect(section(page, 'Entries').getByRole('button', { name: 'Show earlier days', exact: true })).toHaveCount(0);
   await expect(section(page, 'Entries').getByRole('link', { name: 'Add for another day', exact: true })).toBeVisible();
   await expect(rowOf(page, 'Daily target')).toBeVisible();
@@ -204,7 +204,7 @@ test('TC-199: the Daily target row opens its own page; save, refuse, cancel, rel
   await rowOf(page, 'Daily target').click();
   await box.fill('0');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(page.getByRole('alert')).toHaveText('Daily target must be above the template minimum.');
+  await expect(page.getByRole('alert')).toHaveText('Daily target must be above 0, at most 99,999,999.99, with at most 2 decimal places.');
   await expect(box).toHaveValue('0');
   await expect(box).toHaveAttribute('aria-invalid', 'true');
   await page.getByRole('link', { name: 'Cancel', exact: true }).click();
