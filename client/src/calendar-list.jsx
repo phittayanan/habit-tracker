@@ -2,6 +2,7 @@
 // It shows the month the calendar shows, from the same GET /api/calendar read (ADR 0072).
 import React, { useId } from 'react';
 import { DAY_STATES } from './day-states.js';
+import { GoalIcon } from './goal-icon.jsx';
 import { formatMinutes } from './time-format.js';
 
 // "Thu 27 Nov"
@@ -26,7 +27,7 @@ function Day({ item }) {
   return <section data-date={item.date} aria-labelledby={id}>
     <h3 id={id}>{`${shortDate(item.date)} · ${state.sign} ${state.short}`}</h3>
     {item.goals.every(goal => goal.entries.length === 0) ? <p>No entries</p>
-      : <ul>{item.goals.map(goal => <li key={goal.goalId}>{goalLine(goal)}</li>)}</ul>}
+      : <ul>{item.goals.map(goal => <li key={goal.goalId}><GoalIcon name={goal.name} />{goalLine(goal)}</li>)}</ul>}
   </section>;
 }
 

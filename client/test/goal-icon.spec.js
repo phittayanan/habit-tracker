@@ -46,6 +46,8 @@ test.beforeEach(async () => {
   const user = await db.user.create({ data: { username: 'participant1', displayName: 'Participant One', role: 'PARTICIPANT', passwordHash } });
   water = await makeGoal(user, manager, 'Water', 'glasses');
   yoga = await makeGoal(user, manager, 'Yoga', 'sessions');
+  // The List shows a day's goals only when the day has an entry.
+  for (const goal of [water, yoga]) await db.entry.create({ data: { goalId: goal.id, entryDate: asDate(today()), value: 1 } });
 });
 test.afterAll(() => db.$disconnect());
 const phone = () => test.info().project.name === '375px';
@@ -60,9 +62,9 @@ async function login(page) {
 async function expectIcons(scope) {
   const icons = scope.locator('.goal-icon');
   await expect(icons).toHaveCount(2);
-  await expect(icons.nth(0).locator('svg')).toHaveAttribute('data-icon', 'glass-water');
-  await expect(icons.nth(1)).toHaveText('Y');
-  await expect(icons.nth(1).locator('svg')).toHaveCount(0);
+  await expect(icons.locator('svg')).toHaveCount(1);
+  await expect(icons.locator('svg')).toHaveAttribute('data-icon', 'glass-water');
+  await expect(icons.filter({ hasText: 'Y' })).toHaveCount(1);
   for (const i of [0, 1]) await expect(icons.nth(i)).toHaveAttribute('aria-hidden', 'true');
 }
 

@@ -4,6 +4,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { api } from './api.js';
 import { daysText, formatMinutes } from './time-format.js';
 import { DAY_STATES, LEGEND, chipText } from './day-states.js';
+import { GoalIcon } from './goal-icon.jsx';
 import { DayList } from './calendar-list.jsx';
 import { DeleteAsk, deleteEntry, editEntry } from './entry-edit.jsx';
 
@@ -318,6 +319,7 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
   const when = date === today ? 'Today' : date;
   const keep = key => element => { if (element) entryButtons.current.set(key, element); else entryButtons.current.delete(key); };
   return <li className="goal-card">
+    <GoalIcon name={goal.name} />
     <h3>{goal.name}</h3>
     <p className="goal-total">{goal.kind === 'TIME' ? `${formatMinutes(total)} / ${formatMinutes(goal.target)}` : `${total} / ${goal.target} ${goal.unit}`}</p>
     {goal.met ? <p className="met">✓ met</p> : null}

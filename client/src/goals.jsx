@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
 import { amountText, daysText, minutesHint } from './time-format.js';
+import { GoalIcon } from './goal-icon.jsx';
 import { DeleteAsk, deleteEntry, editEntry } from './entry-edit.jsx';
 export function bangkokToday(instant = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(instant);
@@ -243,6 +244,7 @@ export function GoalList({ navigate, onUnauthenticated }) {
     {goals === null && !message ? <p role="status">Loading…</p> : null}
     {goals?.length === 0 ? <p>No goals yet</p> : null}
     {goals?.length > 0 ? <ul className="goal-list">{goals.map(goal => <li key={goal.id}>
+      <GoalIcon name={goal.template.name} />
       <h2 id={`goal-${goal.id}-name`}>{goal.template.name}</h2>
       <p>Daily target: {amountText(goal.dailyTarget, goal.template)}</p>
       {goal.state === 'ACTIVE' ? <TargetChange goal={goal} onUnauthenticated={onUnauthenticated} onSaved={load} /> : null}
@@ -271,6 +273,7 @@ export function GoalDetail({ id, navigate, onUnauthenticated }) {
     {message ? <p role="alert" className="error">{message}</p> : null}
     {goal === null && !message ? <p role="status">Loading…</p> : null}
     {goal ? <>
+      <GoalIcon name={goal.template.name} />
       <h1>{goal.template.name}</h1>
       <p>Daily target: {amountText(goal.dailyTarget, goal.template)}</p>
       <p>{goal.startDate} – {goal.endDate}</p>
