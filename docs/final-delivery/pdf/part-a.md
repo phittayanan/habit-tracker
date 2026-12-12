@@ -38,7 +38,7 @@ Every screen of F-01 to F-17 also has the calm visual style of #233 (PR #237, AD
 
 ## A.2 Major journeys across the three sprints {#a-2}
 
-One journey on the deployed `v3.1` crosses all three sprints: a Manager's template (Sprint 1), a Participant's goal and entries with progress (Sprint 1), the calendar and its refusal message (Sprint 2) and the streak (Sprint 3). Each step started from the data the step before left. Role: Manager for J-1, Participant `participant1` for the rest. Tested version: `v3.1`, `build 1a49afc`. In the tables of A.2 to A.6, "(part)" marks an AC that the check shows only in part; its other conditions are checked by the automated suites (C.1, page {{page:c-1}}).
+One journey on the deployed `v3.1` crosses all three sprints: a Manager's template (Sprint 1), a Participant's goal and entries with progress (Sprint 1), the calendar and its refusal message (Sprint 2) and the streak (Sprint 3). Each step started from the data the step before left. Role: Manager `manager1` for J-1, Participant `participant1` for the rest. Tested version: `v3.1`, `build 1a49afc`. In the tables of A.2 to A.6, "(part)" marks an AC that the check shows only in part; its other conditions are checked by the automated suites (C.1, page {{page:c-1}}).
 
 | Check | Feature and AC | Steps | Expected | Actual |
 |---|---|---|---|---|
@@ -58,7 +58,7 @@ One journey on the deployed `v3.1` crosses all three sprints: a Manager's templa
 
 ![Figure A-3. F16-4, release `v3.1`. Role Participant (`participant1`). Steps: open the calendar on today, Saturday 12 December. Expected: today's card shows the current streak. Actual: `PD-v31 Count` "8 / 8 reps", "met", "Current streak: 1 day"; the day shows ½ (some goals met) because the other two goals of the day have no entries yet.](img/a2-calendar-f16-4.png)
 
-The three captures were taken by projectnewy on the deployed `v3.1` on 12 December 2026 and shared on PR #246.
+The three captures were taken by projectnewy on the deployed `v3.1` on 12 December 2026 and shared on PR #246. Each capture shows the result; the account names (`manager1`, `participant1`), the start and the steps in the captions are from the `v3.1` release record, section 4.
 
 ## A.3 Persistence: saved data retrieved {#a-3}
 

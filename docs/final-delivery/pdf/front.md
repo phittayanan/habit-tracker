@@ -57,13 +57,13 @@ One row per rubric part (FD §1). Page numbers refer to this PDF. Each "IDs cove
 
 | Part | Points | Pages | IDs covered | Status | Main sources |
 |---|---|---|---|---|---|
-| A. Final working product | 35 | {{pages:part-a}} | F-01 to F-17 with their status on `v3.1` (A.1); checks J-1 to J-7, R-10, F16-1 to F16-4, OBS-1, UX-09, M-375 on the deployed `v3.1` with their AC IDs (A.2 to A.6) | Done, except the figures of A.2 (to fill) | `docs/features.md`; release record of the submitted tag |
+| A. Final working product | 35 | {{pages:part-a}} | F-01 to F-17 with their status on `v3.1` (A.1); checks J-1 to J-7, R-10, F16-1 to F16-4, OBS-1, UX-09, M-375 on the deployed `v3.1` with their AC IDs (A.2 to A.6) | Done | `docs/features.md`; release record of the submitted tag |
 | B. Engineering process and team evidence | 15 | {{pages:part-b}} | Tags `v1.0` to `v3.1` (B.1); F-01 to F-17 builds with their Issues and PRs (B.2); TDD rows for F-01 to F-17, template kind, Lab 7 and fixes #211, #213, #225, #226, #247 (B.4); chains #42 → PR #43 and #153 → PR #176 (B.5); contribution table and AI use (B.6, B.7) | Done | git tags and release PRs; PR reviews; `docs/ai-use.md` and `docs/ai-use/` |
 | C. Final requirements and verification traceability | 20 | {{pages:part-c}} | BR-01 to BR-15, FR-01 to FR-23 (C.1); NFR-01 to NFR-09 (C.2); F-01 to F-17; TC-01 to TC-184, of which 29 numbers are unused (C.3); approved changes ADR 0110 to ADR 0113 and open items (C.3) | Done | `docs/traceability.md`; Appendices A to E |
-| D. Final QA and Product Definition of Done | 20 | {{pages:part-d}} | To fill: final test and CI runs; UAT-01 to UAT-04 re-test (Issue #234); defect and debt IDs; DoD items | To fill | CI runs on the submitted tag; `docs/labs/lab-06/`; deploy run |
+| D. Final QA and Product Definition of Done | 20 | {{pages:part-d}} | Final build, test and CI runs on `v3.1` (D.1 to D.3); integration checks and team QA (D.4); UAT-01 to UAT-04 re-run on `v3.1` (D.5, Issue #234); defect register and CR-16 to CR-18 (D.6); deployment and durable data (D.7, D.8); setup (D.9); Definition of Done items 1 to 8 (D.10); known defects, limitations and debt (D.11) | Done | CI runs on the submitted tag; `docs/labs/lab-06/`; deploy run |
 | E. Demonstration video | 10 | {{pages:part-e}} | To fill: video title, link, release, timestamps | To fill | YouTube |
 | Total | 100 | | | | |
-| Appendices | | {{pages:appendix}} | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADR 0001 to ADR 0113, long logs (App. A to G) | A to F done; G to fill | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
+| Appendices | | {{pages:appendix}} | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADR 0001 to ADR 0115, long logs (App. A to G) | A to F done; G to fill | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
 
 ### Criteria and their sections {#criteria}
 
