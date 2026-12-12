@@ -2,14 +2,36 @@
 
 <!-- FD §1 (10 points), §3.5, §4.1 Part E. The video is submitted separately as a YouTube link. -->
 
-To fill: one summary line: the video shows the deployed `v3.0` with both students presenting together. Source: the final video. Fill: after the video, `from v3.0`.
+The video shows the deployed `v3.1` with both students on camera; the product parts are screen recordings of the running app, not slides.
 
 ## E.1 Video, access and assessed release {#e-1}
 
-> To fill: video title, YouTube link with viewing allowed for anyone with the link, length, recording date, and the assessed release (tag, commit and build label shown on screen). Source: YouTube; the `v3.0` release record. Fill: after the video, `from v3.0`.
-
-Open point for the students: the handout gives two lengths, "at most 10 minutes" (FD §2) and "Maximum 4 minutes" (FD §3.5). GWS §9 also says 10 minutes; `docs/assignment.md` tracks this as O-3. Ask the instructor before recording.
+| Item | Value |
+|---|---|
+| Link | [youtu.be/g6_BWDIyR7E](https://youtu.be/g6_BWDIyR7E) (https://youtu.be/g6_BWDIyR7E) |
+| Access | Unlisted: anyone with the link can view |
+| Title | Habit Tracker v3.1 (build 1a49afc) - CPE 334 EN-010-P8 Final Delivery demo |
+| Length | 3:41, within both limits of the handout (10 minutes, FD §2; 4 minutes, FD §3.5) |
+| Recorded | 2026-12-12 |
+| Assessed release | tag `v3.1`, commit `1a49afc`, build label `1a49afc` on screen |
 
 ## E.2 Timestamp index {#e-2}
 
-> To fill: one row per segment with start time: introduction (team, theme, final version), product demonstration (major journeys, a persisted result, a business rule and a rejected or failed case, on the running product, not slides), closing (completion and known limitations; the list is in D.11, page {{page:d-11}}). Source: the final video. Fill: after the video, `from v3.0`.
+The same chapters are in the video description.
+
+| Start | What is shown |
+|---|---|
+| 0:00 | Introduction and deployed version (`v3.1`, build `1a49afc`) |
+| 0:15 | Manager: log in; a wrong password is rejected |
+| 0:29 | Manager: create and edit the template "push up" |
+| 0:52 | Business rule: a template in use cannot be edited |
+| 1:06 | Participant: calendar and day symbols |
+| 1:32 | Participant: create a goal |
+| 1:49 | Check-in and progress |
+| 1:59 | Rejected case: a check-in over the daily maximum |
+| 2:16 | Goals page: add, edit and delete entries |
+| 2:48 | Reminder and new daily target |
+| 3:06 | Persistence: log out and in, the data is still there |
+| 3:21 | Closing: known limitation (reminders are not sent) and thanks |
+
+Known limitations beyond the one named in the closing are in D.11, page {{page:d-11}}.
