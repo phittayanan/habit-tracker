@@ -126,7 +126,7 @@ The maps from requirement to test, the planned tests, the coverage notes and eve
 
 ## Appendix F. Decision records {#app-f}
 
-All 112 decision records, `0001` to `0113`; number `0096` is not used (two ADRs were renumbered before merging, ADR 0098). Each file is `docs/adr/NNNN-short-name.md` with its status, the decision and the options weighed. Source: `docs/adr/`, read 2026-12-12.
+All 113 decision records, `0001` to `0115`; numbers `0096` and `0114` are not used (two ADRs were renumbered before merging, ADR 0098; `0114` was the `v3.2` spec in PR 257, closed without merging, ADR 0115). Each file is `docs/adr/NNNN-short-name.md` with its status, the decision and the options weighed. Source: `docs/adr/`, read 2026-12-12.
 
 | ADR | Title |
 |---|---|
@@ -242,6 +242,7 @@ All 112 decision records, `0001` to `0113`; number `0096` is not used (two ADRs 
 | 0111 | The desktop panel does not show a day outside the shown month |
 | 0112 | Calm visual style for all screens |
 | 0113 | Button roles and no broken words in tables |
+| 0115 | v3.2 is cancelled; v3.1 stays the submitted release |
 
 ## Appendix G. Long logs and records {#app-g}
 
