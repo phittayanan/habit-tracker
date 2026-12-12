@@ -190,7 +190,7 @@ No blocker is open. Usability points that are not requirement failures are liste
 | Smoke test | passed: health, readiness, build label `1a49afc` |
 | Database backup before | on-demand `before-v3.1-release`, 00:46:16, taken by projectnewy |
 
-**Post-deployment checks** on <https://habit-tracker-rfi4eg2u4q-as.a.run.app> (`build 1a49afc`), about 03:39, synthetic data. projectnewy typed every password; the script drove the browser. All 15 passed.
+**Post-deployment checks** on <https://habit-tracker-643777156336.asia-southeast1.run.app>, the address the run used (the same Cloud Run service as the deployed URL on the front page, <https://habit-tracker-rfi4eg2u4q-as.a.run.app>; the video uses this address too), `build 1a49afc`, about 03:39, synthetic data. projectnewy typed every password; the script drove the browser. All 15 passed.
 
 | Group | Checks | Result |
 |---|---|---|
