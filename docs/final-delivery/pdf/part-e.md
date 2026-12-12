@@ -19,19 +19,19 @@ The video shows the deployed `v3.1` with both students on camera; the product pa
 
 The same chapters are in the video description.
 
-| Start | What is shown |
-|---|---|
-| 0:00 | Introduction and deployed version (`v3.1`, build `1a49afc`) |
-| 0:15 | Manager: log in; a wrong password is rejected |
-| 0:29 | Manager: create and edit the template "push up" |
-| 0:52 | Business rule: a template in use cannot be edited |
-| 1:06 | Participant: calendar and day symbols |
-| 1:32 | Participant: create a goal |
-| 1:49 | Check-in and progress |
-| 1:59 | Rejected case: a check-in over the daily maximum |
-| 2:16 | Goals page: add, edit and delete entries |
-| 2:48 | Reminder and new daily target |
-| 3:06 | Persistence: log out and in, the data is still there |
-| 3:21 | Closing: known limitation (reminders are not sent) and thanks |
+| Start | Presenter | What is shown |
+|---|---|---|
+| 0:00 | Both | Introduction and deployed version (`v3.1`, build `1a49afc`) |
+| 0:15 | phittayanan | Manager: log in; a wrong password is rejected |
+| 0:29 | phittayanan | Manager: create and edit the template "push up" |
+| 0:52 | phittayanan | Business rule: a template in use cannot be edited |
+| 1:06 | projectnewy | Participant: calendar and day symbols |
+| 1:32 | projectnewy | Participant: create a goal |
+| 1:49 | projectnewy | Check-in and progress |
+| 1:59 | projectnewy | Rejected case: a check-in over the daily maximum |
+| 2:16 | projectnewy | Goals page: add, edit and delete entries |
+| 2:48 | projectnewy | Reminder and new daily target |
+| 3:06 | phittayanan | Persistence: log out and in, the data is still there |
+| 3:21 | Both | Closing: known limitation (reminders are not sent) and thanks |
 
 Known limitations beyond the one named in the closing are in D.11, page {{page:d-11}}.
