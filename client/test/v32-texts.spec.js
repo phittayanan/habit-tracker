@@ -119,8 +119,14 @@ test('TC-193: every date is in words: panel heading, List days, entry buttons, g
   // The day box or panel.
   let box = await openDay(page, day(-1));
   await expect(box.getByRole('button', { name: `Edit 8 glasses on ${shortDate(day(-1))}`, exact: true })).toBeVisible();
-  await expect(box.getByRole('button', { name: `Delete 8 glasses on ${shortDate(day(-1))}`, exact: true })).toBeVisible();
   expect(await text() + await names()).not.toMatch(ISO);
+  // Delete is inside the Edit entry dialog since #259 (AC-13.8): its title and question hold no ISO date either.
+  await box.getByRole('button', { name: `Edit 8 glasses on ${shortDate(day(-1))}`, exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Edit entry', exact: true });
+  await dialog.getByRole('button', { name: 'Delete entry', exact: true }).click();
+  expect(await page.locator('[role="dialog"], [role="alertdialog"]').allInnerTexts()).not.toEqual(expect.arrayContaining([expect.stringMatching(ISO)]));
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Keep entry', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
   if (phone()) await box.getByRole('button', { name: 'Close', exact: true }).click();
   // The List.
   await page.getByRole('group', { name: 'View', exact: true }).getByRole('button', { name: 'List', exact: true }).click();
@@ -133,7 +139,8 @@ test('TC-193: every date is in words: panel heading, List days, entry buttons, g
   await expect(page.getByText(`${shortDate(day(-1))}: 8 glasses`, { exact: true }).first()).toBeVisible();
   expect(await text() + await names()).not.toMatch(ISO);
   await page.goto(`/goals/${water.id}`);
-  await expect(page.getByText(`${period(day(-30))} – ${period(day(30))}`, { exact: true })).toBeVisible();
+  // The goal page's sub-line since #259: "<period> · Count".
+  await expect(page.locator('.goal-head .sub')).toHaveText(`${period(day(-30))} – ${period(day(30))} · Count`);
   expect(await text() + await names()).not.toMatch(ISO);
 });
 
