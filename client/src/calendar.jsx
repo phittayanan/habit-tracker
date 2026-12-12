@@ -2,8 +2,8 @@
 // The day colour, sign and legend (F-12) and the Calendar / List switch (F-15) are from Issue #156.
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { api } from './api.js';
-import { daysText, formatMinutes } from './time-format.js';
-import { DAY_STATES, LEGEND, chipText } from './day-states.js';
+import { daysText, formatMinutes, longDate, nextStepText, shortDate } from './time-format.js';
+import { DAY_STATES, LEGEND, chipText, metText } from './day-states.js';
 import { GoalIcon } from './goal-icon.jsx';
 import { DayList } from './calendar-list.jsx';
 import { DeleteAsk, deleteEntry, editEntry } from './entry-edit.jsx';
@@ -11,7 +11,6 @@ import { DeleteAsk, deleteEntry, editEntry } from './entry-edit.jsx';
 const asDate = text => new Date(`${text}T00:00:00Z`);
 const format = (text, options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options }).format(asDate(text));
 const dayLabel = text => format(text, { day: 'numeric', month: 'long' });
-const dayHeading = text => format(text, { weekday: 'short', day: 'numeric', month: 'long' }).replace(',', '');
 const monthTitle = month => format(`${month}-01`, { month: 'long', year: 'numeric' });
 const shiftMonth = (month, by) => {
   const [year, number] = month.split('-').map(Number);
@@ -186,10 +185,12 @@ export function CalendarPage({ navigate, onUnauthenticated }) {
         <thead><tr>{WEEKDAYS.map(name => <th key={name} scope="col">{name}</th>)}</tr></thead>
         <tbody>{weeks.map((week, i) => <tr key={i}>{week.map((item, j) => <td key={j}>{item ? (() => {
           const future = item.date > shown.today;
-          const state = DAY_STATES[item.state];
+          const now = item.date === shown.today;
+          // Today is neutral while the day runs (AC-12.6, OQ-5): the API keeps its live state, the screen does not show it.
+          const state = now ? null : DAY_STATES[item.state];
           return <button type="button" className={`day${state ? ` state-${item.state}` : ''}${chosen?.date === item.date && showBox ? ' chosen' : ''}`}
             ref={element => { if (element) dayButtons.current.set(item.date, element); else dayButtons.current.delete(item.date); }}
-            aria-label={future ? `${dayLabel(item.date)}, future` : state ? `${dayLabel(item.date)}, ${state.words}` : dayLabel(item.date)}
+            aria-label={future ? `${dayLabel(item.date)}, future` : now && item.goals.length > 0 ? `${dayLabel(item.date)}, today, ${metText(item.goals)}` : state ? `${dayLabel(item.date)}, ${state.words}` : dayLabel(item.date)}
             aria-current={item.date === shown.today ? 'date' : undefined}
             disabled={future} onClick={() => chooseDay(item)}><span>{Number(item.date.slice(8))}</span>
             {state ? <span className="day-sign">{state.sign}</span> : null}</button>;
@@ -225,9 +226,11 @@ function DayBox({ item, today, desktop, draft, setDraft, whenSaved, onClose, onS
   const close = useRef(null);
   useEffect(() => { if (!desktop) close.current?.focus(); }, [desktop]);
   const content = <>
-    <h2 id={id}>{dayHeading(item.date)}</h2>
+    <h2 id={id}>{longDate(item.date)}</h2>
     {item.date === today ? <p className="today-note">Today</p> : null}
-    {DAY_STATES[item.state] ? <p className={`state-chip state-${item.state}`}>{chipText(item.state)}</p> : null}
+    {/* Today has no colour or sign until the day ends; every day with goals shows "x of y met" (AC-11.18, AC-12.6). */}
+    {item.date !== today && DAY_STATES[item.state] ? <p className={`state-chip state-${item.state}`}>{chipText(item.state)}</p> : null}
+    {item.goals.length > 0 ? <p className="met-count">{metText(item.goals)}</p> : null}
     {item.goals.length === 0 ? <p>No goals on this day.</p> : <ul className="goal-cards">{item.goals.map(goal =>
       <GoalCard key={goal.goalId} goal={goal} date={item.date} today={today} draft={draft?.goalId === goal.goalId ? draft : null}
         setDraft={setDraft} whenSaved={whenSaved} onSaved={onSaved} onUnauthenticated={onUnauthenticated} setSaving={setSaving} notice={notice} setNotice={setNotice} />)}</ul>}
@@ -351,7 +354,7 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
     <GoalIcon name={goal.name} />
     <h3>{goal.name}</h3>
     <p className="goal-total">{goal.kind === 'TIME' ? `${formatMinutes(total)} / ${formatMinutes(goal.target)}` : `${total} / ${goal.target} ${goal.unit}`}</p>
-    {goal.met ? <p className="met">✓ met</p> : null}
+    <p className={goal.met ? 'next met' : 'next'}>{nextStepText(goal, date === today ? 'today' : 'that day')}</p>
     {goal.currentStreak !== undefined ? <p>Current streak: {daysText(goal.currentStreak)}</p> : null}
     {/* A ring, full at the target (ADR 0112); the progressbar values are those of the former bar. */}
     <div className="progress-ring" role="progressbar" aria-label={`${goal.name} progress`} aria-valuemin={0} aria-valuemax={goal.target}
@@ -363,7 +366,7 @@ function GoalCard({ goal, date, today, draft, setDraft, whenSaved, onSaved, onUn
       <span aria-hidden="true">{Math.floor(pct)}%</span>
     </div>
     {goal.entries.length > 0 ? <ul className="entries" aria-label={`${goal.name} entries`}>{goal.entries.map(entry => {
-      const what = `${withUnit(entry.value, goal)} on ${date}`;
+      const what = `${withUnit(entry.value, goal)} on ${shortDate(date)}`;
       return <li key={entry.id} className="entry-row">
         <span className="entry-value">{amount(entry.value, goal)}</span>
         {editing?.entryId === entry.id ? <EditEntry goal={goal} draft={editing} setDraft={setDraft} busy={busy} save={saveEdit} fail={text => say(text, entry.id)}

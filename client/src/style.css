@@ -39,6 +39,11 @@ a { color: var(--green); }
 .login button { width: 100%; background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
 .login button:hover { background: var(--accent-strong); }
 .login button:disabled { background: #ece8df; color: #4a463f; }
+/* AC-01.11: the Show / Hide button sits inside the right end of the password box. */
+.login .password-field { position: relative; }
+.login .password-field input { padding-right: 76px; }
+.login button.show-password { position: absolute; right: 2px; bottom: 16px; width: auto; min-height: 44px; padding: 0 14px; background: transparent; border-color: transparent; color: var(--green); font-weight: 700; }
+.login button.show-password:hover { background: transparent; text-decoration: underline; }
 .error { border: 1px solid #c9877b; background: #fde8e4; color: #6e1f12; border-radius: 12px; padding: 12px; margin: 0 0 20px; font-weight: 600; overflow-wrap: anywhere; }
 .loading { font-size: 14px; margin-top: 12px; min-height: 24px; }
 .topbar { display: flex; gap: 24px; align-items: center; padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
@@ -154,6 +159,10 @@ button.day:disabled { cursor: default; background: transparent; color: #8f887b; 
 .goal-total { font-size: 17px; font-weight: 700; }
 .goal-card p { margin: 0 0 6px; }
 .met { font-weight: 700; color: var(--green); }
+/* AC-11.18: the next-step line under the total, and "x of y met" in the day header (today has no chip, AC-12.6). */
+.goal-card p.next { color: var(--muted); }
+.goal-card p.next.met { color: var(--green); }
+.met-count { display: inline-block; margin: 0 0 8px; padding: 3px 12px; border-radius: 999px; background: #ece8df; color: #4a463f; font-weight: 700; font-size: 14px; }
 /* Progress ring on the calendar goal card (ADR 0112). */
 .goal-card > .progress-ring { grid-column: 2; grid-row: 1 / span 3; align-self: start; position: relative; width: 64px; height: 64px; }
 .progress-ring svg { width: 64px; height: 64px; transform: rotate(-90deg); }

@@ -16,6 +16,8 @@ export function App({ extraPage }) {
   const [busy, setBusy] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  // AC-01.11: the password box shows its text while this is true.
+  const [showPassword, setShowPassword] = useState(false);
   const pending = useRef(false);
 
   function navigate(next, replace = false) {
@@ -81,7 +83,10 @@ export function App({ extraPage }) {
       <h1>Log in</h1>
       {message && <p role="alert" className="error">{message}</p>}
       <label>Username<input name="username" autoComplete="username" value={username} onChange={event => setUsername(event.target.value)} /></label>
-      <label>Password<input name="password" type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} /></label>
+      <div className="password-field">
+        <label>Password<input id="login-password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} /></label>
+        <button type="button" className="show-password" aria-pressed={showPassword} aria-controls="login-password" onClick={() => setShowPassword(value => !value)}>{showPassword ? 'Hide' : 'Show'}</button>
+      </div>
       <button type="submit" disabled={busy}>Log in</button>
       <div className="loading" role="status">{busy ? 'Logging in…' : ''}</div>
       <p className="build">build {build}</p>

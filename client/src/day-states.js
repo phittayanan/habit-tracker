@@ -10,3 +10,5 @@ export const chipText = state => {
   const { sign, words } = DAY_STATES[state];
   return `${sign} ${words[0].toUpperCase()}${words.slice(1)}`;
 };
+// "1 of 2 met": the goals met out of the goals counted on a day (AC-11.18); today shows this instead of a colour (AC-12.6).
+export const metText = goals => `${goals.filter(goal => goal.met).length} of ${goals.length} met`;

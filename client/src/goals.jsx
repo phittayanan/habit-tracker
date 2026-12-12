@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
-import { amountText, daysText, minutesHint } from './time-format.js';
+import { amountText, daysText, minutesHint, periodDate, shortDate } from './time-format.js';
 import { GoalIcon } from './goal-icon.jsx';
 import { DeleteAsk, deleteEntry, editEntry } from './entry-edit.jsx';
 export function bangkokToday(instant = new Date()) {
@@ -82,7 +82,7 @@ function EntryRow({ goal, entry, onUnauthenticated, onEdited, onDeleted }) {
   const refocus = useRef(null);
   useEffect(() => { if (editing) inputRef.current?.focus(); }, [editing]);
   useEffect(() => { if (refocus.current) { refocus.current.current?.focus(); refocus.current = null; } });
-  const what = `${amountText(entry.value, goal.template)} on ${entry.entryDate}`;
+  const what = `${amountText(entry.value, goal.template)} on ${shortDate(entry.entryDate)}`;
   const inputId = `entry-${entry.id}-value`;
   function stop(focus = editRef) { setEditing(false); setMessage(''); refocus.current = focus; }
   async function save(event) {
@@ -105,7 +105,7 @@ function EntryRow({ goal, entry, onUnauthenticated, onEdited, onDeleted }) {
     } catch (error) { setAsking(false); setMessage(error.message); refocus.current = deleteRef; setBusy(false); }
   }
   return <li className="entry-row">
-    <span className="entry-text">{entry.entryDate}: {amountText(entry.value, goal.template)}</span>
+    <span className="entry-text">{shortDate(entry.entryDate)}: {amountText(entry.value, goal.template)}</span>
     {editing ? <form className="entry-edit" onSubmit={save} noValidate>
       <label htmlFor={inputId}>New value ({goal.template.unit})</label>
       <input id={inputId} ref={inputRef} type="number" step="any" inputMode="decimal" value={value} onChange={event => { setValue(event.target.value); setMessage(''); }}
@@ -155,7 +155,7 @@ function TargetChange({ goal, onUnauthenticated, onSaved }) {
       <label htmlFor={inputId}>New daily target ({goal.template.unit})</label>
       <input id={inputId} ref={inputRef} name="dailyTarget" type="number" step="any" inputMode="decimal" value={value} onChange={event => setValue(event.target.value)} aria-invalid={message ? true : undefined} aria-describedby={[goal.template.kind === 'TIME' && minutesHint(value) ? `${inputId}-hint` : '', `${inputId}-note`, message ? `${inputId}-error` : ''].filter(Boolean).join(' ')} />
       {goal.template.kind === 'TIME' ? <p id={`${inputId}-hint`} className="time-hint">{minutesHint(value)}</p> : null}
-      <p id={`${inputId}-note`}>{notStarted ? `Applies from ${goal.startDate}.` : 'Applies from today. Earlier days keep their target.'}</p>
+      <p id={`${inputId}-note`}>{notStarted ? `Applies from ${periodDate(goal.startDate)}.` : 'Applies from today. Earlier days keep their target.'}</p>
       <div className="form-actions">
         <button type="submit" disabled={busy}>Save</button>
         <button type="button" onClick={close}>Cancel</button>
@@ -248,7 +248,7 @@ export function GoalList({ navigate, onUnauthenticated }) {
       <h2 id={`goal-${goal.id}-name`}>{goal.template.name}</h2>
       <p>Daily target: {amountText(goal.dailyTarget, goal.template)}</p>
       {goal.state === 'ACTIVE' ? <TargetChange goal={goal} onUnauthenticated={onUnauthenticated} onSaved={load} /> : null}
-      <p>{goal.startDate} – {goal.endDate}</p>
+      <p>{periodDate(goal.startDate)} – {periodDate(goal.endDate)}</p>
       <p>{goal.state === 'ACTIVE' ? 'Active' : 'Ended'}</p>
       <p>{goal.progress.daysMet} of {goal.progress.daysSoFar} days met</p>
       {goal.currentStreak !== null ? <p>Current streak: {daysText(goal.currentStreak)}</p> : null}
@@ -276,7 +276,7 @@ export function GoalDetail({ id, navigate, onUnauthenticated }) {
       <GoalIcon name={goal.template.name} />
       <h1>{goal.template.name}</h1>
       <p>Daily target: {amountText(goal.dailyTarget, goal.template)}</p>
-      <p>{goal.startDate} – {goal.endDate}</p>
+      <p>{periodDate(goal.startDate)} – {periodDate(goal.endDate)}</p>
       <p>{goal.state === 'ACTIVE' ? 'Active' : 'Ended'}</p>
       <p>{goal.progress.daysMet} of {goal.progress.daysSoFar} days met</p>
       {goal.currentStreak !== null ? <p>Current streak: {daysText(goal.currentStreak)}</p> : null}
