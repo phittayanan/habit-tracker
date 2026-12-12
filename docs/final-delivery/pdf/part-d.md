@@ -2,7 +2,7 @@
 
 <!-- FD §1 (20 points), §3.4, §4.1 Part D, §4.2 "Tests and history" and "Reproduction and safe access". -->
 
-On the submitted release `v3.1` (`1a49afc`): server tests 168 of 168 and browser tests 148 passed, 12 skipped; the four independent UAT cases passed; no defect Issue and no blocker is open. Definition of Done: 6 of 8 items met and 2 met in part (D.10, page {{page:d-10}}).
+On the submitted release `v3.1` (`1a49afc`): server tests 168 of 168 and browser tests 148 passed, 12 skipped; the four independent UAT cases passed; no defect Issue and no blocker is open. Definition of Done: 7 of 8 items met and 1 met in part (D.10, page {{page:d-10}}).
 
 ## D.1 Final build and test run {#d-1}
 
@@ -263,12 +263,12 @@ The `v3.1` release (tag on `1a49afc`) changed no setup file since `v3.0`: nothin
 
 ## D.10 Product Definition of Done review {#d-10}
 
-Six of the eight Definition of Done items are met on `v3.1`; two are met in part (item 2: the coverage check TC-51; item 8: the human-check cells of the AI-use files). The items restate the Product Definition of Done of Sprint 1 (`docs/sprints/sprint-1/README.md`, "Product Definition of Done") and add independent acceptance and deployment, as FD §3.4 asks. Each row names the page of its evidence.
+Seven of the eight Definition of Done items are met on `v3.1`; one is met in part (item 8: the human-check cells of the AI-use files). The items restate the Product Definition of Done of Sprint 1 (`docs/sprints/sprint-1/README.md`, "Product Definition of Done") and add independent acceptance and deployment, as FD §3.4 asks. Each row names the page of its evidence.
 
 | # | DoD item | Verdict | Evidence |
 |---|---|---|---|
 | 1 | The required behaviour is implemented on `main` | **Met** | `v3.1` is `main` at `1a49afc`; the features F-01 to F-17 are in the completion table, A.1, page {{page:a-1}}; approved changes and work not complete, C.3, page {{page:c-3}}; 15 checks on the deployed app, D.7, page {{page:d-7}} |
-| 2 | The planned verification was executed | **Met in part**: the automated tests are met; TC-51 (NFR-08 coverage) was last run on `v2.1` and `docs/traceability.md` still marks it Open, its run on `v3.1` is to be recorded by PR #246 (not merged when this was written); the independent UAT is item 5 and passed | server 168 of 168 and browser 148 passed, 12 skipped, on the final commit, D.1, page {{page:d-1}}; CI runs, D.2, page {{page:d-2}}; results matrix, C.1, page {{page:c-1}} |
+| 2 | The planned verification was executed | **Met**: the automated tests passed and TC-51 (NFR-08 coverage) was run on `v3.1`, locally and not in CI: rule files 90.69% of lines with unit tests alone (C.2, page {{page:c-2}}); the independent UAT is item 5 and passed | server 168 of 168 and browser 148 passed, 12 skipped, on the final commit, D.1, page {{page:d-1}}; CI runs, D.2, page {{page:d-2}}; results matrix, C.1, page {{page:c-1}} |
 | 3 | The tests are meaningful and pass | **Met** | no failed test and no required test disabled; the 12 skipped are width conditions that run at the other width, D.1; two test excerpts, D.3, page {{page:d-3}}; red before green, B.4, page {{page:b-4}} |
 | 4 | Review and integration are complete | **Met** | each change has its Issue, branch and a PR reviewed by the other student; the release PR #241 was approved by projectnewy on `ca7ccb4` and again on the final head `1151a6b`, and `main` is tagged `v3.1`; release and history table, B.1, page {{page:b-1}}; Issue and PR chains, B.2 and B.5, pages {{page:b-2}} and {{page:b-5}} |
 | 5 | Independent acceptance | **Met** | UAT-01 to UAT-04 passed on `v3.1`, run by a tester of another group with an AI agent driving the browser; D.5, page {{page:d-5}}, with its limits |
@@ -295,7 +295,7 @@ No defect Issue and no blocker is open on `v3.1`. This is the one list of limita
 | The independent UAT was one tester, on one machine, with an AI agent driving the browser; no private window was used | it shows that the four journeys work, not how easy a person finds them | a run by hand by a second tester, if there is time |
 | The daily-target message of the goal form does not say the template maximum (team QA, QA-19) | the person looks up the range elsewhere | show the maximum in the message after the final delivery |
 | A template or a goal cannot be deleted in the app | the test templates and goals made by the checks stay in the demo accounts (for example `PD-v30 Count`, `PD-v31 Count`) | say so in the demo; remove them only by a tested SQL run by a human (ADR 0059) |
-| NFR-08 asks for a coverage report from CI and CI produces none; TC-51 is a local run, last on `v2.1` (Open in `docs/traceability.md`) | an unmet requirement: the 80% line-coverage target of the rule code has no CI number | add the CI report and re-run TC-51 on `v3.1` (PR #246 records the re-run); not done before the final delivery |
+| NFR-08 asks for a coverage report from CI and CI produces none; TC-51 is a local run, on `v3.1` (C.2, page {{page:c-2}}) | the 80% line-coverage target of the rule code is met in that run, but no CI number shows it | add the report to CI; not done before the final delivery |
 | Failed-login limiting is excluded (OP-01.11) | repeated password guesses are not slowed down | not planned for this course project |
 
 **Not checked on the deployed app:** keyboard-only use; the reminder on `v3.1` (checked on `v2.1`); concurrent requests; a restart of the service or of the database; a restore from the backup; some cross-account API requests; the Manager's template list of Issue #247 (checked in CI and in a screen review, not by the deployed script).
@@ -310,4 +310,4 @@ No defect Issue and no blocker is open on `v3.1`. This is the one list of limita
 
 **Open defects:** none as a GitHub Issue (D.6, page {{page:d-6}}). The Deliverable 2 register names three items without an Issue: CR-16, CR-17 and CR-18, with their state, in D.6.
 
-**Blockers:** none. Work not yet done when this PDF was written, and not a blocker of the product: the demonstration video (Part E) and the entries behind "N entries ›" of Issue #236 (undecided).
+**Blockers:** none. Work not yet done when this PDF was written, and not a blocker of the product: the entries behind "N entries ›" of Issue #236 (undecided).

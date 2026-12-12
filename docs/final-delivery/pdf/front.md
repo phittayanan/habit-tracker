@@ -47,7 +47,7 @@ Student IDs are never written in these files: for the submission build, set FD_I
 
 **Deployed URL and version:** https://habit-tracker-rfi4eg2u4q-as.a.run.app, page label `build 1a49afc`, Cloud Run revision `habit-tracker-00012-94q` serving 100% (deploy run 48866541635). The label in the served page script and `/api/health` 200 were read live on 12 Dec 2026 04:50; the revision is from the deploy run log
 
-**Demonstration video:** To fill: YouTube link (anyone with the link can view) and its title; details in Part E, page {{page:e-1}}. Source: YouTube. Fill: after the video, `from v3.1`
+**Demonstration video:** [Habit Tracker v3.1 (build 1a49afc) - CPE 334 EN-010-P8 Final Delivery demo](https://youtu.be/g6_BWDIyR7E), https://youtu.be/g6_BWDIyR7E (Unlisted: anyone with the link can view), 3:41; details in Part E, page {{page:e-1}}
 
 </div>
 
@@ -61,7 +61,7 @@ One row per rubric part (FD §1). Page numbers refer to this PDF. Each "IDs cove
 | B. Engineering process and team evidence | 15 | {{pages:part-b}} | Tags `v1.0` to `v3.1` (B.1); F-01 to F-17 builds with their Issues and PRs (B.2); TDD rows for F-01 to F-17, template kind, Lab 7 and fixes #211, #213, #225, #226, #247 (B.4); chains #42 → PR #43 and #153 → PR #176 (B.5); contribution table and AI use (B.6, B.7) | Done | git tags and release PRs; PR reviews; `docs/ai-use.md` and `docs/ai-use/` |
 | C. Final requirements and verification traceability | 20 | {{pages:part-c}} | BR-01 to BR-15, FR-01 to FR-23 (C.1); NFR-01 to NFR-09 (C.2); F-01 to F-17; TC-01 to TC-184, of which 29 numbers are unused (C.3); approved changes ADR 0110 to ADR 0113 and open items (C.3) | Done | `docs/traceability.md`; Appendices A to E |
 | D. Final QA and Product Definition of Done | 20 | {{pages:part-d}} | Final build, test and CI runs on `v3.1` (D.1 to D.3); integration checks and team QA (D.4); UAT-01 to UAT-04 re-run on `v3.1` (D.5, Issue #234); defect register and CR-16 to CR-18 (D.6); deployment and durable data (D.7, D.8); setup (D.9); Definition of Done items 1 to 8 (D.10); known defects, limitations and debt (D.11) | Done | CI runs on the submitted tag; `docs/labs/lab-06/`; deploy run |
-| E. Demonstration video | 10 | {{pages:part-e}} | To fill: video title, link, release, timestamps | To fill | YouTube |
+| E. Demonstration video | 10 | {{pages:part-e}} | Video link, title, length and release (E.1); timestamp index (E.2) | Done | YouTube |
 | Total | 100 | | | | |
 | Appendices | | {{pages:appendix}} | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADR 0001 to ADR 0115 (App. A to F) | Done | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
 
