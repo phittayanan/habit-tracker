@@ -14,10 +14,10 @@ const asDate = text => new Date(`${text}T00:00:00Z`);
 const format = (text, options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...options }).format(asDate(text));
 const label = text => format(text, { day: 'numeric', month: 'long' });
 const monthTitle = text => format(`${text.slice(0, 7)}-01`, { month: 'long', year: 'numeric' });
-// "Thu 27 Nov": English three-letter weekday and month (F-15 section 2).
+// "Thu 27 Nov 2026": English three-letter weekday and month, and the year (F-15 section 2, AC-11.20).
 const shortDate = text => {
   const part = options => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options }).format(asDate(text));
-  return `${part({ weekday: 'short' })} ${Number(text.slice(8))} ${part({ month: 'short' })}`;
+  return `${part({ weekday: 'short' })} ${Number(text.slice(8))} ${part({ month: 'short' })} ${text.slice(0, 4)}`;
 };
 const monthBefore = text => { const [y, m] = text.split('-').map(Number); return m === 1 ? `${y - 1}-12-01` : `${y}-${String(m - 1).padStart(2, '0')}-01`; };
 let manager, a, c, templates;
@@ -88,7 +88,6 @@ test('TC-49: every coloured day has its sign, its words and its colour; a null d
   await entry(w, day(-4), 8);
   await login(page);
   const rows = [
-    [day(0), 'some goals met', '½', 'SOME_MET'],
     [day(-1), 'all goals met', '✓', 'ALL_MET'],
     [day(-2), 'no goal met', '✗', 'NONE_MET'],
     [day(-3), 'nothing recorded', '–', 'NOTHING'],
@@ -101,6 +100,11 @@ test('TC-49: every coloured day has its sign, its words and its colour; a null d
     await expect(button.locator('.day-sign')).toHaveText(sign);
     expect(await background(button), `${date} ${state}`).toBe(COLOURS[state]);
   }
+  // Today has no colour and no sign while the day runs (AC-12.6, TC-195); its name says "today" and "x of y met".
+  await goToMonth(page, day(0));
+  const now = page.getByRole('button', { name: `${label(day(0))}, today, 1 of 2 met`, exact: true });
+  await expect(now.locator('.day-sign')).toHaveCount(0);
+  expect(await background(now), 'today').toBe('rgb(255, 255, 255)');
   await goToMonth(page, day(-5));
   const empty = dayButton(page, day(-5));
   await expect(empty).toHaveText(String(Number(day(-5).slice(8))));
@@ -115,12 +119,12 @@ test('TC-49: every coloured day has its sign, its words and its colour; a null d
   expect(await fits(page)).toBe(true);
 });
 
-test('TC-49: today keeps its colour with an outline; the chosen day keeps its colour with a thick border (ADR 0105)', async ({ page }) => {
+test('TC-49: today keeps an outline and no colour; the chosen day keeps its colour with a thick border (ADR 0105, AC-12.6)', async ({ page }) => {
   const { w, s } = await twoGoals(c, day(-4));
   await entry(w, day(0), 8); await entry(s, day(0), 420);
   await login(page);
-  const now = dayButton(page, day(0), 'all goals met');
-  expect(await background(now)).toBe(COLOURS.ALL_MET);
+  const now = page.getByRole('button', { name: `${label(day(0))}, today, 2 of 2 met`, exact: true });
+  expect(await background(now)).toBe('rgb(255, 255, 255)');
   expect(await now.evaluate(el => getComputedStyle(el).outlineStyle)).toBe('solid');
   await goToMonth(page, day(-1));
   const past = dayButton(page, day(-1), 'nothing recorded');
@@ -142,13 +146,13 @@ test('TC-49: a day with no counted goal shows no sign chip in the day box', asyn
   await expect(page.locator('.state-chip')).toHaveCount(0);
 });
 
-test('TC-117: a save turns the sign and the calendar colour from some to all met without a reload', async ({ page }) => {
+test('TC-117: a save turns the sign and the calendar colour of a past day from some to all met without a reload; today changes only "x of y met"', async ({ page }) => {
   const { w } = await twoGoals(c, day(-4));
-  await entry(w, day(0), 8);
+  await entry(w, day(-1), 8); await entry(w, day(0), 8);
   await login(page);
   await page.evaluate(() => { window.notReloaded = true; });
-  await expect(dayButton(page, day(0), 'some goals met')).toBeVisible();
-  if (phone()) await dayButton(page, day(0), 'some goals met').click();
+  await goToMonth(page, day(-1));
+  await dayButton(page, day(-1), 'some goals met').click();
   const box = page.locator(phone() ? '.day-box' : '.day-panel');
   await expect(box.locator('.state-chip')).toHaveText('½ Some goals met');
   const sleep = box.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Sleep', exact: true }) });
@@ -156,12 +160,27 @@ test('TC-117: a save turns the sign and the calendar colour from some to all met
   await sleep.getByLabel('Hours', { exact: true }).fill('7');
   await sleep.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(sleep.getByText('7 h / 7 h', { exact: true })).toBeVisible();
-  await expect(sleep.getByText('✓ met', { exact: true })).toBeVisible();
+  await expect(sleep.getByText(/^✓ Target met/)).toBeVisible();
   await expect(box.locator('.state-chip')).toHaveText('✓ All goals met');
   if (phone()) await box.getByRole('button', { name: 'Close', exact: true }).click();
-  const after = dayButton(page, day(0), 'all goals met');
+  const after = dayButton(page, day(-1), 'all goals met');
   await expect(after.locator('.day-sign')).toHaveText('✓');
   expect(await background(after)).toBe(COLOURS.ALL_MET);
+  // The same save on today changes "x of y met" and no colour.
+  await goToMonth(page, day(0));
+  const now = page.getByRole('button', { name: `${label(day(0))}, today, 1 of 2 met`, exact: true });
+  await now.click();
+  const todayBox = page.locator(phone() ? '.day-box' : '.day-panel');
+  const todaySleep = todayBox.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Sleep', exact: true }) });
+  await todaySleep.getByRole('button', { name: 'Add an amount to Sleep', exact: true }).click();
+  await todaySleep.getByLabel('Hours', { exact: true }).fill('7');
+  await todaySleep.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(todayBox.getByText('2 of 2 met', { exact: true })).toBeVisible();
+  await expect(todayBox.locator('.state-chip')).toHaveCount(0);
+  if (phone()) await todayBox.getByRole('button', { name: 'Close', exact: true }).click();
+  const nowAfter = page.getByRole('button', { name: `${label(day(0))}, today, 2 of 2 met`, exact: true });
+  await expect(nowAfter.locator('.day-sign')).toHaveCount(0);
+  expect(await background(nowAfter)).toBe('rgb(255, 255, 255)');
   expect(await page.evaluate(() => window.notReloaded)).toBe(true);
 });
 
@@ -205,7 +224,7 @@ test('TC-125: the List is grouped by day, newest first, with "No entries" days',
   await login(page);
   await switchButton(page, 'List').click();
   const expected = [
-    [day(0), '½ some met', ['Water 5 / 8 glasses (2 · 3)', 'Sleep 7 h 10 min / 7 h ✓ (7 h 10 min)']],
+    [day(0), 'today · 1 of 2 met', ['Water 5 / 8 glasses (2 · 3)', 'Sleep 7 h 10 min / 7 h ✓ (7 h 10 min)']],
     [day(-1), '– nothing', []],
     [day(-2), '✗ none met', ['Water 3 / 8 glasses (3)', 'Sleep 0 min / 7 h']],
   ];
@@ -257,7 +276,7 @@ test('ADR 0103: on desktop the panel stays with the List, and a save there updat
   const water = panel.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Water', exact: true }) });
   await water.getByRole('button', { name: 'Add 1 glass to Water', exact: true }).click();
   await expect(dayBlock(page, day(0)).getByRole('listitem')).toHaveText(['Water 1 / 8 glasses (1)', 'Sleep 0 min / 7 h']);
-  await expect(dayBlock(page, day(0)).getByRole('heading', { level: 3 })).toHaveText(`${shortDate(day(0))} · ✗ none met`);
+  await expect(dayBlock(page, day(0)).getByRole('heading', { level: 3 })).toHaveText(`${shortDate(day(0))} · today · 0 of 2 met`);
 });
 
 test('TC-47/TC-48: the switch, the arrows and the List fit the screen and work with the keyboard alone', async ({ page }) => {
