@@ -128,6 +128,7 @@ Errors: 400, 401, 403, 409 as in section 4.
 | AC-07.12 | (Sprint 2) On a `TIME` template a target with a fraction gets `400 VALIDATION_ERROR` and nothing is stored; a whole-minute target inside the rules is accepted |
 | AC-07.13 | (Sprint 2) For a Time template the "+ New goal" form shows the typed minutes as hours and minutes beside the target box, and the goals page shows the target in hours and minutes |
 | AC-07.14 | (Sprint 3, ADR 0113) On "+ New goal", Save is the main button (filled green) and Cancel the secondary one (white with a border, never green). Test: TC-184 in the F-03 contract |
+| AC-07.15 | (v3.2, ADR 0114 OQ-4) Every goal on the goals page, the goal page, the day box or panel and the List shows an icon the app chooses from its template name with the OQ-4 table: any case, a keyword matching at the start of a word, the first matching row wins ("Drink water" gives glass-water, "Morning run" activity, "Bedtime" moon). A name with no match, a Thai name included, shows its first letter in capitals. The icon is hidden from screen readers. Nothing is stored and no API changes. Tests: TC-186, TC-201 |
 
 ## 10. Test specification
 
@@ -146,6 +147,8 @@ Dates in tests (decided on PR #29, OP-07.9): `D` is today in Asia/Bangkok. Tests
 | TC-78 | AC-07.11 | API and unit | A logged in; template T (min 10, max 100); template S (min 0, max 24) | `POST /api/goals` for T with target 10, then 5, then 0.01, then 10.01; unit: the rule function with the same values; `POST /api/goals` for S with target 0, then 0.01 | T: 10, 5 and 0.01 each get `400 TARGET_NOT_ABOVE_TEMPLATE_MIN` and nothing is stored; 10.01 is accepted (201). S: 0 gets `400 VALIDATION_ERROR` (target must be above 0), 0.01 is accepted (201) |
 | TC-128 | AC-07.12 | API | A logged in; `TIME` template "Sleep" (0 to 720) | `POST /api/goals` with target 420.5, then 420 | 420.5 gets `400 VALIDATION_ERROR` with nothing stored; 420 gets 201 |
 | TC-131 | AC-07.13, AC-08.21 | Browser | A logged in; `TIME` template "Sleep" (0 to 720) | "+ New goal" on "Sleep", type target 420, read the hint, Save; on the goals page type 430 in the record box, read the hint, Save; read the entry and the day total | Hint "= 7 h"; target shown "7 h"; record hint "= 7 h 10 min"; the entry and "Day total: 7 h 10 min" in hours and minutes |
+| TC-186 | AC-07.15 | Browser | A has goals on templates "Water" and "Yoga", each with an entry today | Read the day card (panel at 1280 px, pop-up at 375 px), the List, the goals page and each goal page | "Water" shows the glass-water icon and "Yoga" shows "Y"; each icon is hidden from screen readers |
+| TC-201 | AC-07.15 | Unit | The icon function | Each keyword of the OQ-4 table in lower, upper and mixed case; "Unread"; "Read while walking"; "Bedtime"; "Yoga"; a Thai name; an empty name | Each keyword gives its row's icon; "Unread" gives "U" (a keyword inside a word does not match); two matches give the first row (book-open); "Bedtime" gives moon; "Yoga" gives "Y"; a Thai name gives its first letter; an empty name gives no letter |
 
 ## 11. Definition of done
 
@@ -187,6 +190,7 @@ Dates in tests (decided on PR #29, OP-07.9): `D` is today in Asia/Bangkok. Tests
 | 2026-11-27 | Review of PR #167 ([review of d4c72cb](https://github.com/phittayanan/habit-tracker/pull/167#pullrequestreview-6087108343)): Time target typed in minutes with an hours-and-minutes hint and shown in hours and minutes (AC-07.13, TC-131; ADR 0065 points 3 and 4) | pending (reviewer projectnewy) |
 | 2026-11-27 | Issue #150: retired-template refusal and first target version (section 4) | pending (reviewer phittayanan) |
 | 2026-12-12 | Issue #247, ADR 0113 (screen review of the v3.1 candidate; CSS only): AC-07.14; TC-184 (test row in the F-03 contract) | pending (reviewer projectnewy) |
+| 2026-12-12 | Issue #260 (B3), ADR 0114 OQ-4: AC-07.15 (goal icon from the template name); TC-186, TC-201 | pending (reviewer projectnewy) |
 
 ## 14. Implementation evidence — Issue #40
 
