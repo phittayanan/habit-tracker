@@ -243,7 +243,3 @@ All 113 decision records, `0001` to `0115`; numbers `0096` and `0114` are not us
 | 0112 | Calm visual style for all screens |
 | 0113 | Button roles and no broken words in tables |
 | 0115 | v3.2 is cancelled; v3.1 stays the submitted release |
-
-## Appendix G. Long logs and records {#app-g}
-
-> To fill: long outputs referred to from Part D (full test and CI logs, the `v3.1` release record of PR #251), only where a part's excerpt needs the full text. Source: CI runs and the `v3.1` release record. Fill: with Part D.

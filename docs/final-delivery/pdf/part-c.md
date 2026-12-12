@@ -2,7 +2,7 @@
 
 <!-- FD §1 (20 points), §3.3, §4.1 Part C, §4.2 (NFR measurements). The full documents are in the appendices (phittayanan's choice, 2026-11-30); this part holds the results and refers to their pages. -->
 
-On `v3.1` (commit `1a49afc`) all 23 FR, all 15 BR and all 9 NFR pass: every planned automated test passed in the release CI, and the four planned checks that are not automated tests (two reviews, the timed clean-clone run and the coverage report) have a recorded result; none of them fails. The independent acceptance of `v3.1` is INCOMPLETE: the outside user test (UAT-01 to UAT-04 with the partner team, Issue #234) has not run yet, so no Sprint 2 or Sprint 3 AC has an outside acceptance result. Also, the NFR-08 coverage report is a local run, not from CI. Both are listed in C.3.
+On `v3.1` (commit `1a49afc`) all 23 FR, all 15 BR and all 9 NFR pass: every planned automated test passed in the release CI, and the four planned checks that are not automated tests (two reviews, the timed clean-clone run and the coverage report) have a recorded result; none of them fails. UAT-01 to UAT-04 passed on `v3.1` on 2026-12-12, run by a tester of another group with an AI agent driving the browser; no defect was reported (D.5, page {{page:d-5}}, with its limits). The four cases do not cover every AC, and the NFR-08 coverage report is a local run, not from CI; both are listed in C.3.
 
 ## C.1 Requirement-to-verification results matrix {#c-1}
 
@@ -104,7 +104,7 @@ Seventeen approved changes before Deliverable 2 and four after it changed contra
 | Item | Affected IDs | State | Reason and where it is handled |
 |---|---|---|---|
 | NFR-08 asks for a coverage report from CI; CI produces none | NFR-08, TC-51 | Met by a local run on `v3.1` | CI has no coverage step; it was planned under hardening (Issue #27) and not built. D.11, page {{page:d-11}} |
-| Outside user test on the final release not yet run | all Sprint 2 and Sprint 3 AC | INCOMPLETE (planned) | UAT-01 to UAT-04 re-run with the partner team, Issue #234; D.5, page {{page:d-5}} |
+| The outside user test covers four cases, not every AC | all Sprint 2 and Sprint 3 AC | UAT-01 to UAT-04 passed on `v3.1` (2026-12-12) | Run by a tester of another group with an AI agent driving the browser (Issue #234); the other AC are shown by the automated suites (C.1); D.5, page {{page:d-5}} |
 | Checks not run on the deployed app: keyboard-only use, data after a restart, cross-account writes, concurrency | NFR-03, NFR-06 | Automated suites only | Covered by the CI suites on `v3.1`; D.7 and D.8 |
 | TC-50 was run by a script on a machine with Docker installed | NFR-07, TC-50 | Passed | The 40 s holds no reading or typing time; the 15-minute target leaves the margin (`v3.1` release record, section 6) |
 | TC-49 and TC-167 are reviews made on earlier commits | NFR-06, FR-16, FR-21 | Passed on `v2.0` and `v2.1` | Both reviews were repeated on `1a49afc` (`v3.1`) in [#246](https://github.com/phittayanan/habit-tracker/pull/246#issuecomment-7645628363), AI-assisted: Pass; their automated parts passed on `v3.1` |

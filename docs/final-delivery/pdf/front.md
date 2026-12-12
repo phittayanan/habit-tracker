@@ -41,7 +41,7 @@ Student IDs are never written in these files: for the submission build, set FD_I
 
 **Repository:** https://github.com/phittayanan/habit-tracker
 
-**Submission deadline:** 13 Dec 2026 23:59 (FD §4; LEB2 per Issue #209; re-read on LEB2 before submitting)
+**Submission deadline:** 13 Dec 2026 23:59 (LEB2 Assessment Activity, read 2026-12-12)
 
 **Submitted release:** tag `v3.1` (annotated, 12 Dec 2026 03:41), on merge commit `1a49afc` of release PR #241 from `staging` into `main` (author phittayanan, approved and merged by projectnewy). The submitted tag is never moved; later commits do not replace it (FD §4.2). The team chose `v3.1` as the final version; `v3.0` stays as the release before it (B.1)
 
@@ -63,7 +63,7 @@ One row per rubric part (FD §1). Page numbers refer to this PDF. Each "IDs cove
 | D. Final QA and Product Definition of Done | 20 | {{pages:part-d}} | Final build, test and CI runs on `v3.1` (D.1 to D.3); integration checks and team QA (D.4); UAT-01 to UAT-04 re-run on `v3.1` (D.5, Issue #234); defect register and CR-16 to CR-18 (D.6); deployment and durable data (D.7, D.8); setup (D.9); Definition of Done items 1 to 8 (D.10); known defects, limitations and debt (D.11) | Done | CI runs on the submitted tag; `docs/labs/lab-06/`; deploy run |
 | E. Demonstration video | 10 | {{pages:part-e}} | To fill: video title, link, release, timestamps | To fill | YouTube |
 | Total | 100 | | | | |
-| Appendices | | {{pages:appendix}} | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADR 0001 to ADR 0115, long logs (App. A to G) | A to F done; G to fill | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
+| Appendices | | {{pages:appendix}} | SRS, features, SDS, contracts F-01 to F-17 with AC and STS, traceability, ADR 0001 to ADR 0115 (App. A to F) | Done | `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/sprints/`, `docs/adr/` |
 
 ### Criteria and their sections {#criteria}
 
@@ -75,7 +75,7 @@ A criterion may span several short sections (style guide rule 1); this table lis
 | A | §3.1 Persistence, access and error handling | A.3 (p. {{page:a-3}}), A.5 (p. {{page:a-5}}), A.6 (p. {{page:a-6}}), D.8 (p. {{page:d-8}}) |
 | B | §3.2 Engineering chain, release history, TDD and two chains | B.1 (p. {{page:b-1}}), B.2 (p. {{page:b-2}}), B.3 (p. {{page:b-3}}), B.4 (p. {{page:b-4}}), B.5 (p. {{page:b-5}}) |
 | B | §4.1 Contributions and AI-use declaration | B.6 (p. {{page:b-6}}), B.7 (p. {{page:b-7}}) |
-| C | §3.3 Final SRS, features, SDS, contracts with AC and STS | C.4 (p. {{page:c-4}}), App. A (p. {{page:app-a}}), App. B (p. {{page:app-b}}), App. C (p. {{page:app-c}}), App. D (p. {{page:app-d}}), App. E (p. {{page:app-e}}); decisions and long logs in App. F (p. {{page:app-f}}) and App. G (p. {{page:app-g}}) |
+| C | §3.3 Final SRS, features, SDS, contracts with AC and STS | C.4 (p. {{page:c-4}}), App. A (p. {{page:app-a}}), App. B (p. {{page:app-b}}), App. C (p. {{page:app-c}}), App. D (p. {{page:app-d}}), App. E (p. {{page:app-e}}); decisions in App. F (p. {{page:app-f}}) |
 | C | §3.3 Requirement-to-verification results and NFR targets | C.1 (p. {{page:c-1}}), C.2 (p. {{page:c-2}}), C.3 (p. {{page:c-3}}) |
 | D | §3.4 Final tests and independent acceptance | D.1 (p. {{page:d-1}}), D.2 (p. {{page:d-2}}), D.3 (p. {{page:d-3}}), D.4 (p. {{page:d-4}}), D.5 (p. {{page:d-5}}) |
 | D | §3.4 Defects, deployment and handoff | D.6 (p. {{page:d-6}}), D.7 (p. {{page:d-7}}), D.8 (p. {{page:d-8}}), D.9 (p. {{page:d-9}}) |
