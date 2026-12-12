@@ -98,13 +98,13 @@ test('TC-179 (phone): the Participant menu is at the bottom; the day box is a bo
   expect(Math.abs(shape.y + shape.height - height)).toBeLessThanOrEqual(1);
   expect(shape.height).toBeLessThanOrEqual(height * 0.85 + 1);
   await expect(close).toBeInViewport();
-  // W's entry row is one line: the value, Edit and Delete share one vertical centre (within 4 px),
+  // W's entry row is one line: the value and Edit share one vertical centre (within 4 px); v3.2 (AC-11.14): Edit only, no Delete,
   // the buttons sit to the right of the value, and both stay inside the box's width.
   const row = sheet.locator('li.entry-row').first();
   await expect(row.getByRole('button', { name: /^Edit / })).toBeVisible();
   const value = await row.locator('.entry-value').boundingBox(); const edges = await sheet.boundingBox();
   const middle = r => r.y + r.height / 2;
-  for (const name of [/^Edit /, /^Delete /]) {
+  for (const name of [/^Edit /]) {
     const b = await row.getByRole('button', { name }).boundingBox();
     expect(b.x + b.width).toBeLessThanOrEqual(edges.x + edges.width);
     expect(b.x).toBeGreaterThan(value.x + value.width);
